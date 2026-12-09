@@ -117,7 +117,7 @@ PY
 "$repo_root/workflow/scripts/dependency-audit-check.py" "$audit_fixture" >/dev/null
 python3 - "$audit_fixture" <<'PY'
 import json,sys
-p=sys.argv[1]; x=json.load(open(p)); x['vulnerabilities']['vite']['via'].append({'url':'https://example.invalid/new','source':'new','severity':'high'}); json.dump(x,open(p,'w'))
+p=sys.argv[1]; x=json.load(open(p)); x['vulnerabilities'][next(iter(x['vulnerabilities']))]['via'].append({'url':'https://example.invalid/new','source':'new','severity':'high'}); json.dump(x,open(p,'w'))
 PY
 if "$repo_root/workflow/scripts/dependency-audit-check.py" "$audit_fixture" >/dev/null 2>&1; then
   echo "Expected new same-package advisory to fail parity." >&2; exit 1

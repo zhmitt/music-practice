@@ -27,13 +27,60 @@ Shared contract, conditional procedures, existing adapter compatibility paths, r
 - Evidence: local focused results `/tmp/personal-harness-integration/checks/results.json`; actual PR/remote refs and CI outcomes are recorded by GitHub and the compact publication receipt. Earlier local checks are reused only for unchanged dependencies. No product/runtime acceptance or speedup claim.
 
 ## Blocker
-None for the verified local harness candidate. Native GitHub checks and branch policy govern integration.
+The original PR checks failed expired dependency triage. The reviewed repair now passes local frontend/audit/negative checks; independent review and normal nine-context PR CI remain pending.
 
 ## Next
-Integrate through the normal authorized Git/PR path, preserving its native checks. Product and deployment work remain outside this change.
+Publish the bounded dependency repair to existing PR #6; one owner follows normal CI to terminal, then merge only after all nine required checks and independent review pass. No deployment.
 
 ## Publication continuation · 9 December 2026
 
 The full candidate was normally published as `e4af28160993305b7254105ed36d2084363ed268` in PR #6. Initial OpenSpec `spec-drift` failed because the PR body lacked the existing `OpenSpec-Change` declaration; the body is now corrected. The real source-ownership caller additionally depended on a stale task registry. This narrow successor replaces only that duplicate state dependency with a nonempty regular nonsymlink owning record, preserving declared ownership, matching source/record diff and archive transition guards. Actual routing/caller checks passed including positive operation without a registry and missing diff/empty/symlink negative cases; root source review accepted the three-path correction. Existing quality self-test fixtures now exercise the owning-record contract.
 
 Original unrelated product CI remains preserved: `Quality Gate Negative Tests` in run 48361302470 failed with `Dependency triage review date has expired`; Frontend Checks also failed. Rust Checks, Workflow Schema and Native Build Smoke passed. Security triage dates, dependency inventory and product code were not changed. The actual branch protection requires these existing product checks, so Main integration remains blocked unless they are normally qualified. No override/merge bypass is authorized or used.
+
+
+## Authorized blocker repair · 9 December 2026
+
+The user's instruction to resolve the Music blocker and bring this repository
+cleanly onto Main authorizes this dependency repair and normal Git/PR/CI path.
+The original failed runs remain in GitHub; no check, hook or branch requirement
+is suppressed. The isolated lane and original Primary/index ownership above
+remain unchanged. Fresh native repository reads found no webhooks/deployments
+and only GitHub Actions checks; the tracked workflows run CI/OpenSpec only.
+
+Actual current review found ten affected entries in the original omit-dev
+lockfile, beyond the seven July entries. Compatible dependency remediation
+updates Kit 2.70.4, Svelte 5.60.2, Vite 7.3.8, static adapter 3.0.11 and affected
+transitives. Developer-tool fixes remove the full audit's critical/moderate
+findings too. Native npm 10.9.8 update/audit-fix repeatedly hit an Arborist
+`edgesOut` error; explicit version updates and temporary pinned npm 11.6.4
+completed the compatible lock repair without force, global installation or
+repository/CI toolchain changes. Ordinary `npm ci` then succeeded.
+
+The actual final omit-dev audit contains three entries (one high/two low),
+full audit four (one high/three low, including unused adapter-auto). The remaining
+Kit/cookie advisories have concretely absent prerequisites in this static/IPC
+application; `docs/dependency-audit.md` documents each advisory, source/config
+binding, mitigation and finite 23 December review. Kit 3's required Vite 8,
+TypeScript 6 and adapter/plugin migration is not silently introduced for absent
+surfaces. This is not a zero-vulnerability or native runtime acceptance claim.
+
+Verification on the repaired lock/config:
+- Test: ordinary `npm ci` exit 0; `workflow/scripts/verify.sh --frontend` exit 0:
+  typecheck, lint, formatting, Tauri contracts, static build, five HTTP-200 routes,
+  17 test files and 158 tests passed.
+- Test: `python3 workflow/scripts/dependency-audit-check.py /tmp/music-audit-after-20261209.json`
+  exit 0, exact three-package inventory. Raw omit-dev and full audits report
+  vulnerabilities (exit 1), not network errors or fabricated zero findings.
+- Test: `bash workflow/scripts/quality-gates-self-test.sh` exit 0, including the
+  same-package new-advisory negative. Its fixture now selects an actually present
+  package instead of Vite, which the remediation removed from the inventory;
+  the rejection assertion and actual audit checker are unchanged.
+- Check: `git diff --check` exit 0. Existing unchanged Rust/native checks are
+  reused locally and will run normally in PR CI for the new dependency candidate.
+- Evidence: `/tmp/music-audit-{after,all}-20261209.json` and focused
+  `/tmp/music-{verify-frontend,quality-negative}-20261209.log`; GitHub retains
+  original PR failures and the forthcoming exact-candidate CI results.
+
+Independent source/security review and exact-candidate PR CI remain pending;
+no deployment or completion is inferred from these local results.
