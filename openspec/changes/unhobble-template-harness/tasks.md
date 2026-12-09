@@ -7,6 +7,7 @@ Integrate the full app.dev-template harness family (`88d8334c` and `355c129`) on
 - [x] Record helpers are read-only and explicit indexed commit intent selects checkpoint/completion once.
 - [x] Existing adapters and relevant CI callers use the same compact workflow; task-sized Gemini limits remain subject to native platform boundaries.
 - [x] Actual remote product rules, source-safety precommit checks and permissions remain intact; foreign Primary/index/product work is excluded.
+- [x] Dependency blockers received compatible remediation and current independent exposure review; all nine required PR checks and five automatic Main checks passed before closure.
 
 ## Scope / non-goals
 Shared contract, conditional procedures, existing adapter compatibility paths, record runtime, intent-only hook routing and their connected fixtures. No product implementation, deployment, provider/IAM change, global installation or Primary rebind. The existing OpenSpec CI workflow is reconciled; product CI is preserved.
@@ -27,16 +28,16 @@ Shared contract, conditional procedures, existing adapter compatibility paths, r
 - Evidence: local focused results `/tmp/personal-harness-integration/checks/results.json`; actual PR/remote refs and CI outcomes are recorded by GitHub and the compact publication receipt. Earlier local checks are reused only for unchanged dependencies. No product/runtime acceptance or speedup claim.
 
 ## Blocker
-The original PR checks failed expired dependency triage. The reviewed repair now passes local frontend/audit/negative checks; independent review and normal nine-context PR CI remain pending.
+None for the delivered harness/dependency slice: independent source/security review and native PR/Main CI passed. The documented residual dependency exposure remains subject to its finite 23 December 2026 review; this is not a zero-vulnerability claim.
 
 ## Next
-Publish the bounded dependency repair to existing PR #6; one owner follows normal CI to terminal, then merge only after all nine required checks and independent review pass. No deployment.
+No further implementation or integration is pending for the delivered slice. ToneTrainer maintainers review the documented remaining exposure by 23 December 2026, and before enabling an affected surface. Subsequent documentation saves retain normal GitHub checks; no deployment or runtime acceptance is implied.
 
 ## Publication continuation · 9 December 2026
 
 The full candidate was normally published as `e4af28160993305b7254105ed36d2084363ed268` in PR #6. Initial OpenSpec `spec-drift` failed because the PR body lacked the existing `OpenSpec-Change` declaration; the body is now corrected. The real source-ownership caller additionally depended on a stale task registry. This narrow successor replaces only that duplicate state dependency with a nonempty regular nonsymlink owning record, preserving declared ownership, matching source/record diff and archive transition guards. Actual routing/caller checks passed including positive operation without a registry and missing diff/empty/symlink negative cases; root source review accepted the three-path correction. Existing quality self-test fixtures now exercise the owning-record contract.
 
-Original unrelated product CI remains preserved: `Quality Gate Negative Tests` in run 48361302470 failed with `Dependency triage review date has expired`; Frontend Checks also failed. Rust Checks, Workflow Schema and Native Build Smoke passed. Security triage dates, dependency inventory and product code were not changed. The actual branch protection requires these existing product checks, so Main integration remains blocked unless they are normally qualified. No override/merge bypass is authorized or used.
+Original unrelated product CI remains preserved: `Quality Gate Negative Tests` in run 48361302470 failed with `Dependency triage review date has expired`; Frontend Checks also failed. Rust Checks, Workflow Schema and Native Build Smoke passed. At that stage security triage dates, dependency inventory and product code had not changed, so the existing required product checks blocked integration. The later qualified repair and actual integration below supersede that blocker. No override/merge bypass was used.
 
 
 ## Authorized blocker repair · 9 December 2026
@@ -76,11 +77,34 @@ Verification on the repaired lock/config:
   same-package new-advisory negative. Its fixture now selects an actually present
   package instead of Vite, which the remediation removed from the inventory;
   the rejection assertion and actual audit checker are unchanged.
-- Check: `git diff --check` exit 0. Existing unchanged Rust/native checks are
-  reused locally and will run normally in PR CI for the new dependency candidate.
+- Check: `git diff --check` exit 0. Existing unchanged Rust/native checks were
+  reused locally and subsequently passed in the actual PR and Main CI below.
 - Evidence: `/tmp/music-audit-{after,all}-20261209.json` and focused
   `/tmp/music-{verify-frontend,quality-negative}-20261209.log`; GitHub retains
-  original PR failures and the forthcoming exact-candidate CI results.
+  original PR failures and the actual exact-candidate CI results linked below.
 
-Independent source/security review and exact-candidate PR CI remain pending;
-no deployment or completion is inferred from these local results.
+## Accepted integration and current handoff · 9 December 2026
+
+The independent root source/security review accepted exact repaired candidate
+`d6d062b8a0c46d9ae273ce96030e1673bebe5164`, its dependency graph, all five remaining
+advisory prerequisites, unchanged static/Tauri configuration, built artifact
+identities and preserved negative assertion. The actual audit inventory remains
+three omit-dev entries / four full entries, with the finite 23 December review.
+
+[PR #6](https://github.com/zhmitt/music-practice/pull/6) merged normally on
+9 December at 18:15:25 UTC to Main
+`69ba14e64efb06886b750fba22ca2e52ba635d0e`. All nine required checks passed on
+`d6d062b8a0c46d9ae273ce96030e1673bebe5164`:
+[CI 48370149448](https://github.com/zhmitt/music-practice/actions/runs/48370149448)
+and [OpenSpec Gate 48370149467](https://github.com/zhmitt/music-practice/actions/runs/48370149467).
+The automatic [Main CI 48371596576](https://github.com/zhmitt/music-practice/actions/runs/48371596576)
+then passed all five checks on that exact merge commit. Both sole bounded
+observers terminated successfully; original failed runs remain historical
+results, not rewritten successes.
+
+The original publication worktree and merged local/remote branch were removed
+normally after Main CI passed. Its owned unpublished commit count was zero.
+Foreign Primary source/index work, including its three staged paths, was retained;
+there was no Primary reset/rebind, hook bypass, branch-policy override or deployment.
+This record-only closure reuses the unchanged source results above; its own
+normal PR checks remain authoritative and are not claimed green in advance.
