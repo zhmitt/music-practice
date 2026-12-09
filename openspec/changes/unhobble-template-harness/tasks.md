@@ -31,3 +31,9 @@ None for the verified local harness candidate. Native GitHub checks and branch p
 
 ## Next
 Integrate through the normal authorized Git/PR path, preserving its native checks. Product and deployment work remain outside this change.
+
+## Publication continuation · 9 December 2026
+
+The full candidate was normally published as `e4af28160993305b7254105ed36d2084363ed268` in PR #6. Initial OpenSpec `spec-drift` failed because the PR body lacked the existing `OpenSpec-Change` declaration; the body is now corrected. The real source-ownership caller additionally depended on a stale task registry. This narrow successor replaces only that duplicate state dependency with a nonempty regular nonsymlink owning record, preserving declared ownership, matching source/record diff and archive transition guards. Actual routing/caller checks passed including positive operation without a registry and missing diff/empty/symlink negative cases; root source review accepted the three-path correction. Existing quality self-test fixtures now exercise the owning-record contract.
+
+Original unrelated product CI remains preserved: `Quality Gate Negative Tests` in run 48361302470 failed with `Dependency triage review date has expired`; Frontend Checks also failed. Rust Checks, Workflow Schema and Native Build Smoke passed. Security triage dates, dependency inventory and product code were not changed. The actual branch protection requires these existing product checks, so Main integration remains blocked unless they are normally qualified. No override/merge bypass is authorized or used.

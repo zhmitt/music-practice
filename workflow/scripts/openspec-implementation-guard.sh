@@ -55,11 +55,11 @@ fi
 
 if "$implementation"; then
   [[ -d "$active_dir" ]] || { echo "OpenSpec guard: declared change is not active." >&2; exit 1; }
-  registry_state=$(awk -v heading="### $declared_change" '
-    $0 == heading { found=1; next } found && /^### / { exit }
-    found && /^- State: / { sub(/^- State: /, ""); print; exit }
-  ' "$repo_root/workflow/state/task-registry.md")
-  [[ "$registry_state" == in_progress || "$registry_state" == ready_for_archive ]] || { echo "OpenSpec guard: invalid registry state: ${registry_state:-missing}." >&2; exit 1; }
+  # Source ownership comes from the actual owning record, not a second registry.
+  [[ ! -L "$repo_root/openspec" && ! -L "$repo_root/openspec/changes" && ! -L "$active_dir" &&
+     -f "$active_dir/tasks.md" && ! -L "$active_dir/tasks.md" && -s "$active_dir/tasks.md" ]] || {
+    echo "OpenSpec guard: a nonempty regular owning tasks.md is required." >&2; exit 1;
+  }
   "$declared_artifact" || { echo "OpenSpec guard: diff must update openspec/changes/$declared_change/." >&2; exit 1; }
 fi
 echo "OpenSpec implementation guard passed."

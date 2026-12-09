@@ -9,13 +9,9 @@ trap 'rm -rf "$fixture"; rm -f "$temp_ts" "$temp_rust" "$temp_rust_types" "$even
 
 mkdir -p "$fixture/openspec/changes/fixture-active" "$fixture/openspec/changes/fixture-draft" \
   "$fixture/openspec/changes/archive" "$fixture/workflow/state/reports"
-cat > "$fixture/workflow/state/task-registry.md" <<'EOF'
-### fixture-active
-- State: in_progress
-### fixture-draft
-- State: draft
-EOF
-touch "$fixture/openspec/changes/fixture-active/tasks.md" "$fixture/openspec/changes/fixture-draft/tasks.md"
+# No registry exists: a real owning record is the source ownership contract.
+printf '# Fixture owner\n' > "$fixture/openspec/changes/fixture-active/tasks.md"
+: > "$fixture/openspec/changes/fixture-draft/tasks.md"
 
 run_guard() { OPENSPEC_GUARD_ROOT="$fixture" "$guard" "$@"; }
 [[ $(printf '%s\n' openspec/changes/archive/fixture-active/tasks.md | "$repo_root/workflow/scripts/openspec-changes-from-paths.sh") == fixture-active ]] || {
@@ -28,7 +24,7 @@ if printf 'M\tfrontend/src/example.ts\nM\topenspec/changes/fixture-draft/tasks.m
   echo "Expected unrelated change artifact to fail." >&2; exit 1
 fi
 if printf 'M\tfrontend/src/example.ts\nM\topenspec/changes/fixture-draft/tasks.md\n' | run_guard --change fixture-draft >/dev/null 2>&1; then
-  echo "Expected Draft declaration to fail." >&2; exit 1
+  echo "Expected empty owning record to fail." >&2; exit 1
 fi
 printf 'M\tfrontend/src/example.ts\nM\topenspec/changes/fixture-active/tasks.md\n' | run_guard --change fixture-active >/dev/null
 

@@ -179,4 +179,16 @@ git add openspec/changes/fixture/tasks.md
 reject $'finish: symlink record refuses before completion\n\nWorkflow-Complete: fixture'
 grep -Fq 'regular indexed change record' "$fixture_root/rejection.log"
 calls ''
+# The actual source-ownership caller accepts one owning record without a registry.
+guard="$repo_root/workflow/scripts/openspec-implementation-guard.sh"
+rm openspec/changes/fixture/tasks.md
+printf '# One actual owning record\n' > openspec/changes/fixture/tasks.md
+own_diff=$'M\tworkflow/scripts/example.sh\nM\topenspec/changes/fixture/tasks.md\n'
+printf '%s' "$own_diff" | OPENSPEC_GUARD_ROOT="$fixture" "$guard" --change fixture >/dev/null
+if printf 'M\tworkflow/scripts/example.sh\n' | OPENSPEC_GUARD_ROOT="$fixture" "$guard" --change fixture >/dev/null 2>&1; then fail 'accepted source without its owning record diff'; fi
+: > openspec/changes/fixture/tasks.md
+if printf '%s' "$own_diff" | OPENSPEC_GUARD_ROOT="$fixture" "$guard" --change fixture >/dev/null 2>&1; then fail 'accepted empty owning record'; fi
+rm openspec/changes/fixture/tasks.md
+ln -s "$fixture_root/foreign-record.md" openspec/changes/fixture/tasks.md
+if printf '%s' "$own_diff" | OPENSPEC_GUARD_ROOT="$fixture" "$guard" --change fixture >/dev/null 2>&1; then fail 'accepted symlink owning record'; fi
 echo 'PASS: ordinary zero validators, one staged completion/checkpoint route, ownership and indexed safety refusals'
