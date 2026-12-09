@@ -1,13 +1,11 @@
 ---
 name: session-close
-description: Close the current session with deterministic workflow updates.
+description: Close the current session with a compact, honest handoff.
 ---
 
-Run:
-
-```bash
-workflow/scripts/session-close.sh --summary "<what was done and what is next>"
-```
-
-This keeps handover data in `workflow/state/`.
-It is intentionally manual because the quality of the summary matters.
+Read AGENTS.md. If a handoff or wait needs durable resume state, update the
+owning tasks.md with exact candidate/preservation reference, result/blocker,
+Open gates, owner and Next action. Preserve incomplete work with the explicit
+Workflow-Checkpoint trailer when applicable; no six-file bundle. The optional
+workflow/scripts/session-close.sh display writes no state and is not a prerequisite.
+Do not cancel operations or claim unattended continuation after runtime stop.

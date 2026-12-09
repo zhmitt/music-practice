@@ -1,14 +1,71 @@
-#!/bin/bash
+#!/usr/bin/env bash
+# Commit metadata records intent; it never authorizes external effects.
 set -euo pipefail
+message_file="${1:-}"
+[[ -f "$message_file" ]] || { echo 'Git did not provide a commit message file.' >&2; exit 1; }
+python3 - "$message_file" <<'PY'
+import re
+import subprocess
+import sys
 
-message_file=${1:-}
-[[ -f "$message_file" ]] || { echo "commit-msg: message file missing" >&2; exit 1; }
-staged=$(git diff --cached --name-status --diff-filter=ACDMRTUXB)
-if printf '%s\n' "$staged" | grep -qE $'^[A-Z][0-9]*\t(frontend/|src/|app/|packages/|\.github/workflows/|workflow/scripts/)'; then
-  declared=$(workflow/scripts/openspec-change-from-body.sh "$message_file")
-  printf '%s\n' "$staged" | workflow/scripts/openspec-implementation-guard.sh --change "$declared"
-fi
+def fail(reason):
+    print('Commit-message gate failed: ' + reason, file=sys.stderr)
+    sys.exit(1)
 
-if ! workflow/scripts/claim-evidence-check.sh "$message_file" --quiet 2>&1; then
-  echo "WARNING: commit message contains claims without nearby evidence." >&2
-fi
+message = open(sys.argv[1], encoding='utf-8').read()
+ids = {}
+for key in ('Change-Id', 'Workflow-Checkpoint', 'Workflow-Complete'):
+    values = re.findall(r'^' + key + r':(.*)$', message, re.M)
+    if values and (len(values) != 1 or not re.fullmatch(r' [A-Za-z0-9][A-Za-z0-9._-]*', values[0])):
+        fail(key + ' must appear once as ' + key + ': <change-id>.')
+    ids[key] = values[0].strip() if values else None
+checkpoint, complete, owner = (ids[k] for k in ('Workflow-Checkpoint', 'Workflow-Complete', 'Change-Id'))
+if checkpoint and complete:
+    fail('choose checkpoint or completion, not both.')
+intent = checkpoint or complete or owner
+if owner and owner != intent:
+    fail('Change-Id conflicts with workflow intent.')
+paths = [p.decode('utf-8', 'surrogateescape') for p in subprocess.check_output([
+    'git', 'diff', '--cached', '--name-only', '--diff-filter=ACMRT', '-z'
+]).split(b'\0') if p]
+changes = set()
+for path in paths:
+    match = re.match(r'^openspec/changes/(?:archive/)?([A-Za-z0-9][A-Za-z0-9._-]*)/', path)
+    if match:
+        changes.add(match[1])
+implementation = any(re.search(r'\.(?:[jt]sx?|mjs|cjs|py|rs|go|java|kt|swift|rb|php|sh|ya?ml|toml|sql|css|html)$', p)
+                     and not p.startswith('openspec/') for p in paths)
+if implementation and len(changes) > 1 and not intent:
+    fail('implementation touching related records needs one explicit change owner.')
+if intent and changes and intent not in changes:
+    fail('message change does not match staged change ownership.')
+
+def record(change):
+    found = []
+    for path in (f'openspec/changes/{change}/tasks.md', f'openspec/changes/archive/{change}/tasks.md'):
+        entry = subprocess.check_output(['git', 'ls-files', '--stage', '-z', '--', path])
+        if not entry:
+            continue
+        if entry.split(b' ', 1)[0] not in (b'100644', b'100755'):
+            fail('a regular indexed change record is required: ' + change)
+        result = subprocess.run(['git', 'show', ':' + path], capture_output=True, text=True)
+        if result.returncode == 0:
+            found.append((path, result.stdout))
+    if len(found) != 1:
+        fail('expected one unambiguous indexed change record: ' + change)
+    return found[0]
+
+records = {change: record(change) for change in sorted(changes | ({intent} if intent else set()))}
+# Only an explicit intent invokes a lifecycle check. Checked boxes, supporting
+# record edits and ordinary source saves never infer completion or a checkpoint.
+if complete:
+    result = subprocess.run(['bash', 'workflow/scripts/change-done.sh', '--change', complete,
+                             '--record-stdin', '--quiet'], input=records[complete][1], text=True)
+    if result.returncode:
+        sys.exit(result.returncode)
+elif checkpoint:
+    result = subprocess.run(['bash', 'workflow/scripts/checkpoint-commit-check.sh',
+                             '--change', checkpoint, '--message-file', sys.argv[1], '--quiet'])
+    if result.returncode:
+        sys.exit(result.returncode)
+PY

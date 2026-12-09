@@ -3,9 +3,9 @@ name: openspec-apply
 description: Implement active OpenSpec tasks while keeping canonical state current.
 ---
 
-Read the active change and `workflow/state/task-registry.md` first.
-
-Keep the main agent in an orchestration role.
-For bounded coding work, prefer `@opsx-implementer`.
-
-Implement from `tasks.md`, refresh state with `workflow/scripts/tasks-sync.sh`, and use `workflow/scripts/milestone-sync.sh --summary "<what changed>"` at meaningful checkpoints.
+Read AGENTS.md and the selected openspec/changes/<id>/tasks.md once. Implement
+the smallest acceptance slice, run affected checks and record actual results/limits
+there. Reuse unchanged decisions/evidence. Main owns outcome and shared index;
+native workers help only with useful disjoint work or independent judgment.
+An ordinary Change-Id/Test breadcrumb saves progress without state synchronization.
+Preserve actual authority and product-specific release-effect gates.

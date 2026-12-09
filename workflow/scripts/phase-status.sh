@@ -1,153 +1,373 @@
 #!/usr/bin/env bash
-
+# Sole read-only parser: validates declarations; never executes their evidence.
 set -euo pipefail
+# BEGIN PROJECT STATUS VIEW
+# Portable opt-in reader; this block is independent of the normal change gates.
+for project_status_arg in "$@"; do
+    if [[ "$project_status_arg" == --project ]]; then
+        project_status_root="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd -P)"
+        exec python3 - "$project_status_root" "$@" <<'PROJECT_STATUS'
+import argparse
+from datetime import datetime
+import json
+import os
+from pathlib import Path
+import re
+import stat
+import sys
 
-json_output=false
-requested_change=""
+parser = argparse.ArgumentParser(description='Read declared project data only; no execution or acceptance is attested.')
+parser.add_argument('--project', action='store_true', required=True)
+parser.add_argument('--format', choices=('text', 'json'), default='text')
+parser.add_argument('--json', action='store_true')
+args = parser.parse_args(sys.argv[2:])
+root = Path(sys.argv[1])
+result = dict(schemaVersion=1, status='undeclared', sourceRoot=str(root), record=None,
+              project=None, isAuthoritativeLane=False, outcome=None, blocker=None,
+              nextStep=None, errors=[], evidenceLimit='Declared project/work-record data only; no execution, authorization, CI, release or live acceptance is attested.')
+errors, declarations = [], []
+MAX_RECORD, MAX_LINE, MAX_DIRS = 1024 * 1024, 16 * 1024, 4096
 
-while [[ $# -gt 0 ]]; do
-  case "$1" in
-    --json)
-      json_output=true
-      shift
-      ;;
-    --change)
-      requested_change="${2:-}"
-      if [[ -z "$requested_change" ]]; then
-        echo "Missing value for --change" >&2
-        exit 1
-      fi
-      shift 2
-      ;;
-    *)
-      echo "Unknown argument: $1" >&2
-      exit 1
-      ;;
-  esac
+def pairs(items):
+    value = {}
+    for key, item in items:
+        if key in value:
+            raise ValueError('duplicate JSON key: ' + key)
+        value[key] = item
+    return value
+
+def reject_constant(value):
+    raise ValueError('invalid JSON constant: ' + value)
+
+def metadata(raw):
+    data = json.loads(raw, object_pairs_hook=pairs, parse_constant=reject_constant)
+    keys = ('id', 'context', 'state', 'lane', 'updatedAt')
+    if not isinstance(data, dict) or set(data) != set(keys) or any(not isinstance(data[k], str) for k in keys):
+        raise ValueError('Project requires exactly five string fields: ' + ', '.join(keys))
+    if data['context'] not in ('scntsts', 'aiio', 'personal', 'zhmitt'):
+        raise ValueError('unknown project context')
+    if not re.fullmatch(re.escape(data['context']) + r'/[A-Za-z0-9][A-Za-z0-9._-]{0,127}', data['id']):
+        raise ValueError('project id must be <context>/<safe ASCII slug of 1-128 characters>')
+    if data['state'] not in ('active', 'waiting', 'paused', 'done', 'dropped'):
+        raise ValueError('unknown project state')
+    lane = data['lane']
+    if (not lane.startswith('/') or len(lane.encode('utf-8')) > 4096
+            or any(ord(char) < 32 or ord(char) == 127 for char in lane)
+            or os.path.normpath(lane) != lane or lane.startswith('//')):
+        raise ValueError('lane must be a bounded canonical absolute path without control characters')
+    if not re.fullmatch(r'[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}Z', data['updatedAt']):
+        raise ValueError('updatedAt must use UTC YYYY-MM-DDTHH:MM:SSZ')
+    try:
+        datetime.strptime(data['updatedAt'], '%Y-%m-%dT%H:%M:%SZ')
+    except ValueError:
+        raise ValueError('updatedAt is not a valid UTC date/time') from None
+    return {key: data[key] for key in keys}
+
+def visible_lines(text):
+    # Keep line boundaries while removing hidden comments, including inline ones.
+    text = re.sub(r'<!--.*?(?:-->|\Z)', lambda m: '\n' * m[0].count('\n'), text, flags=re.S)
+    fence = None
+    for line in text.splitlines():
+        marker = re.match(r'^ {0,3}(`{3,}|~{3,})(.*)$', line)
+        if marker:
+            char, size = marker[1][0], len(marker[1])
+            if fence is None:
+                fence = (char, size)
+                continue
+            if char == fence[0] and size >= fence[1] and not marker[2].strip():
+                fence = None
+                continue
+        if fence is None:
+            yield line
+
+def read_record(path, relative):
+    # O_NOFOLLOW also closes the file-symlink race; nonregular records are skipped.
+    descriptor = os.open(path, os.O_RDONLY | os.O_NOFOLLOW | os.O_NONBLOCK)
+    with os.fdopen(descriptor, 'rb') as stream:
+        if not stat.S_ISREG(os.fstat(stream.fileno()).st_mode):
+            return
+        raw = stream.read(MAX_RECORD + 1)
+    if len(raw) > MAX_RECORD:
+        # A bounded header can conclusively exclude an unrelated large record.
+        for line in visible_lines(raw.decode('utf-8', errors='replace')):
+            if re.match(r'^[ \t]*Project[ \t]*:', line, re.I):
+                break
+            if re.match(r'^##[ \t]+', line):
+                return
+        raise ValueError('tasks.md exceeds 1 MiB; bounded read cannot publish or exclude its declaration')
+    text = raw.decode('utf-8')
+    top, current, sections = True, None, {}
+    for line in visible_lines(text):
+        heading = re.match(r'^##[ \t]+(.+?)\s*#*$', line)
+        if heading:
+            top = False
+            title = re.sub(r'\s+', ' ', heading[1].strip().lower())
+            key = {'outcome': 'outcome', 'blocker': 'blocker', 'blockers': 'blocker',
+                   'open gates': 'blocker', 'blocker/open gates': 'blocker',
+                   'blocker / open gates': 'blocker', 'next': 'nextStep',
+                   'next action': 'nextStep', 'next step': 'nextStep'}.get(title)
+            current = key if key not in sections else None
+            if current is not None:
+                sections[current] = []
+            continue
+        if top and re.match(r'^[ \t]*Project[ \t]*:', line, re.I):
+            declaration = dict(record=relative, project=None, sections=sections)
+            declarations.append(declaration)
+            if not line.startswith('Project: '):
+                errors.append(relative + ': Project must be one top-level Project: JSON line before the first ## heading')
+            elif len(line.encode('utf-8')) > MAX_LINE:
+                errors.append(relative + ': Project line exceeds 16 KiB')
+            else:
+                try:
+                    declaration['project'] = metadata(line[len('Project: '):])
+                except (ValueError, RecursionError) as exc:
+                    errors.append(relative + ': ' + str(exc))
+            continue
+        if current is not None:
+            sections[current].append(line)
+
+try:
+    changes = root / 'openspec' / 'changes'
+    # Never traverse a symlinked input directory, record, archive or declared lane.
+    if not (root / 'openspec').is_symlink() and not changes.is_symlink() and changes.is_dir():
+        with os.scandir(changes) as entries:
+            directories = []
+            for entry in entries:
+                if entry.name != 'archive' and entry.is_dir(follow_symlinks=False):
+                    directories.append(entry.name)
+                    if len(directories) > MAX_DIRS:
+                        raise ValueError('more than 4096 current change directories')
+        for name in sorted(directories):
+            path = changes / name / 'tasks.md'
+            relative = str(path.relative_to(root))
+            if path.is_symlink() or not path.is_file() or path.parent.is_symlink():
+                continue
+            try:
+                read_record(path, relative)
+            except (OSError, UnicodeError, ValueError) as exc:
+                errors.append(relative + ': ' + str(exc))
+except (OSError, ValueError) as exc:
+    errors.append(str(exc))
+
+if len(declarations) > 1:
+    result['status'] = 'conflict'
+    errors.insert(0, 'multiple Project declarations: ' + ', '.join(item['record'] for item in declarations))
+elif errors:
+    result['status'] = 'invalid'
+elif declarations:
+    declaration = declarations[0]
+    result['record'], result['project'] = declaration['record'], declaration['project']
+    result['isAuthoritativeLane'] = result['project']['lane'] == str(root)
+    result['status'] = 'declared' if result['isAuthoritativeLane'] else 'redirect'
+    if result['isAuthoritativeLane']:
+        for key in ('outcome', 'blocker', 'nextStep'):
+            result[key] = '\n'.join(declaration['sections'].get(key, [])).strip() or None
+result['errors'] = errors
+if args.json or args.format == 'json':
+    print(json.dumps(result, indent=2, ensure_ascii=True))
+else:
+    print('Project status: ' + result['status'])
+    if result['project']:
+        print('Project: ' + result['project']['id'] + '\nState: ' + result['project']['state'] + '\nLane: ' + result['project']['lane'])
+    for error in errors:
+        print('Error: ' + error)
+    print(result['evidenceLimit'])
+sys.exit(1 if result['status'] in ('invalid', 'conflict') else 0)
+PROJECT_STATUS
+    fi
 done
-
+# END PROJECT STATUS VIEW
 repo_root="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
-cd "$repo_root"
+exec python3 - "$repo_root" "$@" 3<&0 <<'PARSER'
+import argparse
+import json
+import os
+from pathlib import Path
+import re
+import sys
 
-changes_root="openspec/changes"
+p = argparse.ArgumentParser(description='Read tasks.md; check consistency, not runtime truth.')
+p.add_argument('--change', action='append')
+p.add_argument('--format', choices=('text', 'json'), default='text')
+p.add_argument('--json', action='store_true')
+p.add_argument('--all', action='store_true', help='Explicit derived overview; never writes a registry')
+p.add_argument('--record-stdin', action='store_true', help='Read a record supplied from the Git index')
+for flag in ('check-record', 'check-complete', 'check-preservation', 'quiet'):
+    p.add_argument('--' + flag, action='store_true')
+root = Path(sys.argv[1])
+a = p.parse_args(sys.argv[2:])
+if a.change is not None:
+    if len(a.change) != 1:
+        p.error('Exactly one --change is allowed')
+    a.change = a.change[0]
+if a.json:
+    a.format = 'json'
+if sum((a.check_record, a.check_complete, a.check_preservation)) > 1:
+    p.error('Choose exactly one consistency check')
+if a.all and a.change:
+    p.error('--all and --change are mutually exclusive')
+if a.record_stdin and (not a.change or a.all):
+    p.error('--record-stdin requires one --change')
+changes = root / 'openspec' / 'changes'
+if a.change and not re.fullmatch(r'[A-Za-z0-9][A-Za-z0-9._-]*', a.change):
+    p.error('Invalid change id; use one direct openspec/changes/<id> name')
+ids = [a.change] if a.change else sorted(x.name for x in changes.iterdir()
+    if x.name != 'archive' and x.is_dir() and (x / 'tasks.md').is_file()) if changes.is_dir() else []
+if not a.change and len(ids) > 1 and not a.all:
+    p.error('Multiple current records; pass --change <id> or explicitly request --all')
+if not ids and (a.check_record or a.check_complete or a.check_preservation):
+    p.error('No current tasks.md record; name the intended change')
 
-count_matches() {
-  local pattern="$1"
-  if command -v rg >/dev/null 2>&1; then
-    { rg -N "$pattern" "$2" || true; } | wc -l | tr -d ' '
-  else
-    grep -Ec "$pattern" "$2" || true
-  fi
-}
+def section_key(title):
+    s = re.sub(r'\s+', ' ', title.strip().lower())
+    if s.startswith('scope'):
+        return 'scope'
+    return {'acceptance criteria': 'acceptance', 'next action': 'next', 'next step': 'next',
+            'blockers': 'blocker', 'open gates': 'blocker'}.get(s, s)
 
-active_changes=()
-while IFS= read -r line; do
-  active_changes+=("$line")
-done < <(find "$changes_root" -mindepth 1 -maxdepth 1 -type d ! -name archive | sort)
-
-if [[ ${#active_changes[@]} -eq 0 ]]; then
-  if [[ "$json_output" == true ]]; then
-    cat <<EOF
-{
-  "change": "",
-  "state": "no_change",
-  "next_step": "Create a new change in openspec/changes/",
-  "tasks_total": 0,
-  "tasks_complete": 0
-}
-EOF
-  else
-    echo "Change: none"
-    echo "State: no_change"
-    echo "Tasks: 0/0"
-    echo "Next: Create a new change in openspec/changes/"
-  fi
-  exit 0
-fi
-
-change_dir=""
-if [[ -n "$requested_change" ]]; then
-  change_dir="$changes_root/$requested_change"
-  if [[ ! -d "$change_dir" ]]; then
-    echo "Active change not found: $requested_change" >&2
-    exit 1
-  fi
-elif [[ ${#active_changes[@]} -gt 1 ]]; then
-  echo "Multiple active changes detected. Use --change <change-id>." >&2
-  exit 1
-else
-  change_dir="${active_changes[0]}"
-fi
-
-change_id="$(basename "$change_dir")"
-proposal_exists=false
-design_exists=false
-tasks_exists=false
-verification_exists=false
-report_exists=false
-status_entry_exists=false
-spec_count=0
-tasks_total=0
-tasks_complete=0
-
-[[ -f "$change_dir/proposal.md" ]] && proposal_exists=true
-[[ -f "$change_dir/design.md" ]] && design_exists=true
-[[ -f "$change_dir/tasks.md" ]] && tasks_exists=true
-[[ -f "$change_dir/verification.md" ]] && verification_exists=true
-
-if [[ -d "$change_dir/specs" ]]; then
-  spec_count="$(find "$change_dir/specs" -type f -name 'spec.md' | wc -l | tr -d ' ')"
-fi
-
-if find workflow/state/reports -type f -name "*${change_id}*.md" | grep -q .; then
-  report_exists=true
-fi
-
-if [[ -f workflow/state/status.md ]] && grep -Fq "Change: ${change_id}" workflow/state/status.md; then
-  status_entry_exists=true
-fi
-
-if [[ "$tasks_exists" == true ]]; then
-  tasks_total="$(count_matches '^- \[( |x|X)\]' "$change_dir/tasks.md")"
-  tasks_complete="$(count_matches '^- \[[xX]\]' "$change_dir/tasks.md")"
-fi
-
-state="draft"
-next_step="Complete proposal and delta specs"
-
-if [[ "$proposal_exists" != true || "$spec_count" -eq 0 ]]; then
-  state="draft"
-  next_step="Complete proposal and delta specs"
-elif [[ "$design_exists" != true ]]; then
-  state="ready_for_design"
-  next_step="Write design.md"
-elif [[ "$tasks_exists" != true ]]; then
-  state="ready_for_tasks"
-  next_step="Write tasks.md"
-elif [[ "$tasks_total" -eq 0 || "$tasks_complete" -lt "$tasks_total" ]]; then
-  state="in_progress"
-  next_step="Complete remaining tasks"
-elif [[ "$verification_exists" != true || "$report_exists" != true || "$status_entry_exists" != true ]]; then
-  state="ready_for_verify"
-  next_step="Add verification.md and workflow evidence"
-else
-  state="ready_for_archive"
-  next_step="Archive the change into openspec/changes/archive/"
-fi
-
-if [[ "$json_output" == true ]]; then
-  cat <<EOF
-{
-  "change": "${change_id}",
-  "state": "${state}",
-  "next_step": "${next_step}",
-  "tasks_total": ${tasks_total},
-  "tasks_complete": ${tasks_complete}
-}
-EOF
-else
-  echo "Change: ${change_id}"
-  echo "State: ${state}"
-  echo "Tasks: ${tasks_complete}/${tasks_total}"
-  echo "Next: ${next_step}"
-fi
+def record(change):
+    path = changes / change / 'tasks.md'
+    if a.record_stdin:
+        text = os.fdopen(3, encoding='utf-8').read()
+    else:
+        if path.is_symlink() or path.parent.is_symlink() or not path.is_file():
+            raise ValueError(f'{change}: a regular tasks.md is required')
+        if path.resolve().parent.parent != changes.resolve():
+            raise ValueError(f'{change}: record escapes openspec/changes')
+        text = path.read_text(encoding='utf-8')
+    sections, meta, errors, all_boxes, visible = {}, {}, [], [], []
+    if text.count('<!--') != text.count('-->'):
+        errors.append('unclosed or unmatched HTML comment')
+    text = re.sub(r'<!--.*?(?:-->|\Z)', '', text, flags=re.S)
+    current, fence = None, None
+    for line in text.splitlines():
+        marker = re.match(r'^\s*(`{3,}|~{3,})', line)
+        if marker:
+            char, size = marker[1][0], len(marker[1])
+            if fence is None:
+                fence = (char, size)
+            elif char == fence[0] and size >= fence[1]:
+                fence = None
+            continue
+        if fence:
+            continue
+        visible.append(line)
+        heading = re.match(r'^##\s+(.+?)\s*#*$', line)
+        if heading:
+            current = section_key(heading[1])
+            if current in sections:
+                errors.append(f'duplicate section: {current}')
+            sections.setdefault(current, [])
+            continue
+        if current is not None:
+            sections[current].append(line)
+        else:
+            field = re.match(r'^(Status|State|Orchestration):\s*(.*?)\s*$', line, re.I)
+            if field:
+                key = field[1].lower()
+                if key in meta:
+                    errors.append(f'duplicate field: {key}')
+                meta[key] = field[2].lower()
+        box = re.match(r'^\s*[-*]\s+\[([ xX~])\]\s+(.+)', line)
+        if box:
+            all_boxes.append(box[1].lower() == 'x')
+    if fence:
+        errors.append('unclosed fenced block')
+    for key in ('outcome', 'acceptance', 'scope', 'tasks', 'verification', 'next'):
+        if not any(line.strip() for line in sections.get(key, [])):
+            errors.append(f'missing nonempty ## {key.title()}')
+    def boxes(key):
+        return [m for line in sections.get(key, [])
+                if (m := re.match(r'^\s*[-*]\s+\[([ xX~])\]\s+(.+)', line))]
+    criteria, tasks = boxes('acceptance'), boxes('tasks')
+    if not criteria:
+        errors.append('Acceptance requires explicit checklist criteria')
+    if not tasks:
+        errors.append('Tasks requires at least one checklist item')
+    checks, other_results = {}, []
+    for line in sections.get('verification', []):
+        item = re.match(r'^\s*-\s+(?:Test|Check):\s*(.+?)\s*$', line, re.I)
+        if not item:
+            continue
+        result = re.fullmatch(r'(.+?)\s+exit\s+([0-9]+)[.!]?', item[1])
+        if result:
+            checks[result[1]] = int(result[2])
+        else:
+            other_results.append(item[1])
+    states = set(meta.values())
+    terminal = {'done', 'complete', 'completed', 'ready_for_archive'}
+    known = terminal | {'ready_for_verify', 'open', 'in_progress', 'active_write', 'external_wait', 'user_action_pending', 'parked', 'blocked', 'waiting', 'checkpointed'}
+    if states - known:
+        errors.append('unknown explicit status/orchestration state')
+    completion = list(errors)
+    if not all(all_boxes):
+        completion.append('unchecked checklist items remain; pending CI/user action is not completion')
+    if any(code != 0 for code in checks.values()):
+        completion.append('Verification records a failed command result')
+    if any(re.match(r'(?:pending|waiting|blocked|not (?:yet )?(?:run|verified|executed))\b|(?:failed|failure)(?:[.!:]|$)', result, re.I)
+           or re.match(r'(?:CI|review|deployment|runtime)(?::\s*|\s+(?:is\s+)?)(?:pending|waiting|blocked|failed|failure|not (?:yet )?(?:run|verified|executed))\b', result, re.I)
+           or re.search(r'\b(?:pending|waiting|not (?:yet )?(?:run|verified|executed)|failed|failure)[.!]?$', result, re.I)
+           for result in other_results):
+        completion.append('Verification records an unresolved Test/Check result')
+    # Check declared statuses, not arbitrary prose mentioning negative cases.
+    unresolved = re.compile(r'^\s*(?:[-*]\s*)?(?:(?:(?:Status|State|Result|CI|Review|Verification):\s*|(?:CI|review|deployment|runtime)\s+(?:is\s+)?)(?:pending|waiting|blocked|not (?:yet )?(?:run|verified|executed)|failed|failure)\b|(?:pending|waiting|blocked|not (?:yet )?(?:run|verified|executed)|failed|failure)[.!]?\s*$)', re.I)
+    if any(unresolved.search(line) for line in sections.get('verification', [])):
+        completion.append('Verification explicitly records an unresolved failed/pending/unexecuted result')
+    if states - terminal:
+        completion.append('record explicitly remains open, waiting, blocked, parked or active')
+    next_step = '\n'.join(sections.get('next', [])).strip()
+    terminal_next = bool(re.fullmatch(r'(?:[-*]\s*)?(?:none|no (?:required|further) work(?: remains)?|nothing remains|required work complete)[.!]?', next_step, re.I))
+    if not terminal_next:
+        completion.append('Next must explicitly say None / No required work remains before completion')
+    blocker_lines = sections.get('blocker', []) + [line for line in visible if re.match(r'^\s*(?:-\s*)?(?:Blocker|Open gates):', line, re.I)]
+    blocker = '\n'.join(dict.fromkeys(blocker_lines)).strip()
+    if blocker and not re.fullmatch(r'(?:[-*]\s*)?(?:(?:Blocker|Open gates):\s*)?(?:none|no (?:open )?(?:gates|blockers))[.!]?', blocker, re.I):
+        completion.append('an explicit blocker/open gate remains')
+    complete = not completion
+    preservation = list(errors)
+    if not blocker:
+        preservation.append('Preservation requires explicit ## Blocker or Blocker: (None is allowed)')
+    if terminal_next or not next_step or re.fullmatch(r'(?:todo|tbd|pending|continue|complete remaining tasks)[.!]?', next_step, re.I):
+        preservation.append('Preservation requires a concrete nonterminal Next action')
+    if complete:
+        preservation.append('Record is complete; use change-done, not an incomplete checkpoint')
+    waiting = states & {'external_wait', 'user_action_pending', 'parked', 'blocked', 'waiting'}
+    tc = sum(m[1].lower() == 'x' for m in tasks)
+    ac = sum(m[1].lower() == 'x' for m in criteria)
+    if waiting:
+        state = next(v for v in ('external_wait', 'user_action_pending', 'blocked', 'waiting', 'parked') if v in waiting)
+    elif errors:
+        state = 'draft'
+    elif complete:
+        state = 'ready_for_archive'
+    elif tc == len(tasks) and ac == len(criteria):
+        state = 'ready_for_verify'
+    else:
+        state = 'active_write' if 'active_write' in states else 'in_progress'
+    return dict(change=change, record=str(path.relative_to(root)), state=state,
+                tasks_total=len(tasks), tasks_complete=tc, acceptance_total=len(criteria), acceptance_complete=ac,
+                verification_results=checks, next_step=next_step, complete=complete,
+                record_errors=errors, completion_errors=completion, preservation_errors=preservation,
+                evidence_limit='Consistency of declared results only; no test, CI, review or runtime is executed or attested here.')
+try:
+    records = [record(change) for change in ids]
+except (OSError, UnicodeError, ValueError) as exc:
+    p.exit(1, f'{exc}\n')
+failed = False
+for r in records:
+    key = ('completion_errors' if a.check_complete else 'preservation_errors' if a.check_preservation else 'record_errors' if a.check_record else None)
+    if key and r[key]:
+        failed = True
+        print(r['change'] + ': ' + '; '.join(r[key]), file=sys.stderr)
+if not a.quiet:
+    if a.format == 'json':
+        print(json.dumps(records if a.all else records[0] if records else dict(change='', state='no_change', next_step='No current change record'), indent=2))
+    elif not records:
+        print('Change: none\nState: no_change\nNext: No current change record')
+    else:
+        for r in records:
+            print(f"Change: {r['change']}\nState: {r['state']}\nTasks: {r['tasks_complete']}/{r['tasks_total']}\nAcceptance: {r['acceptance_complete']}/{r['acceptance_total']}\nNext: {r['next_step']}")
+        if a.check_complete and not failed:
+            print('Done consistency gate passed. Declared results were not executed or independently attested by this command.')
+sys.exit(1 if failed else 0)
+PARSER

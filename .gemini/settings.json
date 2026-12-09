@@ -5,32 +5,16 @@
   "agents": {
     "overrides": {
       "opsx-implementer": {
-        "enabled": true,
-        "runConfig": {
-          "maxTurns": 20,
-          "maxTimeMinutes": 20
-        }
+        "enabled": true
       },
       "opsx-reviewer": {
-        "enabled": true,
-        "runConfig": {
-          "maxTurns": 16,
-          "maxTimeMinutes": 15
-        }
+        "enabled": true
       },
       "opsx-verifier": {
-        "enabled": true,
-        "runConfig": {
-          "maxTurns": 16,
-          "maxTimeMinutes": 15
-        }
+        "enabled": true
       },
       "opsx-session-closer": {
-        "enabled": true,
-        "runConfig": {
-          "maxTurns": 10,
-          "maxTimeMinutes": 10
-        }
+        "enabled": true
       }
     }
   }

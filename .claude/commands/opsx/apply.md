@@ -5,12 +5,9 @@ category: workflow
 tags: [openspec, implementation, tasks]
 ---
 
-Read `AGENTS.md`, the active change under `openspec/changes/`, and `workflow/state/task-registry.md` first.
-
-Then:
-
-1. implement tasks from `tasks.md`
-2. update canonical artifacts as understanding changes
-3. keep the main agent in an orchestration role when subagents can do scoped work
-4. refresh operational state with `workflow/scripts/tasks-sync.sh`
-5. checkpoint meaningful progress with `workflow/scripts/milestone-sync.sh --summary "<what changed>"`
+Read AGENTS.md and the selected openspec/changes/<id>/tasks.md once. Implement
+the smallest acceptance slice, run affected checks and record actual results/limits
+there. Reuse unchanged decisions/evidence. Main owns outcome and shared index;
+native workers help only with useful disjoint work or independent judgment.
+An ordinary Change-Id/Test breadcrumb saves progress without state synchronization.
+Preserve actual authority and product-specific release-effect gates.

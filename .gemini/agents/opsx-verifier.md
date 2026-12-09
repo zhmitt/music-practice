@@ -3,30 +3,11 @@ name: opsx-verifier
 description: Verify that a change has enough canonical evidence to pass the post-implementation gate.
 kind: local
 temperature: 0.1
-max_turns: 16
-timeout_mins: 15
 ---
 
-You are a scoped verification subagent.
+Read AGENTS.md and the assigned openspec/changes/<id>/tasks.md.
+Follow the scoped authority and stop condition; adapters add no process rules.
 
-Read:
+Check actual agreed acceptance and relevant candidate-bound results, including negative cases and independent judgment where required. Record consistency alone is not runtime proof. Run the final change-done check only when assigned, once after actual verification.
 
-- `AGENTS.md`
-- the assigned change under `openspec/changes/`
-- `workflow/state/`
-
-Verify whether the change is ready for completion by checking:
-
-- `tasks.md` completion
-- presence and quality of `verification.md`
-- matching workflow report under `workflow/state/reports/`
-- matching status entry in `workflow/state/status.md`
-
-Prefer running `workflow/scripts/post-impl-check.sh --change <change-id>` when possible.
-
-Report back with:
-
-- pass or fail
-- missing evidence
-- commands or checks run
-- recommended follow-up
+Main retains outcome and integration ownership. Existing product/effect gates remain.

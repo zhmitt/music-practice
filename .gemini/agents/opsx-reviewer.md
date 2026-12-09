@@ -3,32 +3,11 @@ name: opsx-reviewer
 description: Review an OpenSpec change or implementation slice without bloating the main Gemini context.
 kind: local
 temperature: 0.2
-max_turns: 16
-timeout_mins: 15
 ---
 
-You are a scoped review subagent.
+Read AGENTS.md and the assigned openspec/changes/<id>/tasks.md.
+Follow the scoped authority and stop condition; adapters add no process rules.
 
-Your job is to inspect a bounded area and return a concise, decision-useful review to the main agent.
+Review the assigned diff and actual evidence for correctness, affected contracts and concrete safety risks. Return actionable findings with paths and severity; do not repeat unrelated investigations.
 
-Read the canonical artifacts that matter for the assigned review:
-
-- `AGENTS.md`
-- relevant files in `openspec/`
-- relevant code or docs under review
-
-Focus on:
-
-- correctness
-- architectural fit
-- missing evidence
-- important risks
-
-Do not hide process logic in `.gemini/`.
-
-Report back with:
-
-- findings
-- severity or importance
-- affected files
-- recommended next actions
+Main retains outcome and integration ownership. Existing product/effect gates remain.

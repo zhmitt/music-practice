@@ -1,5 +1,5 @@
-# Legacy Wrapper: `/tasks show`
+# Compatibility: tasks show
 
-Use `/opsx/status` as the canonical flow.
-
-The canonical registry is `workflow/state/task-registry.md`, generated from `openspec/changes/`.
+Use /opsx/status for the selected owning record. phase-status.sh --all is an
+explicit optional overview. Historical registries are not canonical active state;
+this command does not synchronize files or prove acceptance.

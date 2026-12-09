@@ -18,18 +18,6 @@ They must operate against the shared repo truth above and must not create new op
 
 If you encounter template placeholders or initializer-era docs, treat them as legacy seed material rather than as canonical workflow instructions.
 
-## Done-Disziplin und Volume-Falle
+## Completion
 
-Die "Volume-Falle": Viele Changes parallel implementiert, einige fälschlich
-als done gemeldet (Util geschrieben, nirgends importiert; Schema verschärft,
-nicht aktiviert; re-exports vergessen; Script fehlt komplett). Typecheck +
-Test blieben grün, weil sie den ungetesteten Pfad nicht testen.
-
-Die Sections "Definition of Done", "Parallel Work Limit" und "Sub-Agent
-Output Format" in AGENTS.md sind verbindlich, nicht optional.
-
-**Vor jedem `done`/`fertig`/`implementiert`/`deployed`-Claim:**
-`workflow/scripts/change-done.sh --change <id>` exit 0 prüfen.
-
-**Bei Mass-Sweeps (>3 parallele Changes):** nach jeweils 3 Changes
-change-done.sh-Gate, bevor der nächste Batch startet.
+Use actual connected-entrypoint evidence and applicable product/effect checks. The read-only change-done helper is optional; explicit Workflow-Complete commits check their indexed record without a prior manual call. Ordinary saves never imply completion. The Bash Git-bypass safety guard remains active.

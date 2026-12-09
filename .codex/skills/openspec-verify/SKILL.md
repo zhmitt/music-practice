@@ -3,23 +3,11 @@ name: openspec-verify
 description: Verify that a change has enough evidence to be treated as complete.
 ---
 
-First run:
-
-```bash
-workflow/scripts/post-impl-prepare.sh --summary "<what changed>"
-```
-
-For intermediate progress checkpoints, prefer:
-
-```bash
-workflow/scripts/milestone-sync.sh --summary "<what changed>"
-```
-
-Then confirm:
-
-- tasks are complete
-- `verification.md` exists
-- `workflow/state/status.md` contains a matching entry
-- `workflow/state/reports/` contains a matching report
-
-Then run `workflow/scripts/post-impl-check.sh`.
+Read AGENTS.md and the selected owning tasks.md. Check actual acceptance,
+connected callers and relevant positive/negative contracts on the exact candidate.
+Reuse valid unchanged evidence; retain applicable independent review and effect
+gates. Record actual commands/results and limits in that same record.
+workflow/scripts/change-done.sh --change <id> is an optional consistency check;
+Workflow-Complete commits check the indexed record without a prior manual call.
+Neither proves evidence sufficient. Pending CI/runtime/review remains pending.
+No extra verification/report/status/registry files are required.

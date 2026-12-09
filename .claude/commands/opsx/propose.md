@@ -5,14 +5,8 @@ category: workflow
 tags: [openspec, planning, governance]
 ---
 
-Read `AGENTS.md` and `openspec/config.yaml` first.
-
-Then:
-
-1. identify whether the request is non-trivial
-2. create or refine an active change in `openspec/changes/<change-id>/`
-3. ensure `proposal.md`, delta specs, `design.md`, and `tasks.md` are coherent
-4. keep tool-specific details out of the canonical artifacts unless the change is adapter-specific
-
-Prefer the canonical OpenSpec artifacts over any tool-local memory or conventions.
-
+Read AGENTS.md and openspec/config.yaml. For non-trivial work create or refine
+only openspec/changes/<id>/tasks.md with Outcome, a few concrete Acceptance
+checkboxes, Scope/non-goals, short Tasks, actual Verification and Next.
+Tiny restorative fixes need no scaffolding. Add product specs/design only when
+they clarify an actual changed contract; they are not a mandatory file bundle.
