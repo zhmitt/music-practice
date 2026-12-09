@@ -2,50 +2,70 @@
 
 This repository uses an OpenSpec-first hybrid workflow.
 
-## Canonical Truth
+Optional tools are documented in [docs/tool-candidates.md](docs/tool-candidates.md);
+listing one does not authorize installation or rollout.
 
-The only canonical workflow surfaces are:
+# Shared delivery core
 
-- [AGENTS.md](/Users/mschmitt/Documents/Git/music-practice/AGENTS.md)
-- [openspec/](/Users/mschmitt/Documents/Git/music-practice/openspec)
-- [workflow/](/Users/mschmitt/Documents/Git/music-practice/workflow)
+## One record, three stages
 
-These layers are adapters or legacy reference only:
+The goal is to deliver an accepted useful change safely with the least repeated work.
 
-- [CLAUDE.md](/Users/mschmitt/Documents/Git/music-practice/CLAUDE.md)
-- [CODEX.md](/Users/mschmitt/Documents/Git/music-practice/CODEX.md)
-- [GEMINI.md](/Users/mschmitt/Documents/Git/music-practice/GEMINI.md)
-- [codex/](/Users/mschmitt/Documents/Git/music-practice/codex)
-- [`.specify/`](/Users/mschmitt/Documents/Git/music-practice/.specify)
+1. **Develop:** inspect actual cwd, branch/HEAD, index and dirty ownership; read
+   this contract and the selected change once. For non-trivial work keep one
+   `openspec/changes/<id>/tasks.md` with Outcome, a few concrete Acceptance
+   checkboxes, Scope/non-goals, short Tasks, actual Verification and Next action.
+   Tiny restorative fixes, comments and typos need no change scaffolding.
+   Implement the smallest useful slice and run its focused checks. An ordinary
+   commit saves progress; it is not integration, release or completion approval.
+2. **Integrate:** the integration owner checks the exact candidate against agreed
+   acceptance, affected contracts and appropriate regression checks. Reuse valid
+   results for unchanged dependencies. Record actual commands/results and limits
+   once in the owning record; link existing CI/artifacts instead of copying them.
+   Check the changed user path through its actual callers and dependencies early,
+   including required runtime flags, data indexes, consumers and transport limits.
+   Before costly CI or a personal release handoff, check actual prerequisites
+   through the effect caller's read-only path under its actual execution environment:
+   invocation/interpreter (including shell/container defaults), configuration,
+   access, capability and failure propagation. Script existence or a wrapper's
+   assumed environment is not evidence. Run control gates and actual prerequisites
+   before dependent expensive jobs; stop that path on failure. Run independent
+   checks in parallel; final acceptance still requires all applicable results.
+3. **Release effects:** before a deploy, migration or provider operation, verify
+   authority, exact target/candidate/configuration, relevant positive and negative
+   outcomes, recovery and bounded execution. Existing Production, IAM/secrets,
+   payment, privacy, legal, integrity and irreversible-action controls stay at
+   their actual effect boundary. Saving a commit never grants those permissions.
 
-## Core Rules
+## Evidence and completion
 
-1. Non-trivial work stays spec-first.
-2. Active work belongs in `openspec/changes/<change-id>/`.
-3. Session state, roadmap, pending user tests, reports, and carry-over live in `workflow/state/`.
-4. Do not create new operational truth in `codex/` or `.specify/`.
-5. Do not commit implementation changes without canonical post-implementation evidence.
+- Tests prove only what they exercise. A utility must be connected to its actual
+  caller; a provider response alone does not prove a usable customer journey.
+  Acceptance needs evidence on the relevant candidate, including environment and
+  frontend/configuration identities where those affect the result.
+- Select checks for the changed slice: a focused check for isolated reversible
+  work; affected acceptance/regression checks for normal behavior; relevant
+  independent review, negative cases and environment evidence for concrete
+  security/privacy/payment/legal/data-integrity/Production risks. Broad product
+  labels alone never require a full suite or another worker.
+- Rerun a check only when its attested dependency changed, it failed, or a real
+  unresolved risk requires it. A new commit hash caused solely by documentation
+  does not itself invalidate unchanged test inputs. Reuse trusted results for
+  unchanged dependencies; refresh mutable effect conditions at their effect boundary.
+  Immutable audit, professional judgment and time/identity-bound permissions still apply.
+- Mark acceptance/tasks complete only from actual results. The optional
+  `workflow/scripts/change-done.sh --change <id>` checks record consistency;
+  it does not judge evidence sufficiency or execute tests. `Workflow-Complete: <id>`
+  requests that check for the committed record; no preceding manual call is needed.
+  Pending CI/review/runtime acceptance remains pending. Only that explicit trailer
+  invokes the commit completion gate; checkbox state or supporting-record edits
+  never turn an ordinary save into completion.
+- Status, registry, NEXT-SESSION, reports, verification files, agent-role logs and
+  milestone bundles are not additional mandatory truth. Historical files remain
+  history; optional views are derived. Do not run synchronization or scaffolding
+  after every edit. No opt-in or parallel legacy validator governs new work.
 
-## Team Pattern
-
-The preferred operating model remains:
-
-- main agent as tech lead / orchestrator
-- delegated worker agents or subagents for implementation, review, verification, testing, and bounded diagnosis
-- in Codex, prefer `explorer` for read-only investigation and `worker` for bounded execution with explicit ownership and disjoint write sets
-- run parallel agents when scopes are cleanly separated and the next local step is not blocked
-- report-back into canonical artifacts or concise summaries
-
-Claude native subagents, Gemini native subagents, and Codex app multi-agent flows are valid accelerators here.
-
-## Product-Specific Constraints
-
-- ToneTrainer is a practice companion, not a teacher replacement.
-- Feedback should stay descriptive and confidence-oriented, not punitive or gamified.
-- Pitch, rhythm, and progress features must work for young learners and returning adults, not only advanced musicians.
-- Because the repository currently contains product specs and mockups rather than a full runtime, changes must distinguish clearly between product intent, prototype UI, and implemented behavior.
-
-## Workspace ownership and branch handoff
+## Ownership, scope and continuation
 
 - At session start, fetch origin and compare the checkout with its upstream.
   If local main is behind or has diverged from origin/main, report it before
@@ -60,190 +80,118 @@ Claude native subagents, Gemini native subagents, and Codex app multi-agent flow
   existing ownership, preservation and managed-worktree cleanup safeguards;
   this is owned cleanup, not general tidying.
 
-Every active line of work must use one explicit workspace mode at a time:
+- Main owns outcome, integration and the shared Git index. Default to the primary
+  main checkout; verify actual loaded instructions and record any temporary lane.
+  Never rebind a live checkout to manufacture that default. Preserve unrelated
+  dirty/index work; stage exact owned paths/hunks, never broad add/reset/clean.
+  One responsible change may atomically update supporting records or move the
+  project declaration; those edits do not create additional implementation owners.
+- Use native workers when disjoint parallel work, expertise or independent
+  judgment or context isolation benefits delivery. Main keeps outcome and
+  integration responsibility and continues after results return. Tiny coherent
+  actions can stay local. For worker selection and dispatch read delegation.md
+  below: use scoped fresh context and actual dependencies, no compulsory role
+  roster, model tier, visible chat or separate worktree.
+- Only current writers consume a writing lane. Serialize overlapping files,
+  shared index and external resources. A parked change or CI wait does not freeze
+  independent product work. New findings default to follow-up, not extra tasks.
+  Optional maintenance blocks delivery only for an actual shared resource conflict
+  or a dependency needed for safe recovery.
+- After two failed approaches, two unplanned fixes or three commits without
+  acceptance progress, reconsider the simplest path. Replace superseded scope
+  in the same record; do not append a second process or reset-script ritual.
+  Keep only controls tied to an agreed outcome or concrete risk. Do not assume
+  seamless availability, exact equality of naturally changing state, or a new
+  release controller is required. Reuse the existing path across environments
+  while preserving their distinct configuration, permissions and human gates.
+- Choose methods and tools for the task rather than prescribing a fixed sequence.
+  Skills are optional aids unless the user or a concrete effect boundary requires
+  them. Keep a rule only for an actual outcome or risk; do not turn each incident
+  into a permanent instruction. Evaluate changes on normal delivery outcomes,
+  rework and elapsed time in the existing record, not another benchmark platform.
+- Continue authorized next actions after a worker or external operation ends;
+  terminal monitoring is not delivery. Use one quiet owner/observer with bounded
+  backoff and timeout, never duplicate polling. Recurring monitors require an
+  explicit user request. Do not promise continuation across a stopped runtime.
+- Before a real handoff/wait, preserve the exact candidate, result/blocker, open
+  gates and next action in the owning record. A durable incomplete-work commit
+  uses `Workflow-Checkpoint: <id>` and that staged record; no six-file bundle.
+  Checkpoints preserve work and never imply Done. Do not cancel or restart an
+  operation merely to adopt this process.
 
-- `tool-managed workspace`
-  - The chat or app owns the branch/worktree lifecycle.
-  - Hidden tool worktrees or detached thread state may exist.
-  - Prefer this mode when an existing chat should continue.
-- `manual git worktree`
-  - A human or script owns `git worktree add` and the branch checkout.
-  - Open a new chat in that exact folder instead of rebinding an older chat that still points somewhere else.
-- `primary workspace`
-  - The top-level checkout is the default stable repo entrypoint.
-  - Do not treat it as a surprise branch-rebind target when other workspace modes are active.
+## Authority and communication
 
-Rules:
+- Authority is the intersection of user scope, repository rules and actual runtime
+  capability. Production, IAM/secrets/permissions, real payments, new/unbounded
+  cost, public communication, irreversible deletion, material scope expansion and
+  push/merge require explicit authority. A bounded non-production authorization
+  covers only its named target and allowed chain, never these exclusions by default.
+- Execute already-authorized recovery. Ask only for an actual human decision or
+  unavailable required capability; reuse existing decisions. A denial does not
+  authorize another method across the same boundary. Native controls always apply.
+  Prepare authority for the complete concrete acceptance journey, including its
+  mail/provider effects, once; do not fragment it into predictable per-step asks.
+- Search narrowly with rg, read changed dependencies rather than full histories,
+  and return concise results. Keep large logs in owned artifacts. A worker returns
+  changed paths, actual checks/results, limits and any blocker; no mandatory prose
+  labels or role-age telemetry. Main verifies concrete discrepancies, not the
+  same investigation again by default.
+  Cross-session messages are for a needed decision, resource conflict, assistance
+  or agreed completion; routine documentation-only progress stays in its record.
+- Cleanup requires exact ownership, preserved unique/index/dirty work, no active
+  owner/operation or diagnostic need, and actual cleanup authority. Never force
+  removal, archive chats or delete worktrees merely to tidy process state.
+- Keep project storage bounded by actual filesystem capacity and the complete
+  operation's additional peak, not an unexplained cache-size quota. At terminal
+  handoff and during authorized periodic maintenance, apply the storage rules in
+  `workflow/procedures/preservation.md`, including project-owned Codex artifacts.
 
-1. One branch, one ownership mode at a time.
-2. If an existing chat should continue, let the tool manage that branch and do not create a parallel manual worktree for it.
-3. If a manual git worktree is created, continue the work in a new chat opened in that exact workspace path.
-4. Before freeing a branch from a manual worktree back to a tool-managed workspace, create a checkpoint commit or an explicit stash first. Prefer a pushed checkpoint when the work is important or the app behavior is uncertain.
-5. Handoffs between tools or workspaces must record the change id when present, branch name, commit hash or stash reference, current workspace mode, and intended target workspace or tool.
-6. Run `workflow/scripts/workspace-status.sh` before branch/worktree handoffs when there is any doubt about current ownership.
+## File-based project overview
 
-## Workflow
+Change owners update their existing owning `tasks.md` at a meaningful result,
+blocker or handoff, with actual Verification, Blocker and Next; no per-edit report.
+Keep the current result, open acceptance and one Blocker/Next concise and easy to
+find. Replace superseded instructions; link Git/CI/artifact history instead of
+accumulating successive active plans or copying logs into the current record.
+Main keeps exactly one current project declaration above the first section in
+the authoritative lane's owning `openspec/changes/<id>/tasks.md`:
 
-### Start / Resume
+`Project: {"id":"scntsts/example-app","context":"scntsts","state":"active","lane":"/absolute/physical/repository-root","updatedAt":"2026-10-27T06:00:00Z"}`
 
-1. Read [workflow/state/NEXT-SESSION.md](/Users/mschmitt/Documents/Git/music-practice/workflow/state/NEXT-SESSION.md)
-2. Read [workflow/state/task-registry.md](/Users/mschmitt/Documents/Git/music-practice/workflow/state/task-registry.md)
-3. Check canonical state with:
+These five keys are the complete metadata contract. `context` is explicitly
+assigned `scntsts`, `aiio`, `personal` or `zhmitt`; `id` is `<context>/<repo-slug>`.
+`state` is Main's project lifecycle: `active`, `waiting`, `paused`, `done` or
+`dropped`. It never follows from change checkboxes, inactivity, CI or a commit.
+`lane` names the actual physical working root; `updatedAt` is the last meaningful
+declaration in UTC, not proof of execution or authority to win conflicts.
+Main establishes it when a derived project joins the overview and moves it,
+rather than copying it, when its owning record changes. Other changes keep their
+own work records without a second project declaration.
 
-```bash
-workflow/scripts/phase-status.sh
-```
+`workflow/scripts/phase-status.sh --project --format json` is an optional read-only
+view. Missing/invalid/conflicting declarations remain unknown or conflicted;
+stale Primarys and file mtimes cannot replace a named lane. Readers follow only
+approved repository/lane/context mappings. Active views include `active`/`waiting`;
+`paused`/`done`/`dropped` keep their history. No second status file, registry,
+commit gate, source execution or agent wake-up is required. Declared status never
+attests approval, tests, deployment or live acceptance.
 
-### During Work
+## Conditional details — read only for the action
 
-- Update or create the active change in `openspec/changes/`
-- Keep `tasks.md` current
-- Refresh registry state with:
+| Action | Procedure |
+| --- | --- |
+| Startup, integration or external-result continuation | workflow/procedures/execution-ownership.md |
+| Useful worker dispatch | workflow/procedures/delegation.md |
+| External effects or a capability/authority gap | workflow/procedures/authority.md |
+| Local build or release artifacts, handoff, durable checkpoint or cleanup | workflow/procedures/preservation.md |
+| Final verification, archive or hook maintenance | workflow/procedures/verification.md |
+| Scope change or candidate-bound release evidence | workflow/procedures/scope.md |
+| Adapter or starter customization | workflow/procedures/adapters.md |
 
-```bash
-workflow/scripts/tasks-sync.sh
-workflow/scripts/tasks-sync.sh --check
-workflow/scripts/milestone-sync.sh --summary "..."
-workflow/scripts/post-impl-prepare.sh --summary "..."
-```
 
-### Before Commit
+## Product-Specific Constraints
 
-Run:
-
-```bash
-workflow/scripts/milestone-check.sh --staged --mode warn
-workflow/scripts/post-impl-check.sh
-```
-
-If behavior, docs, or session state changed, also update:
-
-- [workflow/state/status.md](/Users/mschmitt/Documents/Git/music-practice/workflow/state/status.md)
-- [workflow/state/NEXT-SESSION.md](/Users/mschmitt/Documents/Git/music-practice/workflow/state/NEXT-SESSION.md)
-- [workflow/state/pending-usertests.md](/Users/mschmitt/Documents/Git/music-practice/workflow/state/pending-usertests.md)
-
-### Close Session
-
-```bash
-workflow/scripts/session-close.sh --summary "..."
-workflow/scripts/worktree-doctor.sh
-workflow/scripts/worktree-doctor.sh --branch <branch>
-workflow/scripts/worktree-close.sh --summary "..."
-workflow/scripts/worktree-close.sh --summary "..." --remove --change <change-id>
-```
-
-## Legacy Handling
-
-- `.specify` is frozen legacy product and workflow history.
-- `codex/` is a compatibility layer, not the canonical workflow source.
-- Read legacy files only when you need historical context.
-- Do not append new status, plans, tasks, or reports there.
-
-## Definition of Done
-
-**Done = `workflow/scripts/change-done.sh --change <id>` exit 0. Nichts anderes
-zaehlt als Done.**
-
-`pnpm typecheck` + `pnpm test` ist ausschliesslich Beweis fuer "kompiliert +
-bestehende Tests gruen" -- kein Beweis fuer "Spec erfuellt" oder
-"Implementation korrekt".
-
-### Beweis-Typen pro Change-Typ
-
-| Change-Typ | Pflicht-Beweis |
-|---|---|
-| **Bug-Fix** | Failing-Test (vor Fix) -> Passing-Test (nach Fix). Test-Name muss in Commit-Message oder Report stehen. |
-| **Feature** | Smoke-Test (CLI ausfuehren, Browser oeffnen, Test-Output zeigen) + Test-Datei oder Recording. |
-| **Refactor** | Vor/Nach-Inventur identisch. Function-Signaturen + Public-API gleich. Test-Snapshot-Diff = leer. |
-| **Migration** | Sample-Vergleich alt vs neu (1% der Records oder repraesentativer Sample). Beweis: Diff-Output. |
-| **Security-Hardening** | Penetrations-Versuch (curl/script) muss failen. Beweis: failing-Output protokolliert. |
-| **Performance-Optimierung** | Vor/Nach-Messung mit definiertem Threshold. Beweis: Zahlen vor/nach. |
-| **Doc-Update** | Cross-Reference-Check (Doc claimt X exists -> grep findet X). Beweis: grep-Output. |
-| **Spec/Workflow-Change** | Selbst-Anwendbarkeit (das neue Workflow auf einen Sample-Change angewendet -> gruen). |
-
-Verification-Pipeline: `workflow/scripts/change-done.sh`
-
-### Historischer Cutoff
-
-Die change-done.sh-Pflicht gilt **ab Change openspec-verification-toolchain** (eingefuehrt 2026-04-29).
-Aeltere Changes koennen als historischer Audit-Snapshot abgehakt werden.
-
-Fuer jeden neuen Change (>= openspec-verification-toolchain): kein `done`-Claim ohne
-`change-done.sh --change <id>` exit 0.
-
-## Parallel Work Limit
-
-**Max 3 unverifizierte Claims gleichzeitig in Flight.**
-
-"Unverifiziert" bedeutet: noch kein `workflow/scripts/change-done.sh --change
-<id>` exit 0.
-
-Vor dem 4. parallelen Claim muessen fuer die ersten 3 change-done.sh-Gates
-abgeschlossen sein.
-
-**Dokumentierter Failure-Mode:** Audit-Sweep mit vielen parallelen Changes
-ohne Pro-Change-Gate fuehrt zu falsch-als-done gemeldeten Implementations.
-Drift wird erst spaeter entdeckt. Beispiele: Util geschrieben aber nicht
-importiert; Schema verschaerft aber nicht aktiviert; Script fehlt komplett;
-re-exports vergessen. Typecheck + Tests blieben durchgehend gruen.
-
-Diese Regel gilt unabhaengig vom Tool-Author -- Claude, Codex, Gemini. Die
-Volume-Falle ist tool-unabhaengig.
-
-## Sub-Agent Output Format
-
-Jede Sub-Agent-Antwort, die Claim-Verben nutzt ("implemented", "fixed",
-"done", "complete", "tested", "deployed", "verified", "ready"), **muss** einen
-Evidence-Block am Ende der Antwort enthalten:
-
-```
-Implemented:
-- <file:lines> -- <was konkret>
-Skipped/Out-of-Scope:
-- <reason>
-Verified:
-- <command> exit <code>
-- <test-name>: result
-NOT verified:
-- <was wurde NICHT geprueft, woran koennte gelogen worden sein>
-Drift-risk:
-- <Util geschrieben aber nicht importiert? Test geschrieben aber nicht
-   ausgefuehrt? Refactor angekuendigt aber Caller nicht migriert?>
-```
-
-Tech-Lead-Regel: Sub-Agent-Antwort ohne diesen Block = nicht akzeptiert.
-
-## Sub-agent failsafe
-
-### Hook-Failsafe-System
-
-Der Sub-Agent- und Workflow-Einsatz wird durch ein dreistufiges
-Hook-System hart erzwungen (Implementierung: `.claude/hooks/` und
-`workflow/scripts/agent-evidence-check.sh`):
-
-1. **Gate 1 — PreToolUse-Block auf Edit/Write/MultiEdit/NotebookEdit**
-   (`.claude/hooks/gate-edit.sh`). Blockiert Edits an Code-Dateien
-   (`.ts/.tsx/.js/.jsx/.py/.rs/.go/.sh/…`), wenn in den letzten 4 h kein
-   `Plan`- oder `Explore`-Sub-Agent gelaufen ist. Whitelist (keine
-   Sperre): `*.md`, `*.json/yml/yaml/toml`, `openspec/`, `workflow/`,
-   `docs/`, `.claude/`, `.git-hooks/`, `.workflow-evidence/`, Dotfiles.
-2. **Gate 2 — PreToolUse-Block auf Bash**
-   (`.claude/hooks/gate-bash.sh`). Blockiert `git commit --no-verify`,
-   `git commit -n`, `git push --no-verify`, `git -c core.hooksPath=…`
-   und `--no-gpg-sign`.
-3. **Gate 3 — Pre-Commit-Advisory**
-   (`workflow/scripts/agent-evidence-check.sh`). Warnt (nicht-blockierend)
-   wenn beim Commit von Code-Dateien kein `test-runner`-Sub-Agent in den
-   letzten 30 min lief, und zeigt `CLAUDE_HOOKS_OFF`-Bypasses der
-   letzten 24 h.
-
-**Telemetrie**: Jeder Sub-Agent-Spawn wird per PostToolUse-Hook
-(`.claude/hooks/log-agent.sh`) als JSONL nach
-`.workflow-evidence/agents.jsonl` geloggt. Bypasses landen in
-`.workflow-evidence/overrides.jsonl`. Beide Logs sind `.gitignore`d.
-
-**Override**: `CLAUDE_HOOKS_OFF=1 <command>` deaktiviert Gate 1 + Gate 2
-für genau einen Aufruf, schreibt aber einen Bypass-Record. Nur mit
-expliziter User-Autorisierung verwenden. Bei fehlschlagendem Hook erst
-die Root-Cause beheben, nicht bypassen.
-
+- ToneTrainer is a practice companion, not a teacher replacement.
+- Feedback should stay descriptive and confidence-oriented, not punitive or gamified.
+- Pitch, rhythm, and progress features must work for young learners and returning adults, not only advanced musicians.
+- Because the repository currently contains product specs and mockups rather than a full runtime, changes must distinguish clearly between product intent, prototype UI, and implemented behavior.

@@ -1,5 +1,5 @@
-# Legacy Wrapper: `/tasks next`
+# Compatibility: tasks next
 
-Use `/opsx/status` plus `workflow/state/roadmap.md` as the canonical decision surface.
-
-If there is no active change, the next step is to activate one in `openspec/changes/`.
+Read the current result, blocker and next action in the selected owning tasks.md.
+Use /opsx/status if a derived view helps. Historical NEXT-SESSION/registry files
+are context, not another required state or authority to resume external effects.

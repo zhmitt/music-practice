@@ -5,12 +5,11 @@ category: workflow
 tags: [verification, post-implementation, quality]
 ---
 
-Read the active change, its `tasks.md`, and related workflow state.
-
-Then:
-
-1. use `workflow/scripts/milestone-sync.sh --summary "<what changed>"` for meaningful checkpoints during implementation
-2. run `workflow/scripts/post-impl-prepare.sh --summary "<what changed>"` when preparing final completion evidence
-3. review and refine the generated `verification.md` and matching report if they need more detail
-4. ensure tasks are complete
-5. run `workflow/scripts/post-impl-check.sh`
+Read AGENTS.md and the selected owning tasks.md. Check actual acceptance,
+connected callers and relevant positive/negative contracts on the exact candidate.
+Reuse valid unchanged evidence; retain applicable independent review and effect
+gates. Record actual commands/results and limits in that same record.
+workflow/scripts/change-done.sh --change <id> is an optional consistency check;
+Workflow-Complete commits check the indexed record without a prior manual call.
+Neither proves evidence sufficient. Pending CI/runtime/review remains pending.
+No extra verification/report/status/registry files are required.

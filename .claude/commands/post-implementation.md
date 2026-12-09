@@ -1,9 +1,8 @@
-# Legacy Wrapper: `/post-implementation`
+# Compatibility: post-implementation
 
-Use `/opsx/verify` as the canonical flow.
-
-Canonical evidence belongs in:
-
-- `openspec/changes/<change-id>/verification.md`
-- `workflow/state/status.md`
-- `workflow/state/reports/`
+Use /opsx/verify for the selected owning tasks.md. Check actual acceptance and
+relevant tests; reuse valid results and record outcomes/limits in that record.
+For changed visual behavior, exercise the affected view and responsive states
+against its agreed visual criteria; link existing screenshots where useful.
+No separate verification/status/report bundle or legacy .specify writes.
+The consistency helper is optional; explicit completion commits check the index.

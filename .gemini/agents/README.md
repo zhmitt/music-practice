@@ -1,25 +1,7 @@
-# Gemini Subagents
+# Optional Gemini subagents
 
-This repository enables Gemini CLI subagents at the workspace level through `.gemini/settings.json`.
-
-Available project agents:
-
-- `opsx-implementer`
-- `opsx-reviewer`
-- `opsx-verifier`
-- `opsx-session-closer`
-
-Use them in one of two ways:
-
-1. let Gemini delegate automatically when the command or prompt suggests it
-2. call them explicitly with `@opsx-implementer`, `@opsx-reviewer`, `@opsx-verifier`, or `@opsx-session-closer`
-
-The subagents are accelerators only.
-
-They must still use:
-
-- `AGENTS.md`
-- `openspec/`
-- `workflow/`
-
-They must not become the only place where process rules live.
+The existing project agents implementer, reviewer, verifier and session-closer
+are scoped conveniences over AGENTS.md and the selected owning tasks.md. Use them
+when disjoint work, expertise or independent judgment benefits delivery; no
+mandatory role roster, telemetry or separate artifact lifecycle. Main retains
+outcome and integration ownership.

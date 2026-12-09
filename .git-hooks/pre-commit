@@ -25,27 +25,7 @@ if [[ -n "$legacy_specify_disallowed" ]]; then
   exit 1
 fi
 
-task_file_changes="$(echo "$staged_files" | grep -E '^openspec/changes/.*/tasks\.md$' || true)"
-if [[ -n "$task_file_changes" ]] || echo "$staged_files" | grep -q '^workflow/state/task-registry\.md$'; then
-  if [[ -x "workflow/scripts/tasks-sync.sh" ]] && ! workflow/scripts/tasks-sync.sh --check >/dev/null 2>&1; then
-    echo ""
-    echo "❌ Commit blocked: workflow/state/task-registry.md is stale."
-    echo "Run: workflow/scripts/tasks-sync.sh"
-    exit 1
-  fi
-fi
-
-declared_change="${OPENSPEC_CHANGE:-}"
-post_check_args=(--staged)
-if [[ -n "$declared_change" ]]; then
-  post_check_args+=(--change "$declared_change")
-fi
-if [[ -x "workflow/scripts/post-impl-check.sh" ]] && ! workflow/scripts/post-impl-check.sh "${post_check_args[@]}" >/dev/null 2>&1; then
-  echo ""
-  echo "❌ Commit blocked: canonical post-implementation evidence is missing."
-  echo "Stage updates in openspec/, workflow/state/, or docs/ before committing code."
-  exit 1
-fi
+# Completion/checkpoint intent is checked once in commit-msg.
 
 code_regex='\.(c|cc|cpp|cs|go|h|hpp|java|js|jsx|kt|mjs|php|py|rb|rs|scala|sh|sql|swift|ts|tsx)$'
 todo_hits=""
@@ -69,25 +49,6 @@ if [[ -n "$todo_hits" ]]; then
   exit 1
 fi
 
-# Check A: Spec-drift for active openspec changes
-# Gracefully skipped in CI (gate runs there instead).
-if [ -z "${CI:-}" ]; then
-  active_change_ids=$(git diff --cached --name-only | workflow/scripts/openspec-changes-from-paths.sh || true)
-  for cid in $active_change_ids; do
-    if [[ -d "openspec/changes/archive/$cid" && ! -d "openspec/changes/$cid" ]]; then
-      continue
-    fi
-    if [ -x "workflow/scripts/spec-drift-check.sh" ]; then
-      if ! workflow/scripts/spec-drift-check.sh --change "$cid" --quiet; then
-        echo ""
-        echo "❌ Commit blocked: spec-drift detected for change $cid"
-        echo "   Run:    workflow/scripts/spec-drift-check.sh --change $cid"
-        echo "   Bypass: git commit --no-verify  (NOT recommended)"
-        exit 1
-      fi
-    fi
-  done
-fi
 
 if [ -x workflow/scripts/agent-evidence-check.sh ]; then
   workflow/scripts/agent-evidence-check.sh || true

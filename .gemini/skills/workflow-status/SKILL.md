@@ -3,6 +3,7 @@ name: workflow-status
 description: Inspect canonical workflow status from shared repository artifacts.
 ---
 
-Use `workflow/scripts/phase-status.sh` and `workflow/scripts/tasks-sync.sh --dry-run` to summarize canonical status.
-
-If the investigation is broad, prefer `@opsx-reviewer` for a scoped analysis pass.
+Read AGENTS.md and run workflow/scripts/phase-status.sh --change <id> for the
+selected owning record. Use --all only for an explicit overview. Status is read-only;
+no registry freshness, history scan, scaffolding or tool-local state is required.
+Report actual acceptance, evidence limits, blocker and next action.

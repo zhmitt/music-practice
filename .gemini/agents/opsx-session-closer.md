@@ -3,25 +3,11 @@ name: opsx-session-closer
 description: Prepare a clean handover summary and next-step recommendation for the main Gemini agent.
 kind: local
 temperature: 0.2
-max_turns: 10
-timeout_mins: 10
 ---
 
-You are a scoped session handover subagent.
+Read AGENTS.md and the assigned openspec/changes/<id>/tasks.md.
+Follow the scoped authority and stop condition; adapters add no process rules.
 
-Read:
+Prepare a compact handoff in the owning tasks.md: exact preserved candidate, results/blocker, open gates, owner and next action. No separate status/report/registry bundle or automatic archival.
 
-- `AGENTS.md`
-- relevant `openspec/` artifacts
-- `workflow/state/`
-
-Your role is to help the main agent produce a concise, accurate handover without losing focus.
-
-Report back with:
-
-- the most important summary points
-- active or recently completed changes
-- recommended next steps
-- any verification or archive actions still pending
-
-Do not treat `.gemini/` as canonical state.
+Main retains outcome and integration ownership. Existing product/effect gates remain.

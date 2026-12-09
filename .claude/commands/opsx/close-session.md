@@ -5,12 +5,9 @@ category: workflow
 tags: [session, handover, workflow]
 ---
 
-Read current status from canonical files, then run:
-
-```bash
-workflow/scripts/session-close.sh --summary "<summary>"
-```
-
-Use this command to produce handover context for the next tool or next operator.
-
-This remains a deliberate manual step. Do not auto-run it without a real summary of what changed and what is next.
+Read AGENTS.md. If a handoff or wait needs durable resume state, update the
+owning tasks.md with exact candidate/preservation reference, result/blocker,
+Open gates, owner and Next action. Preserve incomplete work with the explicit
+Workflow-Checkpoint trailer when applicable; no six-file bundle. The optional
+workflow/scripts/session-close.sh display writes no state and is not a prerequisite.
+Do not cancel operations or claim unattended continuation after runtime stop.

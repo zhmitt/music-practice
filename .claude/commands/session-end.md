@@ -1,9 +1,6 @@
-# Legacy Wrapper: `/session-end`
+# Compatibility: session-end
 
-Use `/opsx/close-session` as the canonical flow.
-
-This remains a deliberate manual handover step. Provide a concise but specific summary so the canonical workflow can update:
-
-- `workflow/state/status.md`
-- `workflow/state/NEXT-SESSION.md`
-- `workflow/state/task-registry.md`
+Use /opsx/close-session when a real handoff is needed. Keep the candidate,
+results, open gates and next action in the existing owning tasks.md. An optional
+session-close display writes no state; no status/registry/NEXT synchronization,
+automatic archival or worktree deletion is implied.

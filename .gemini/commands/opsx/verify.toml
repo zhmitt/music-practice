@@ -1,9 +1,12 @@
 description = "Verify that an active change has enough evidence to be considered complete."
 
 prompt = """
-Read the active change and workflow/state/.
-
-Prefer delegating the evidence audit to @opsx-verifier for a scoped verification pass.
-
-Use workflow/scripts/milestone-sync.sh --summary "<what changed>" for meaningful checkpoints. When the change is ready for completion, run workflow/scripts/post-impl-prepare.sh --summary "<what changed>" to create or refresh the canonical verification/report skeletons, then refine them and run workflow/scripts/post-impl-check.sh before treating the change as complete.
+Read AGENTS.md and the selected owning tasks.md. Check actual acceptance,
+connected callers and relevant positive/negative contracts on the exact candidate.
+Reuse valid unchanged evidence; retain applicable independent review and effect
+gates. Record actual commands/results and limits in that same record.
+workflow/scripts/change-done.sh --change <id> is an optional consistency check;
+Workflow-Complete commits check the indexed record without a prior manual call.
+Neither proves evidence sufficient. Pending CI/runtime/review remains pending.
+No extra verification/report/status/registry files are required.
 """
