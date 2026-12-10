@@ -170,14 +170,15 @@ async function getDb(): Promise<import('@tauri-apps/plugin-sql').default> {
     const Database = (await import('@tauri-apps/plugin-sql')).default;
     const db = await Database.load('sqlite:tonetrainer.db');
 
-    await db.execute(`
+    try {
+      await db.execute(`
       CREATE TABLE IF NOT EXISTS kv (
         key   TEXT PRIMARY KEY,
         value TEXT NOT NULL
       );
     `);
 
-    await db.execute(`
+      await db.execute(`
       CREATE TABLE IF NOT EXISTS sessions (
         id               TEXT PRIMARY KEY,
         date             TEXT NOT NULL,
@@ -189,8 +190,20 @@ async function getDb(): Promise<import('@tauri-apps/plugin-sql').default> {
       );
     `);
 
-    _db = db;
-  })();
+      _db = db;
+      clearPersistenceFailure('db-initialization');
+    } catch (error) {
+      try {
+        await db.close(db.path);
+      } catch {
+        // Keep the initialization failure visible even if closing its pool fails.
+      }
+      throw error;
+    }
+  })().catch((error) => {
+    _initPromise = null;
+    throw error;
+  });
 
   await _initPromise;
   return _db!;
