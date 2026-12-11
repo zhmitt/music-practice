@@ -27,6 +27,8 @@ Only database initialization and its existing Vitest fixture. No schema, native 
 - `npm run check`: zero errors and warnings. Targeted `npx eslint src/lib/db.ts src/lib/db.init.test.ts --max-warnings 0` and existing Prettier formatting passed.
 - Root source review accepted the two-file semantic change. These are synthetic SQL-plugin fixtures; native Tauri pools and the live UI were not exercised. Unchanged full-suite results were not repeated.
 
-## Blocker / Next
+## Publication authority and integration path · 11 December 2026
 
-No local implementation blocker. Commit remains local because push/CI authority is reserved for a later concrete candidate decision. Integration owner reviews the complete candidate and decides publication.
+The user authorized normal Git publication, a draft PR, the existing CI and normal merge after green checks. No deployment, release, provider/permission change or hook bypass is included. Fresh Origin/Main matches the reviewed baseline; the source inputs of the focused local results are unchanged. Both repository workflows contain only verification jobs; fresh native reads found no repository webhooks, no deployments and no GitHub Pages configuration (HTTP 404).
+
+The native PR and its exact-source checks carry the integration/merge result. Local checks remain limited as documented above; no additional test framework or blanket local suite was added. Follow the normal PR/check history for terminal integration evidence; this record preserves the bounded correction and its reproduced behavior.
