@@ -57,23 +57,29 @@ final class RealtimeSampleRing: @unchecked Sendable {
     guard !isFinished.load(ordering: .relaxed) else { return }
     guard generation == acceptedGeneration else { return }
 
-    let write = writeSequence.load(ordering: .relaxed)
-    let read = readSequence.load(ordering: .acquiring)
-    guard write - read < slotCount else { return }
-
-    let boundedCount = min(frameCount, frameCapacity)
-    let slotIndex = write % slotCount
-    let destination = samples.advanced(by: slotIndex * frameCapacity)
-    destination.update(from: channel, count: boundedCount)
-    slots[slotIndex] = RawSampleSlot(
-      generation: generation,
-      hostTime: hostTime,
-      sampleTime: sampleTime,
-      sampleRate: sampleRate,
-      frameCount: boundedCount
-    )
-    writeSequence.store(write + 1, ordering: .releasing)
-    dataAvailable.signal()
+    // AVAudioEngine can deliver more than the requested tap size. Preserve
+    // adjacent chunks with their original clocks instead of trimming each tap.
+    guard sampleRate > 0 else { return }
+    var offset = 0
+    while offset < frameCount {
+      let write = writeSequence.load(ordering: .relaxed)
+      let read = readSequence.load(ordering: .acquiring)
+      guard write - read < slotCount else { return }
+      let count = min(frameCount - offset, frameCapacity)
+      let slotIndex = write % slotCount
+      let destination = samples.advanced(by: slotIndex * frameCapacity)
+      destination.update(from: channel.advanced(by: offset), count: count)
+      slots[slotIndex] = RawSampleSlot(
+        generation: generation,
+        hostTime: AudioHostClock.advancing(hostTime, by: Double(offset) / sampleRate),
+        sampleTime: sampleTime + Int64(offset),
+        sampleRate: sampleRate,
+        frameCount: count
+      )
+      writeSequence.store(write + 1, ordering: .releasing)
+      dataAvailable.signal()
+      offset += count
+    }
   }
 
   /// Single-consumer operation. Allocation happens here, never in the tap.

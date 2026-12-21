@@ -11,6 +11,19 @@ public enum HornSide: String, Codable, CaseIterable, Sendable {
   case f
 }
 
+/// Transposition specified by the score, independent of the instrument being played.
+public enum HornPart: String, Codable, CaseIterable, Sendable {
+  case f
+  case bFlat
+
+  public var concertToWrittenSemitones: Int {
+    switch self {
+    case .f: 7
+    case .bFlat: 2
+    }
+  }
+}
+
 public struct WrittenRange: Codable, Hashable, Sendable {
   public let comfortable: ClosedRange<Int>
   public let extended: ClosedRange<Int>
@@ -24,6 +37,13 @@ public struct WrittenRange: Codable, Hashable, Sendable {
 
   public func contains(_ pitch: MusicalPitch, extended useExtendedRange: Bool = false) -> Bool {
     (useExtendedRange ? extended : comfortable).contains(pitch.midiNote)
+  }
+
+  fileprivate func transposed(by semitones: Int) -> WrittenRange {
+    func shift(_ range: ClosedRange<Int>) -> ClosedRange<Int> {
+      (range.lowerBound + semitones)...(range.upperBound + semitones)
+    }
+    return WrittenRange(comfortable: shift(comfortable), extended: shift(extended))
   }
 }
 
@@ -48,6 +68,18 @@ public struct InstrumentProfile: Codable, Hashable, Sendable {
     self.writtenRange = writtenRange
   }
 
+  public func withPart(_ part: HornPart) -> InstrumentProfile {
+    // Keep the sounding range used by the detector unchanged when rewriting the part.
+    let shift = part.concertToWrittenSemitones - concertToWrittenSemitones
+    return InstrumentProfile(
+      hornKind: hornKind,
+      activeSide: activeSide,
+      notationSystem: notationSystem,
+      concertToWrittenSemitones: part.concertToWrittenSemitones,
+      writtenRange: writtenRange.transposed(by: shift)
+    )
+  }
+
   public func displayPitch(_ concertPitch: MusicalPitch, mode: PitchDisplayMode) -> MusicalPitch {
     switch mode {
     case .concert:
@@ -62,7 +94,7 @@ extension InstrumentProfile {
   public static let bFlatHorn = InstrumentProfile(
     hornKind: .bFlat,
     activeSide: .bFlat,
-    concertToWrittenSemitones: 2,
+    concertToWrittenSemitones: HornPart.bFlat.concertToWrittenSemitones,
     writtenRange: WrittenRange(
       comfortable: MusicalPitch(.bFlat, octave: 3).midiNote...MusicalPitch(.c, octave: 5).midiNote,
       extended: MusicalPitch(.bFlat, octave: 2).midiNote...MusicalPitch(.f, octave: 6).midiNote
@@ -72,7 +104,7 @@ extension InstrumentProfile {
   public static let fHorn = InstrumentProfile(
     hornKind: .f,
     activeSide: .f,
-    concertToWrittenSemitones: 7,
+    concertToWrittenSemitones: HornPart.f.concertToWrittenSemitones,
     writtenRange: WrittenRange(
       comfortable: MusicalPitch(.f, octave: 3).midiNote...MusicalPitch(.g, octave: 4).midiNote,
       extended: MusicalPitch(.f, octave: 2).midiNote...MusicalPitch(.c, octave: 6).midiNote
@@ -83,7 +115,7 @@ extension InstrumentProfile {
     InstrumentProfile(
       hornKind: .double,
       activeSide: activeSide,
-      concertToWrittenSemitones: activeSide == .bFlat ? 2 : 7,
+      concertToWrittenSemitones: HornPart.f.concertToWrittenSemitones,
       writtenRange: WrittenRange(
         comfortable: MusicalPitch(.f, octave: 3).midiNote...MusicalPitch(.c, octave: 5).midiNote,
         extended: MusicalPitch(.bFlat, octave: 2).midiNote...MusicalPitch(.f, octave: 6).midiNote

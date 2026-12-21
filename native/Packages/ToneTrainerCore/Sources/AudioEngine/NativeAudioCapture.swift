@@ -153,22 +153,13 @@ public actor NativeAudioCapture: AudioCapturing {
       format: format
     ) { buffer, time in
       guard let channel = buffer.floatChannelData?.pointee else { return }
-      let availableFrameCount = Int(buffer.frameLength)
-      let frameCount = min(
-        availableFrameCount,
-        CapturedSamples.maximumFrameCount
-      )
-      let frameOffset = availableFrameCount - frameCount
       sampleRing.enqueue(
-        channel: channel.advanced(by: frameOffset),
-        frameCount: frameCount,
+        channel: channel,
+        frameCount: Int(buffer.frameLength),
         generation: activeGeneration,
-        hostTime: AudioHostClock.advancing(
-          time.hostTime,
-          by: Double(frameOffset) / sampleRate
-        ),
-        sampleTime: time.sampleTime + Int64(frameOffset),
-        sampleRate: sampleRate,
+        hostTime: time.hostTime,
+        sampleTime: time.sampleTime,
+        sampleRate: sampleRate
       )
     }
 

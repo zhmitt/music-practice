@@ -66,7 +66,9 @@ let package = Package(
     ),
     .testTarget(
       name: "PracticeEngineTests",
-      dependencies: ["PracticeEngine", "PracticeDomain", "SignalAnalysis"]
+      dependencies: [
+        "PracticeEngine", "PracticeDomain", "SignalAnalysis", "AudioEngine", "Persistence",
+      ]
     ),
     .testTarget(
       name: "PersistenceTests",

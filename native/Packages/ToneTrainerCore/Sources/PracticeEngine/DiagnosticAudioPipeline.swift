@@ -1,71 +1,114 @@
 import AudioEngine
+import PracticeDomain
 import SignalAnalysis
 
-public struct DiagnosticFrame: Sendable, Equatable {
+public struct DiagnosticFrame: Sendable {
   public let analysis: AnalysisFrame
   public let sampleRate: Double
-  public let stability: StabilityMeasurement?
+  public let session: LongToneSession
   public let captureToAnalysisSeconds: Double?
+  public let latency: CaptureAnalysisLatencySummary?
+  public let measuredSeconds: Double
+  public let incompleteMeasurement: Bool
+  public var measurementComplete: Bool { measuredSeconds >= 60 }
+}
 
-  public init(
-    analysis: AnalysisFrame,
-    sampleRate: Double,
-    stability: StabilityMeasurement?,
-    captureToAnalysisSeconds: Double?
-  ) {
-    self.analysis = analysis
-    self.sampleRate = sampleRate
-    self.stability = stability
-    self.captureToAnalysisSeconds = captureToAnalysisSeconds
+/// The audio consumer owns the entire measurement. The UI can skip a snapshot
+/// without changing hold progress or the statistics of the next snapshot.
+public struct LongToneProcessor: Sendable {
+  private let analyzer: SignalAnalyzer
+  private var session: LongToneSession
+  private var gate = PitchAcceptanceGate()
+  private var windows = AnalysisWindowAccumulator()
+  private var lastWindow: Int64?
+  private var lastRate: Double?
+  private var latency = CaptureAnalysisLatencyTracker()
+
+  private let measureLatency: Bool
+  private var firstSample: Int64?
+  private var incomplete = false
+
+  public init(target: MusicalPitch, measureLatency: Bool = false) {
+    self.measureLatency = measureLatency
+    self.analyzer = SignalAnalyzer()
+    session = LongToneSession(target: target)
+  }
+
+  public mutating func append(_ batch: CapturedSamples, now: () -> UInt64 = AudioHostClock.now)
+    -> [DiagnosticFrame]
+  {
+    guard batch.sampleRate.isFinite, batch.sampleRate > 0 else { return [] }
+    if let generation = session.activeGeneration, batch.generation != generation { return [] }
+    return windows.append(batch).map { window in
+      if lastRate != window.sampleRate {
+        firstSample = window.sampleTime
+        latency = CaptureAnalysisLatencyTracker()
+        incomplete = false
+        session.stop()
+        session.markAudioReady()
+        session.begin(generation: window.generation, sampleRate: window.sampleRate)
+        gate.reset()
+      } else if let lastWindow,
+        window.sampleTime != lastWindow &+ Int64(CapturedSamples.preferredCaptureFrameCount)
+      {
+        gate.reset()
+        incomplete = true
+      }
+      lastRate = window.sampleRate
+      lastWindow = window.sampleTime
+      let frame = gate.process(analyzer.analyze(window))
+      session.consume(frame, finishOnGoal: !measureLatency)
+      let elapsed = AudioHostClock.elapsedSeconds(from: window.hostTime, to: now())
+      let elapsedAudio =
+        Double(window.sampleTime - (firstSample ?? window.sampleTime)) / window.sampleRate
+      let measured = elapsedAudio - (measureLatency ? 3 : 0)
+      if measured >= 0 {
+        if let elapsed, window.hostTime > 0 {
+          latency.append(seconds: elapsed)
+        } else {
+          incomplete = true
+        }
+      }
+      return DiagnosticFrame(
+        analysis: frame, sampleRate: window.sampleRate, session: session,
+        captureToAnalysisSeconds: elapsed, latency: latency.summary(), measuredSeconds: measured,
+        incompleteMeasurement: incomplete)
+    }
   }
 }
 
 public actor DiagnosticAudioPipeline {
   private let capture: NativeAudioCapture
-  private let analyzer: SignalAnalyzer
   private var analysisTask: Task<Void, Never>?
 
-  public init(
-    capture: NativeAudioCapture = NativeAudioCapture(),
-    analyzer: SignalAnalyzer = SignalAnalyzer()
-  ) {
+  public init(capture: NativeAudioCapture = NativeAudioCapture()) {
     self.capture = capture
-    self.analyzer = analyzer
   }
 
-  public func start() async throws -> AsyncStream<DiagnosticFrame> {
+  public func start(target: MusicalPitch, measureLatency: Bool = false) async throws -> AsyncStream<
+    DiagnosticFrame
+  > {
     await stop()
+    try Task.checkCancellation()
     try await capture.start()
+    try Task.checkCancellation()
     let samples = await capture.samples()
+    try Task.checkCancellation()
     let (stream, continuation) = AsyncStream.makeStream(
-      of: DiagnosticFrame.self,
-      bufferingPolicy: .bufferingNewest(2)
+      of: DiagnosticFrame.self, bufferingPolicy: .bufferingNewest(128)
     )
-
-    analysisTask = Task { [analyzer] in
-      var gate = PitchAcceptanceGate()
-      var stabilityTracker = PitchStabilityTracker()
-      var windowAccumulator = AnalysisWindowAccumulator()
+    analysisTask = Task {
+      var processor = LongToneProcessor(target: target, measureLatency: measureLatency)
       for await batch in samples {
         guard !Task.isCancelled else { break }
-        for window in windowAccumulator.append(batch) {
-          let frame = gate.process(analyzer.analyze(window))
-          if frame.state == .acceptedPitch, let cents = frame.centDeviation {
-            stabilityTracker.append(sampleTime: frame.sampleTime, cents: cents)
-          } else if frame.state != .tentativePitch {
-            stabilityTracker.reset()
+        for snapshot in processor.append(batch) {
+          continuation.yield(snapshot)
+          if (measureLatency && snapshot.measurementComplete)
+            || (!measureLatency && snapshot.session.goalReached)
+          {
+            continuation.finish()
+            return
           }
-          continuation.yield(
-            DiagnosticFrame(
-              analysis: frame,
-              sampleRate: window.sampleRate,
-              stability: stabilityTracker.measurement(sampleRate: window.sampleRate),
-              captureToAnalysisSeconds: AudioHostClock.elapsedSeconds(
-                from: window.hostTime,
-                to: AudioHostClock.now()
-              )
-            )
-          )
         }
       }
       continuation.finish()

@@ -31,7 +31,7 @@ test_suites = {
     InstrumentProfiles
     PracticeDomain
   ],
-  "PracticeEngineTests" => %w[PracticeEngine PracticeDomain SignalAnalysis],
+  "PracticeEngineTests" => %w[PracticeEngine PracticeDomain SignalAnalysis AudioEngine Persistence],
   "PersistenceTests" => %w[Persistence PracticeDomain],
 }.transform_values.with_index do |dependencies, index|
   suite_name = {

@@ -26,6 +26,7 @@
 		3CAFA6A96807063070B40D63 /* PracticeDomain in Frameworks */ = {isa = PBXBuildFile; productRef = 0CC57C270236A405C8A83261 /* PracticeDomain */; };
 		3E211C6C26A03C6A0B5BA655 /* Foundation.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = C4229FDC311D8CD8504A973C /* Foundation.framework */; };
 		3EC7F40F0046016247858792 /* Cocoa.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = A6B00532F14D5166843AB3A9 /* Cocoa.framework */; };
+		3F45151CD661153A3CAE1DD1 /* AudioEngine in Frameworks */ = {isa = PBXBuildFile; productRef = 950A278A60A751B16FC56C93 /* AudioEngine */; };
 		437405E6DE610C307C247977 /* Persistence in Frameworks */ = {isa = PBXBuildFile; productRef = 6933C133E36B390D2A6F54E5 /* Persistence */; };
 		45C38A1A82F061509FA4FDF7 /* InstrumentProfiles in Frameworks */ = {isa = PBXBuildFile; productRef = BD4FF1B95FD71CDA1F60BB2B /* InstrumentProfiles */; };
 		4A6BC911D95DE3E6E4A01B60 /* Foundation.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = C4229FDC311D8CD8504A973C /* Foundation.framework */; };
@@ -42,11 +43,13 @@
 		57F0F0DC5F5F1495FD069ED5 /* Cocoa.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = A6B00532F14D5166843AB3A9 /* Cocoa.framework */; };
 		598CB714E2040BD2B27AEDE0 /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B06357587C4F81AD3D76DD40 /* ContentView.swift */; };
 		59E3DBA8E80A0CE81CF4423E /* PracticeDomain in Frameworks */ = {isa = PBXBuildFile; productRef = 9ED54FC78044E048408FAB9F /* PracticeDomain */; };
+		5D82F622D616099F236F4041 /* Persistence in Frameworks */ = {isa = PBXBuildFile; productRef = E4217873B399101F9D12D550 /* Persistence */; };
 		5DEE96FA1772B5B034354973 /* SignalAnalysis in Frameworks */ = {isa = PBXBuildFile; productRef = A6E55A376997C1D7560233F0 /* SignalAnalysis */; };
 		6A2416C5FE6D5FFBCB55EAA3 /* Foundation.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = C4229FDC311D8CD8504A973C /* Foundation.framework */; };
 		6CBBF27DBF39995895EBAC7C /* InstrumentProfiles in Frameworks */ = {isa = PBXBuildFile; productRef = 06A147737EADB773B06D65B6 /* InstrumentProfiles */; };
 		702339153EF11BB2D1AB3DCC /* SignalAnalysis in Frameworks */ = {isa = PBXBuildFile; productRef = 936E985AB1AF283569D6B4D4 /* SignalAnalysis */; };
 		70F4BBDC449DD5337853011D /* Cocoa.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = A6B00532F14D5166843AB3A9 /* Cocoa.framework */; };
+		7AB132FC1F4CFF964B084FF7 /* AudioEngine in Frameworks */ = {isa = PBXBuildFile; productRef = D4D5897FB0B93B9D537C992C /* AudioEngine */; };
 		80140C80D19BF98642F0EDD4 /* Cocoa.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = A6B00532F14D5166843AB3A9 /* Cocoa.framework */; };
 		80B6FE50302B8BED0537E742 /* PracticeDomain in Frameworks */ = {isa = PBXBuildFile; productRef = 2B5D62FDDB848A645B47FECE /* PracticeDomain */; };
 		81D33A4528EC9BF3D7551300 /* Cocoa.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = A6B00532F14D5166843AB3A9 /* Cocoa.framework */; };
@@ -68,6 +71,7 @@
 		ACC3FF30595226238405F5B1 /* Persistence in Frameworks */ = {isa = PBXBuildFile; productRef = CB0AB7D0D14E78495E7679D9 /* Persistence */; };
 		B5A99A247B786667FDD844C2 /* PracticeEngine in Frameworks */ = {isa = PBXBuildFile; productRef = 880EECE734A6FCC9A5AFB1B9 /* PracticeEngine */; };
 		B5BF47A9CE91B2159A7425E3 /* PracticeEngine in Frameworks */ = {isa = PBXBuildFile; productRef = 89B97CB89F8AA3689A7C3DE9 /* PracticeEngine */; };
+		B6246F10003B62F233BA87F9 /* Persistence in Frameworks */ = {isa = PBXBuildFile; productRef = 06009F661BB2CFA2CE2A710C /* Persistence */; };
 		BEBE894767F36173F628BC64 /* DesignSystem in Frameworks */ = {isa = PBXBuildFile; productRef = 1B0AC5F6284B228AAD144378 /* DesignSystem */; };
 		C0F0C27AF44F1E39C3B32E82 /* AnalysisWindowAccumulatorTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = F521EF1BDC09A29B97FBCF0E /* AnalysisWindowAccumulatorTests.swift */; };
 		C2A93F57F1452F6F0B6C6184 /* Persistence in Frameworks */ = {isa = PBXBuildFile; productRef = 61CF5BC2774491430FF525D6 /* Persistence */; };
@@ -217,6 +221,8 @@
 				292881355C22AC8FEB8E9DB1 /* PracticeEngine in Frameworks */,
 				2B7D61EBE93894AB525D86C7 /* PracticeDomain in Frameworks */,
 				1129E09A37ECCE082C27F0FC /* SignalAnalysis in Frameworks */,
+				7AB132FC1F4CFF964B084FF7 /* AudioEngine in Frameworks */,
+				5D82F622D616099F236F4041 /* Persistence in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -274,6 +280,8 @@
 				B5A99A247B786667FDD844C2 /* PracticeEngine in Frameworks */,
 				9D7C18CB6BF8CBC38068418A /* PracticeDomain in Frameworks */,
 				5DEE96FA1772B5B034354973 /* SignalAnalysis in Frameworks */,
+				3F45151CD661153A3CAE1DD1 /* AudioEngine in Frameworks */,
+				B6246F10003B62F233BA87F9 /* Persistence in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -452,6 +460,8 @@
 				31280A493B492B815CBAA91F /* PracticeEngine */,
 				076A7A5EE57D8AD9B066D8DA /* PracticeDomain */,
 				B9821BA76F6A898E0E61C386 /* SignalAnalysis */,
+				D4D5897FB0B93B9D537C992C /* AudioEngine */,
+				E4217873B399101F9D12D550 /* Persistence */,
 			);
 			productName = ToneTrainerPracticeEngineTests;
 			productReference = 2862004BF6C8E57741B0BD11 /* ToneTrainerPracticeEngineTests.xctest */;
@@ -637,6 +647,8 @@
 				880EECE734A6FCC9A5AFB1B9 /* PracticeEngine */,
 				2330BDFD793F10284DB359BB /* PracticeDomain */,
 				A6E55A376997C1D7560233F0 /* SignalAnalysis */,
+				950A278A60A751B16FC56C93 /* AudioEngine */,
+				06009F661BB2CFA2CE2A710C /* Persistence */,
 			);
 			productName = ToneTrainerMacPracticeEngineTests;
 			productReference = 87CFF897FE798679E02502AE /* ToneTrainerMacPracticeEngineTests.xctest */;
@@ -1838,6 +1850,11 @@
 /* End XCLocalSwiftPackageReference section */
 
 /* Begin XCSwiftPackageProductDependency section */
+		06009F661BB2CFA2CE2A710C /* Persistence */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = D523CEB87D5B22746E9C8DB4 /* XCLocalSwiftPackageReference "ToneTrainerCore" */;
+			productName = Persistence;
+		};
 		06A147737EADB773B06D65B6 /* InstrumentProfiles */ = {
 			isa = XCSwiftPackageProductDependency;
 			package = D523CEB87D5B22746E9C8DB4 /* XCLocalSwiftPackageReference "ToneTrainerCore" */;
@@ -1963,6 +1980,11 @@
 			package = D523CEB87D5B22746E9C8DB4 /* XCLocalSwiftPackageReference "ToneTrainerCore" */;
 			productName = SignalAnalysis;
 		};
+		950A278A60A751B16FC56C93 /* AudioEngine */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = D523CEB87D5B22746E9C8DB4 /* XCLocalSwiftPackageReference "ToneTrainerCore" */;
+			productName = AudioEngine;
+		};
 		9ED54FC78044E048408FAB9F /* PracticeDomain */ = {
 			isa = XCSwiftPackageProductDependency;
 			package = D523CEB87D5B22746E9C8DB4 /* XCLocalSwiftPackageReference "ToneTrainerCore" */;
@@ -2018,6 +2040,11 @@
 			package = D523CEB87D5B22746E9C8DB4 /* XCLocalSwiftPackageReference "ToneTrainerCore" */;
 			productName = Persistence;
 		};
+		D4D5897FB0B93B9D537C992C /* AudioEngine */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = D523CEB87D5B22746E9C8DB4 /* XCLocalSwiftPackageReference "ToneTrainerCore" */;
+			productName = AudioEngine;
+		};
 		D952DC94138A8E25C1B3050F /* PracticeDomain */ = {
 			isa = XCSwiftPackageProductDependency;
 			package = D523CEB87D5B22746E9C8DB4 /* XCLocalSwiftPackageReference "ToneTrainerCore" */;
@@ -2027,6 +2054,11 @@
 			isa = XCSwiftPackageProductDependency;
 			package = D523CEB87D5B22746E9C8DB4 /* XCLocalSwiftPackageReference "ToneTrainerCore" */;
 			productName = PracticeDomain;
+		};
+		E4217873B399101F9D12D550 /* Persistence */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = D523CEB87D5B22746E9C8DB4 /* XCLocalSwiftPackageReference "ToneTrainerCore" */;
+			productName = Persistence;
 		};
 		EB2780BBA8EE6AC9EC7F8DBC /* AudioEngine */ = {
 			isa = XCSwiftPackageProductDependency;
