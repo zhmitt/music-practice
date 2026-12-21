@@ -17,6 +17,10 @@ run_guard() { OPENSPEC_GUARD_ROOT="$fixture" "$guard" "$@"; }
 [[ $(printf '%s\n' openspec/changes/archive/fixture-active/tasks.md | "$repo_root/workflow/scripts/openspec-changes-from-paths.sh") == fixture-active ]] || {
   echo "Archive-aware staged change derivation failed." >&2; exit 1
 }
+if printf 'A\tnative/Apps/Example.swift\n' | run_guard --change fixture-active >/dev/null 2>&1; then
+  echo "Expected native implementation without its owning record to fail." >&2; exit 1
+fi
+printf 'A\tnative/Apps/Example.swift\nM\topenspec/changes/fixture-active/tasks.md\n' | run_guard --change fixture-active >/dev/null
 if printf 'M\tfrontend/src/example.ts\n' | run_guard --change fixture-active >/dev/null 2>&1; then
   echo "Expected implementation-only diff to fail." >&2; exit 1
 fi

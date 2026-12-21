@@ -10,6 +10,20 @@ permissions:
   contents: read
 
 jobs:
+  apple:
+    name: Swift tests and Apple builds
+    runs-on: macos-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4
+        with:
+          persist-credentials: false
+      - name: Verify Swift package, iOS Simulator and macOS
+        run: |
+          xcodebuild -version
+          swift --version
+          workflow/scripts/native-verify.sh
+
   workflow-schema:
     name: Workflow Schema
     runs-on: ubuntu-latest

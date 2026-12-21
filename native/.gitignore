@@ -1,0 +1,10 @@
+.DS_Store
+/Tests/Fixtures/RecordedHorn/*
+!/Tests/Fixtures/RecordedHorn/README.md
+*.jsonl
+*.xcarchive/
+**/.build/
+**/.swiftpm/
+xcuserdata/
+*.xcuserstate
+DerivedData/

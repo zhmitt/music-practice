@@ -29,7 +29,7 @@ while IFS=$'\t' read -r first second third; do
     [[ "$file" == "openspec/changes/$declared_change/"* ]] && declared_artifact=true
     [[ "$file" == "openspec/changes/$declared_change/"* && "$status" =~ ^(D|R) ]] && deleted_active=true
     [[ "$file" == "openspec/changes/archive/$declared_change/"* && "$status" =~ ^(A|R) ]] && added_archive=true
-    case "$file" in frontend/*|src/*|app/*|packages/*|.github/workflows/*|workflow/scripts/*) implementation=true ;; esac
+    case "$file" in native/*|frontend/*|src/*|app/*|packages/*|.github/workflows/*|workflow/scripts/*) implementation=true ;; esac
   done
 done
 

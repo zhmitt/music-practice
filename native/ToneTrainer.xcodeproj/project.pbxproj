@@ -1,0 +1,2044 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 46;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		0251A364EA7EAC7811F75618 /* InstrumentProfiles in Frameworks */ = {isa = PBXBuildFile; productRef = B466CBE675C35762FE03451B /* InstrumentProfiles */; };
+		074BD2B4F5943416AD71608F /* InstrumentProfiles in Frameworks */ = {isa = PBXBuildFile; productRef = 74E947CDAFCDCA3DFE4434DD /* InstrumentProfiles */; };
+		0E11E6CD1B577F3D8D40331F /* LongToneSessionTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 08ACF9E7C5C8BB12F4FCE480 /* LongToneSessionTests.swift */; };
+		1129E09A37ECCE082C27F0FC /* SignalAnalysis in Frameworks */ = {isa = PBXBuildFile; productRef = B9821BA76F6A898E0E61C386 /* SignalAnalysis */; };
+		11564AA27224B7AF5910D3A8 /* SignalAnalysis in Frameworks */ = {isa = PBXBuildFile; productRef = 89284CBB6120A2F37813C23E /* SignalAnalysis */; };
+		1452D7E8E06669D378C96B44 /* SignalAnalysis in Frameworks */ = {isa = PBXBuildFile; productRef = 8CE55AEEAC39A77D52030B6C /* SignalAnalysis */; };
+		17A54B244BF70217DB8B7DA1 /* InstrumentProfiles in Frameworks */ = {isa = PBXBuildFile; productRef = 8662A1244BA0570EF8BF6837 /* InstrumentProfiles */; };
+		1C80BCC908A95F4A438B0609 /* ToneTrainerApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 24CAD1C42B939A45E2D40C92 /* ToneTrainerApp.swift */; };
+		243319F3D69C0BDE9DE826B1 /* AnalysisWindowAccumulatorTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = F521EF1BDC09A29B97FBCF0E /* AnalysisWindowAccumulatorTests.swift */; };
+		24D2538CD97776DD493FF25A /* Foundation.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = C4229FDC311D8CD8504A973C /* Foundation.framework */; };
+		25CDCE378B3B4FA0CAD75E42 /* DesignSystem in Frameworks */ = {isa = PBXBuildFile; productRef = 19830D4BDA41476E49B69041 /* DesignSystem */; };
+		28FC868099CA0EDBCB0E93A4 /* PracticeDomain in Frameworks */ = {isa = PBXBuildFile; productRef = 89B6BB6350BA101E28ADF827 /* PracticeDomain */; };
+		292881355C22AC8FEB8E9DB1 /* PracticeEngine in Frameworks */ = {isa = PBXBuildFile; productRef = 31280A493B492B815CBAA91F /* PracticeEngine */; };
+		2B7D61EBE93894AB525D86C7 /* PracticeDomain in Frameworks */ = {isa = PBXBuildFile; productRef = 076A7A5EE57D8AD9B066D8DA /* PracticeDomain */; };
+		38A7A9C6F5524E8B39A5C434 /* CaptureAnalysisLatencyTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = A18DF868F29B2C48CD037920 /* CaptureAnalysisLatencyTests.swift */; };
+		3C90AEFA9FA7C75B22D66F86 /* Foundation.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = C4229FDC311D8CD8504A973C /* Foundation.framework */; };
+		3CAFA6A96807063070B40D63 /* PracticeDomain in Frameworks */ = {isa = PBXBuildFile; productRef = 0CC57C270236A405C8A83261 /* PracticeDomain */; };
+		3E211C6C26A03C6A0B5BA655 /* Foundation.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = C4229FDC311D8CD8504A973C /* Foundation.framework */; };
+		3EC7F40F0046016247858792 /* Cocoa.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = A6B00532F14D5166843AB3A9 /* Cocoa.framework */; };
+		437405E6DE610C307C247977 /* Persistence in Frameworks */ = {isa = PBXBuildFile; productRef = 6933C133E36B390D2A6F54E5 /* Persistence */; };
+		45C38A1A82F061509FA4FDF7 /* InstrumentProfiles in Frameworks */ = {isa = PBXBuildFile; productRef = BD4FF1B95FD71CDA1F60BB2B /* InstrumentProfiles */; };
+		4A6BC911D95DE3E6E4A01B60 /* Foundation.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = C4229FDC311D8CD8504A973C /* Foundation.framework */; };
+		4B2FB012A9DD111D03091084 /* CapturedSamplesTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 804D47605FFECDE1C0FF2734 /* CapturedSamplesTests.swift */; };
+		4B7B717190F7470F5FC1C13D /* AudioEngine in Frameworks */ = {isa = PBXBuildFile; productRef = F221E64185EA0D644DCC7FD3 /* AudioEngine */; };
+		4BA927F867AE8CCB4F196B1B /* PracticeDomain in Frameworks */ = {isa = PBXBuildFile; productRef = 7C0B4CDC047E04B721CFF8D6 /* PracticeDomain */; };
+		4BADDF277CF82ACABF2580AE /* AudioEngine in Frameworks */ = {isa = PBXBuildFile; productRef = B62289137A9F77E5838A0E27 /* AudioEngine */; };
+		4E72A16991FD03DC56123D21 /* LongToneSummaryRepositoryTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = B2B9A0CD3CB3CAE9BDE35638 /* LongToneSummaryRepositoryTests.swift */; };
+		4E7C5350094DB959B80870C5 /* AudioEngine in Frameworks */ = {isa = PBXBuildFile; productRef = EB2780BBA8EE6AC9EC7F8DBC /* AudioEngine */; };
+		4EAFBB0C6E25C9A8D5F4351E /* SyntheticSignalTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 18328DC2150BB17A0665A7E5 /* SyntheticSignalTests.swift */; };
+		546E03767A124B92F964D288 /* CapturedSamplesTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 804D47605FFECDE1C0FF2734 /* CapturedSamplesTests.swift */; };
+		567A3F0823E3636F94C27DD2 /* TargetNoteView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 14253AE5F1A0C4745A61C931 /* TargetNoteView.swift */; };
+		57B25477E8905DD445EF6A6F /* LongToneAttemptComparisonTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = C3004DB75F29AA506321BC87 /* LongToneAttemptComparisonTests.swift */; };
+		57F0F0DC5F5F1495FD069ED5 /* Cocoa.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = A6B00532F14D5166843AB3A9 /* Cocoa.framework */; };
+		598CB714E2040BD2B27AEDE0 /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B06357587C4F81AD3D76DD40 /* ContentView.swift */; };
+		59E3DBA8E80A0CE81CF4423E /* PracticeDomain in Frameworks */ = {isa = PBXBuildFile; productRef = 9ED54FC78044E048408FAB9F /* PracticeDomain */; };
+		5DEE96FA1772B5B034354973 /* SignalAnalysis in Frameworks */ = {isa = PBXBuildFile; productRef = A6E55A376997C1D7560233F0 /* SignalAnalysis */; };
+		6A2416C5FE6D5FFBCB55EAA3 /* Foundation.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = C4229FDC311D8CD8504A973C /* Foundation.framework */; };
+		6CBBF27DBF39995895EBAC7C /* InstrumentProfiles in Frameworks */ = {isa = PBXBuildFile; productRef = 06A147737EADB773B06D65B6 /* InstrumentProfiles */; };
+		702339153EF11BB2D1AB3DCC /* SignalAnalysis in Frameworks */ = {isa = PBXBuildFile; productRef = 936E985AB1AF283569D6B4D4 /* SignalAnalysis */; };
+		70F4BBDC449DD5337853011D /* Cocoa.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = A6B00532F14D5166843AB3A9 /* Cocoa.framework */; };
+		80140C80D19BF98642F0EDD4 /* Cocoa.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = A6B00532F14D5166843AB3A9 /* Cocoa.framework */; };
+		80B6FE50302B8BED0537E742 /* PracticeDomain in Frameworks */ = {isa = PBXBuildFile; productRef = 2B5D62FDDB848A645B47FECE /* PracticeDomain */; };
+		81D33A4528EC9BF3D7551300 /* Cocoa.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = A6B00532F14D5166843AB3A9 /* Cocoa.framework */; };
+		8611AF396BF9E855B73A662C /* Foundation.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = C4229FDC311D8CD8504A973C /* Foundation.framework */; };
+		889363B7A75BF10232C925A2 /* InstrumentProfileTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5CCB41004E3EF52D97F4ED94 /* InstrumentProfileTests.swift */; };
+		8A1361596386CA16BCBFCE12 /* InstrumentProfiles in Frameworks */ = {isa = PBXBuildFile; productRef = 5753E7E1DC2864D78E3F112E /* InstrumentProfiles */; };
+		8B127663625502857261598F /* ToneTrainerApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 24CAD1C42B939A45E2D40C92 /* ToneTrainerApp.swift */; };
+		8D8D03851E8F0B5B29648ADB /* PracticeDomain in Frameworks */ = {isa = PBXBuildFile; productRef = B25A8DD383FE6D5FE0EB9FD6 /* PracticeDomain */; };
+		92F96FAFA1A6C8B1AC360665 /* LongToneSummaryRepositoryTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = B2B9A0CD3CB3CAE9BDE35638 /* LongToneSummaryRepositoryTests.swift */; };
+		94952C237C64EBC1DED7B4BB /* PracticeEngine in Frameworks */ = {isa = PBXBuildFile; productRef = 8818B9E7200C241B08A116B1 /* PracticeEngine */; };
+		9D3D0487BBBF70806543F26F /* AudioEngine in Frameworks */ = {isa = PBXBuildFile; productRef = 8B1EAF78D66402C2071DC305 /* AudioEngine */; };
+		9D799FA126BD73C1971D1541 /* SignalAnalysis in Frameworks */ = {isa = PBXBuildFile; productRef = 9F52ED5C9699A6DADA3A63AC /* SignalAnalysis */; };
+		9D7C18CB6BF8CBC38068418A /* PracticeDomain in Frameworks */ = {isa = PBXBuildFile; productRef = 2330BDFD793F10284DB359BB /* PracticeDomain */; };
+		A115A841F16A68A672D77114 /* DiagnosticLongToneModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 46109A673CCF305B357D9451 /* DiagnosticLongToneModel.swift */; };
+		A547D738854FF0A70AF56A28 /* Cocoa.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = A6B00532F14D5166843AB3A9 /* Cocoa.framework */; };
+		A8C3C98D14A83C2F949310C5 /* LongToneAttemptComparisonTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = C3004DB75F29AA506321BC87 /* LongToneAttemptComparisonTests.swift */; };
+		A8C7EAC5DEE30FBBD37C1437 /* Cocoa.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = A6B00532F14D5166843AB3A9 /* Cocoa.framework */; };
+		A9C8492BA3AAF684D833632E /* MusicalPitchTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0A9943D45B264ADF429A36F5 /* MusicalPitchTests.swift */; };
+		ACC3FF30595226238405F5B1 /* Persistence in Frameworks */ = {isa = PBXBuildFile; productRef = CB0AB7D0D14E78495E7679D9 /* Persistence */; };
+		B5A99A247B786667FDD844C2 /* PracticeEngine in Frameworks */ = {isa = PBXBuildFile; productRef = 880EECE734A6FCC9A5AFB1B9 /* PracticeEngine */; };
+		B5BF47A9CE91B2159A7425E3 /* PracticeEngine in Frameworks */ = {isa = PBXBuildFile; productRef = 89B97CB89F8AA3689A7C3DE9 /* PracticeEngine */; };
+		BEBE894767F36173F628BC64 /* DesignSystem in Frameworks */ = {isa = PBXBuildFile; productRef = 1B0AC5F6284B228AAD144378 /* DesignSystem */; };
+		C0F0C27AF44F1E39C3B32E82 /* AnalysisWindowAccumulatorTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = F521EF1BDC09A29B97FBCF0E /* AnalysisWindowAccumulatorTests.swift */; };
+		C2A93F57F1452F6F0B6C6184 /* Persistence in Frameworks */ = {isa = PBXBuildFile; productRef = 61CF5BC2774491430FF525D6 /* Persistence */; };
+		CE5E22B882131B3399B46BA4 /* LongToneSessionTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 08ACF9E7C5C8BB12F4FCE480 /* LongToneSessionTests.swift */; };
+		CE951DEB5B4394A309180B25 /* SyntheticSignalTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 18328DC2150BB17A0665A7E5 /* SyntheticSignalTests.swift */; };
+		D68202EE9DF7F3CC76E1E416 /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B06357587C4F81AD3D76DD40 /* ContentView.swift */; };
+		D6AC68C8910072ED4E89015B /* PracticeDomain in Frameworks */ = {isa = PBXBuildFile; productRef = A35B359013F00ADA60594938 /* PracticeDomain */; };
+		DACEA3BCD5CCE3701939D4B5 /* Foundation.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = C4229FDC311D8CD8504A973C /* Foundation.framework */; };
+		DCCC8EC7668FEF3A0C64AB0D /* PracticeDomain in Frameworks */ = {isa = PBXBuildFile; productRef = D952DC94138A8E25C1B3050F /* PracticeDomain */; };
+		DDB26243A3F2B7A2453F65E5 /* PracticeDomain in Frameworks */ = {isa = PBXBuildFile; productRef = 62C880C5FB84AB09501CB72C /* PracticeDomain */; };
+		E22B829182E9BE5C4C5EE4F6 /* MusicalPitchTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0A9943D45B264ADF429A36F5 /* MusicalPitchTests.swift */; };
+		E6375AC8ECF9620A4C9365AC /* AudioEngine in Frameworks */ = {isa = PBXBuildFile; productRef = 7E5DDAAE4988429E5B3B874F /* AudioEngine */; };
+		EAE2BAD95C7C0E2350606EE9 /* TargetNoteView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 14253AE5F1A0C4745A61C931 /* TargetNoteView.swift */; };
+		F0A5BBA41252998D834C56A9 /* AudioEngine in Frameworks */ = {isa = PBXBuildFile; productRef = 502162A642BBDDCC1128B89B /* AudioEngine */; };
+		F1DDF4C340A0A46FA705F0A9 /* PracticeDomain in Frameworks */ = {isa = PBXBuildFile; productRef = DCBACF08D774DEBD513CF5A7 /* PracticeDomain */; };
+		F7FDBA4CF3606EE7D06F5613 /* DiagnosticLongToneModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 46109A673CCF305B357D9451 /* DiagnosticLongToneModel.swift */; };
+		F8C28111584D7F1D68661481 /* Persistence in Frameworks */ = {isa = PBXBuildFile; productRef = B1417F422C3427221CDEEC34 /* Persistence */; };
+		F8CC47D46BA83EE2C356720B /* CaptureAnalysisLatencyTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = A18DF868F29B2C48CD037920 /* CaptureAnalysisLatencyTests.swift */; };
+		FB9997E603D5E21FB7EF2C90 /* InstrumentProfileTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5CCB41004E3EF52D97F4ED94 /* InstrumentProfileTests.swift */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		063BB8C90CE0FCBB011DB78E /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 6F7649314AFCD4AC64A88937 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 673544E5C5EE788C38AB2D6F;
+			remoteInfo = ToneTrainer;
+		};
+		1907236371F4C1165E716EF8 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 6F7649314AFCD4AC64A88937 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 4C68508BCCAD297A9636A588;
+			remoteInfo = ToneTrainerMac;
+		};
+		35EDDD9E8283B579DF83324E /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 6F7649314AFCD4AC64A88937 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 673544E5C5EE788C38AB2D6F;
+			remoteInfo = ToneTrainer;
+		};
+		7E6A1E328AA21ED4D0BA1EF3 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 6F7649314AFCD4AC64A88937 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 4C68508BCCAD297A9636A588;
+			remoteInfo = ToneTrainerMac;
+		};
+		80616099B45723615F7F209E /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 6F7649314AFCD4AC64A88937 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 4C68508BCCAD297A9636A588;
+			remoteInfo = ToneTrainerMac;
+		};
+		9F167F5F97DD70638632C580 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 6F7649314AFCD4AC64A88937 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 4C68508BCCAD297A9636A588;
+			remoteInfo = ToneTrainerMac;
+		};
+		BCD632592085D7FC44244E71 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 6F7649314AFCD4AC64A88937 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 673544E5C5EE788C38AB2D6F;
+			remoteInfo = ToneTrainer;
+		};
+		CA9E4427713F12055437A5C8 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 6F7649314AFCD4AC64A88937 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 4C68508BCCAD297A9636A588;
+			remoteInfo = ToneTrainerMac;
+		};
+		CC608B90E28FBE4C4F46ADFB /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 6F7649314AFCD4AC64A88937 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 673544E5C5EE788C38AB2D6F;
+			remoteInfo = ToneTrainer;
+		};
+		D042E2C55714C5F8D9A89E12 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 6F7649314AFCD4AC64A88937 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 673544E5C5EE788C38AB2D6F;
+			remoteInfo = ToneTrainer;
+		};
+		E60C39C1452C36E2D5D9F340 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 6F7649314AFCD4AC64A88937 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 673544E5C5EE788C38AB2D6F;
+			remoteInfo = ToneTrainer;
+		};
+		E67CD0C1ACD0EB73579ED2A3 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 6F7649314AFCD4AC64A88937 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 4C68508BCCAD297A9636A588;
+			remoteInfo = ToneTrainerMac;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXFileReference section */
+		06DE50D62F00C20B17B176F9 /* ToneTrainerAudioEngineTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = ToneTrainerAudioEngineTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		08ACF9E7C5C8BB12F4FCE480 /* LongToneSessionTests.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = LongToneSessionTests.swift; path = Packages/ToneTrainerCore/Tests/PracticeEngineTests/LongToneSessionTests.swift; sourceTree = "<group>"; };
+		0A9943D45B264ADF429A36F5 /* MusicalPitchTests.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = MusicalPitchTests.swift; path = Packages/ToneTrainerCore/Tests/PracticeDomainTests/MusicalPitchTests.swift; sourceTree = "<group>"; };
+		14253AE5F1A0C4745A61C931 /* TargetNoteView.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = TargetNoteView.swift; path = Apps/ToneTrainerApp/TargetNoteView.swift; sourceTree = "<group>"; };
+		18328DC2150BB17A0665A7E5 /* SyntheticSignalTests.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = SyntheticSignalTests.swift; path = Packages/ToneTrainerCore/Tests/SignalAnalysisTests/SyntheticSignalTests.swift; sourceTree = "<group>"; };
+		1D456543AA769F6241A79FA1 /* ToneTrainer.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = ToneTrainer.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		2044A28F586D6FFA755B51E7 /* ToneTrainerPracticeDomainTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = ToneTrainerPracticeDomainTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		24CAD1C42B939A45E2D40C92 /* ToneTrainerApp.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = ToneTrainerApp.swift; path = Apps/ToneTrainerApp/ToneTrainerApp.swift; sourceTree = "<group>"; };
+		2862004BF6C8E57741B0BD11 /* ToneTrainerPracticeEngineTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = ToneTrainerPracticeEngineTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		36B09BC1DCB6CBDADD6D4D39 /* ToneTrainerPersistenceTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = ToneTrainerPersistenceTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		3A33FA70F67B506461A36FF9 /* ToneTrainerMacSignalAnalysisTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = ToneTrainerMacSignalAnalysisTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		46109A673CCF305B357D9451 /* DiagnosticLongToneModel.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = DiagnosticLongToneModel.swift; path = Apps/ToneTrainerApp/DiagnosticLongToneModel.swift; sourceTree = "<group>"; };
+		4F112EAECCACE047FFB0E93E /* ToneTrainerInstrumentProfilesTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = ToneTrainerInstrumentProfilesTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		5CCB41004E3EF52D97F4ED94 /* InstrumentProfileTests.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = InstrumentProfileTests.swift; path = Packages/ToneTrainerCore/Tests/InstrumentProfilesTests/InstrumentProfileTests.swift; sourceTree = "<group>"; };
+		804D47605FFECDE1C0FF2734 /* CapturedSamplesTests.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = CapturedSamplesTests.swift; path = Packages/ToneTrainerCore/Tests/AudioEngineTests/CapturedSamplesTests.swift; sourceTree = "<group>"; };
+		87CFF897FE798679E02502AE /* ToneTrainerMacPracticeEngineTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = ToneTrainerMacPracticeEngineTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		8EDF9CA70D23D62FE172113B /* ToneTrainerMac.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = ToneTrainerMac.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		A18DF868F29B2C48CD037920 /* CaptureAnalysisLatencyTests.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = CaptureAnalysisLatencyTests.swift; path = Packages/ToneTrainerCore/Tests/PracticeEngineTests/CaptureAnalysisLatencyTests.swift; sourceTree = "<group>"; };
+		A6B00532F14D5166843AB3A9 /* Cocoa.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = Cocoa.framework; path = Platforms/MacOSX.platform/Developer/SDKs/MacOSX15.0.sdk/System/Library/Frameworks/Cocoa.framework; sourceTree = DEVELOPER_DIR; };
+		AFC92FA7CD194C15D30F881B /* ToneTrainerSignalAnalysisTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = ToneTrainerSignalAnalysisTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		B06357587C4F81AD3D76DD40 /* ContentView.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = ContentView.swift; path = Apps/ToneTrainerApp/ContentView.swift; sourceTree = "<group>"; };
+		B2B9A0CD3CB3CAE9BDE35638 /* LongToneSummaryRepositoryTests.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = LongToneSummaryRepositoryTests.swift; path = Packages/ToneTrainerCore/Tests/PersistenceTests/LongToneSummaryRepositoryTests.swift; sourceTree = "<group>"; };
+		C3004DB75F29AA506321BC87 /* LongToneAttemptComparisonTests.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = LongToneAttemptComparisonTests.swift; path = Packages/ToneTrainerCore/Tests/PracticeEngineTests/LongToneAttemptComparisonTests.swift; sourceTree = "<group>"; };
+		C4229FDC311D8CD8504A973C /* Foundation.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = Foundation.framework; path = Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS18.0.sdk/System/Library/Frameworks/Foundation.framework; sourceTree = DEVELOPER_DIR; };
+		C7CD979E099809B79141FC08 /* ToneTrainerMacAudioEngineTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = ToneTrainerMacAudioEngineTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		E7514470633564ADF425E900 /* ToneTrainerMacPracticeDomainTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = ToneTrainerMacPracticeDomainTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		EB2B8B7DAF7AA89F0639FF94 /* ToneTrainerMacPersistenceTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = ToneTrainerMacPersistenceTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		F521EF1BDC09A29B97FBCF0E /* AnalysisWindowAccumulatorTests.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = AnalysisWindowAccumulatorTests.swift; path = Packages/ToneTrainerCore/Tests/PracticeEngineTests/AnalysisWindowAccumulatorTests.swift; sourceTree = "<group>"; };
+		FC873693A0BF83414190E637 /* ToneTrainerMacInstrumentProfilesTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = ToneTrainerMacInstrumentProfilesTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		32954C7D3A83FDDB5A3B69D3 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				3E211C6C26A03C6A0B5BA655 /* Foundation.framework in Frameworks */,
+				292881355C22AC8FEB8E9DB1 /* PracticeEngine in Frameworks */,
+				2B7D61EBE93894AB525D86C7 /* PracticeDomain in Frameworks */,
+				1129E09A37ECCE082C27F0FC /* SignalAnalysis in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		4E4F2D296542284A2995812D /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				80140C80D19BF98642F0EDD4 /* Cocoa.framework in Frameworks */,
+				4B7B717190F7470F5FC1C13D /* AudioEngine in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		80CE597C441159D67BBF2729 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				24D2538CD97776DD493FF25A /* Foundation.framework in Frameworks */,
+				8D8D03851E8F0B5B29648ADB /* PracticeDomain in Frameworks */,
+				8A1361596386CA16BCBFCE12 /* InstrumentProfiles in Frameworks */,
+				4E7C5350094DB959B80870C5 /* AudioEngine in Frameworks */,
+				9D799FA126BD73C1971D1541 /* SignalAnalysis in Frameworks */,
+				B5BF47A9CE91B2159A7425E3 /* PracticeEngine in Frameworks */,
+				C2A93F57F1452F6F0B6C6184 /* Persistence in Frameworks */,
+				25CDCE378B3B4FA0CAD75E42 /* DesignSystem in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		90BC2D5780D6965C0B3DCC64 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				6A2416C5FE6D5FFBCB55EAA3 /* Foundation.framework in Frameworks */,
+				702339153EF11BB2D1AB3DCC /* SignalAnalysis in Frameworks */,
+				9D3D0487BBBF70806543F26F /* AudioEngine in Frameworks */,
+				17A54B244BF70217DB8B7DA1 /* InstrumentProfiles in Frameworks */,
+				3CAFA6A96807063070B40D63 /* PracticeDomain in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		9C45BBC0829E5BC4C8840F09 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				DACEA3BCD5CCE3701939D4B5 /* Foundation.framework in Frameworks */,
+				ACC3FF30595226238405F5B1 /* Persistence in Frameworks */,
+				DDB26243A3F2B7A2453F65E5 /* PracticeDomain in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		A78E313247F21A317749E07B /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				A8C7EAC5DEE30FBBD37C1437 /* Cocoa.framework in Frameworks */,
+				B5A99A247B786667FDD844C2 /* PracticeEngine in Frameworks */,
+				9D7C18CB6BF8CBC38068418A /* PracticeDomain in Frameworks */,
+				5DEE96FA1772B5B034354973 /* SignalAnalysis in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		AAB3D10BC1ECCBCE88728197 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				3C90AEFA9FA7C75B22D66F86 /* Foundation.framework in Frameworks */,
+				6CBBF27DBF39995895EBAC7C /* InstrumentProfiles in Frameworks */,
+				80B6FE50302B8BED0537E742 /* PracticeDomain in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		B375E7C06EC671FBF00C97CB /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				81D33A4528EC9BF3D7551300 /* Cocoa.framework in Frameworks */,
+				28FC868099CA0EDBCB0E93A4 /* PracticeDomain in Frameworks */,
+				074BD2B4F5943416AD71608F /* InstrumentProfiles in Frameworks */,
+				E6375AC8ECF9620A4C9365AC /* AudioEngine in Frameworks */,
+				11564AA27224B7AF5910D3A8 /* SignalAnalysis in Frameworks */,
+				94952C237C64EBC1DED7B4BB /* PracticeEngine in Frameworks */,
+				437405E6DE610C307C247977 /* Persistence in Frameworks */,
+				BEBE894767F36173F628BC64 /* DesignSystem in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		B63C8047B5DE4D1365FE6643 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				57F0F0DC5F5F1495FD069ED5 /* Cocoa.framework in Frameworks */,
+				1452D7E8E06669D378C96B44 /* SignalAnalysis in Frameworks */,
+				F0A5BBA41252998D834C56A9 /* AudioEngine in Frameworks */,
+				0251A364EA7EAC7811F75618 /* InstrumentProfiles in Frameworks */,
+				D6AC68C8910072ED4E89015B /* PracticeDomain in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		C40CF5F3CF07D821DE0A2415 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				3EC7F40F0046016247858792 /* Cocoa.framework in Frameworks */,
+				F1DDF4C340A0A46FA705F0A9 /* PracticeDomain in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		D871B8A2A2CFF12127FD122E /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				4A6BC911D95DE3E6E4A01B60 /* Foundation.framework in Frameworks */,
+				4BADDF277CF82ACABF2580AE /* AudioEngine in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		DC233EFD3052BE72AA6B83C7 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				8611AF396BF9E855B73A662C /* Foundation.framework in Frameworks */,
+				59E3DBA8E80A0CE81CF4423E /* PracticeDomain in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		EF02E7D85D34F3B9A1312A4B /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				A547D738854FF0A70AF56A28 /* Cocoa.framework in Frameworks */,
+				F8C28111584D7F1D68661481 /* Persistence in Frameworks */,
+				4BA927F867AE8CCB4F196B1B /* PracticeDomain in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		F663C9B26DD4173DF1B47A8B /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				70F4BBDC449DD5337853011D /* Cocoa.framework in Frameworks */,
+				45C38A1A82F061509FA4FDF7 /* InstrumentProfiles in Frameworks */,
+				DCCC8EC7668FEF3A0C64AB0D /* PracticeDomain in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		1A5FF7EE3AD6F5957AB3F533 /* Frameworks */ = {
+			isa = PBXGroup;
+			children = (
+				B6EA9836DD41BD0A7051B558 /* iOS */,
+				FDB8CBE640EBBBA97A02F8F3 /* OS X */,
+			);
+			name = Frameworks;
+			sourceTree = "<group>";
+		};
+		29DA2FAB41184C83B737F902 = {
+			isa = PBXGroup;
+			children = (
+				E9DCF9A0B87E364F33FE12A2 /* Products */,
+				1A5FF7EE3AD6F5957AB3F533 /* Frameworks */,
+				B06357587C4F81AD3D76DD40 /* ContentView.swift */,
+				46109A673CCF305B357D9451 /* DiagnosticLongToneModel.swift */,
+				14253AE5F1A0C4745A61C931 /* TargetNoteView.swift */,
+				24CAD1C42B939A45E2D40C92 /* ToneTrainerApp.swift */,
+				0A9943D45B264ADF429A36F5 /* MusicalPitchTests.swift */,
+				5CCB41004E3EF52D97F4ED94 /* InstrumentProfileTests.swift */,
+				804D47605FFECDE1C0FF2734 /* CapturedSamplesTests.swift */,
+				18328DC2150BB17A0665A7E5 /* SyntheticSignalTests.swift */,
+				F521EF1BDC09A29B97FBCF0E /* AnalysisWindowAccumulatorTests.swift */,
+				A18DF868F29B2C48CD037920 /* CaptureAnalysisLatencyTests.swift */,
+				C3004DB75F29AA506321BC87 /* LongToneAttemptComparisonTests.swift */,
+				08ACF9E7C5C8BB12F4FCE480 /* LongToneSessionTests.swift */,
+				B2B9A0CD3CB3CAE9BDE35638 /* LongToneSummaryRepositoryTests.swift */,
+			);
+			sourceTree = "<group>";
+		};
+		B6EA9836DD41BD0A7051B558 /* iOS */ = {
+			isa = PBXGroup;
+			children = (
+				C4229FDC311D8CD8504A973C /* Foundation.framework */,
+			);
+			name = iOS;
+			sourceTree = "<group>";
+		};
+		E9DCF9A0B87E364F33FE12A2 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				1D456543AA769F6241A79FA1 /* ToneTrainer.app */,
+				2044A28F586D6FFA755B51E7 /* ToneTrainerPracticeDomainTests.xctest */,
+				4F112EAECCACE047FFB0E93E /* ToneTrainerInstrumentProfilesTests.xctest */,
+				06DE50D62F00C20B17B176F9 /* ToneTrainerAudioEngineTests.xctest */,
+				AFC92FA7CD194C15D30F881B /* ToneTrainerSignalAnalysisTests.xctest */,
+				2862004BF6C8E57741B0BD11 /* ToneTrainerPracticeEngineTests.xctest */,
+				36B09BC1DCB6CBDADD6D4D39 /* ToneTrainerPersistenceTests.xctest */,
+				8EDF9CA70D23D62FE172113B /* ToneTrainerMac.app */,
+				E7514470633564ADF425E900 /* ToneTrainerMacPracticeDomainTests.xctest */,
+				FC873693A0BF83414190E637 /* ToneTrainerMacInstrumentProfilesTests.xctest */,
+				C7CD979E099809B79141FC08 /* ToneTrainerMacAudioEngineTests.xctest */,
+				3A33FA70F67B506461A36FF9 /* ToneTrainerMacSignalAnalysisTests.xctest */,
+				87CFF897FE798679E02502AE /* ToneTrainerMacPracticeEngineTests.xctest */,
+				EB2B8B7DAF7AA89F0639FF94 /* ToneTrainerMacPersistenceTests.xctest */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		FDB8CBE640EBBBA97A02F8F3 /* OS X */ = {
+			isa = PBXGroup;
+			children = (
+				A6B00532F14D5166843AB3A9 /* Cocoa.framework */,
+			);
+			name = "OS X";
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		12C21BE92D3FCDF6A8A1FD6B /* ToneTrainerPracticeEngineTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = B13B9722EE4C31F2375EBDD6 /* Build configuration list for PBXNativeTarget "ToneTrainerPracticeEngineTests" */;
+			buildPhases = (
+				9F7C707651C1071CEAD8CF1F /* Sources */,
+				32954C7D3A83FDDB5A3B69D3 /* Frameworks */,
+				62CA80621CF75521DB159E1B /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				CC7CE0F758D703D3AC339A2D /* PBXTargetDependency */,
+			);
+			name = ToneTrainerPracticeEngineTests;
+			packageProductDependencies = (
+				31280A493B492B815CBAA91F /* PracticeEngine */,
+				076A7A5EE57D8AD9B066D8DA /* PracticeDomain */,
+				B9821BA76F6A898E0E61C386 /* SignalAnalysis */,
+			);
+			productName = ToneTrainerPracticeEngineTests;
+			productReference = 2862004BF6C8E57741B0BD11 /* ToneTrainerPracticeEngineTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
+		31CE45D01BCB31C24B8135BF /* ToneTrainerMacPracticeDomainTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 8037C3AEFD586134CBF9881D /* Build configuration list for PBXNativeTarget "ToneTrainerMacPracticeDomainTests" */;
+			buildPhases = (
+				0AAC5186EBC6D0B21930DAD5 /* Sources */,
+				C40CF5F3CF07D821DE0A2415 /* Frameworks */,
+				62F4FDDFF31991D94409AF2F /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				E958840F24693AEA13352F9F /* PBXTargetDependency */,
+			);
+			name = ToneTrainerMacPracticeDomainTests;
+			packageProductDependencies = (
+				DCBACF08D774DEBD513CF5A7 /* PracticeDomain */,
+			);
+			productName = ToneTrainerMacPracticeDomainTests;
+			productReference = E7514470633564ADF425E900 /* ToneTrainerMacPracticeDomainTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
+		43205D3DA3196D4CD12A4CC3 /* ToneTrainerMacSignalAnalysisTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 4353498FE4551ED7E5C1124A /* Build configuration list for PBXNativeTarget "ToneTrainerMacSignalAnalysisTests" */;
+			buildPhases = (
+				279CD0377D3C563CC4A9F960 /* Sources */,
+				B63C8047B5DE4D1365FE6643 /* Frameworks */,
+				EE15F69A02CDD1CD48A4FCE8 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				BDA057DCF1B265D1475224DF /* PBXTargetDependency */,
+			);
+			name = ToneTrainerMacSignalAnalysisTests;
+			packageProductDependencies = (
+				8CE55AEEAC39A77D52030B6C /* SignalAnalysis */,
+				502162A642BBDDCC1128B89B /* AudioEngine */,
+				B466CBE675C35762FE03451B /* InstrumentProfiles */,
+				A35B359013F00ADA60594938 /* PracticeDomain */,
+			);
+			productName = ToneTrainerMacSignalAnalysisTests;
+			productReference = 3A33FA70F67B506461A36FF9 /* ToneTrainerMacSignalAnalysisTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
+		4C68508BCCAD297A9636A588 /* ToneTrainerMac */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 1316AE3D687772D4A5314D47 /* Build configuration list for PBXNativeTarget "ToneTrainerMac" */;
+			buildPhases = (
+				E70A5CEDAD3874158B2D38F9 /* Sources */,
+				B375E7C06EC671FBF00C97CB /* Frameworks */,
+				F31BE52B54689EC392BBA3CC /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = ToneTrainerMac;
+			packageProductDependencies = (
+				89B6BB6350BA101E28ADF827 /* PracticeDomain */,
+				74E947CDAFCDCA3DFE4434DD /* InstrumentProfiles */,
+				7E5DDAAE4988429E5B3B874F /* AudioEngine */,
+				89284CBB6120A2F37813C23E /* SignalAnalysis */,
+				8818B9E7200C241B08A116B1 /* PracticeEngine */,
+				6933C133E36B390D2A6F54E5 /* Persistence */,
+				1B0AC5F6284B228AAD144378 /* DesignSystem */,
+			);
+			productName = ToneTrainerMac;
+			productReference = 8EDF9CA70D23D62FE172113B /* ToneTrainerMac.app */;
+			productType = "com.apple.product-type.application";
+		};
+		5049FC25CA5A28C8791C7A7C /* ToneTrainerMacInstrumentProfilesTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = F1E64D79DB4FE43323D8CFA9 /* Build configuration list for PBXNativeTarget "ToneTrainerMacInstrumentProfilesTests" */;
+			buildPhases = (
+				751CF3E34E1DE6EB78BEA296 /* Sources */,
+				F663C9B26DD4173DF1B47A8B /* Frameworks */,
+				EA7D027F1AC597B94189A63E /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				95648F46B38FD20F81699699 /* PBXTargetDependency */,
+			);
+			name = ToneTrainerMacInstrumentProfilesTests;
+			packageProductDependencies = (
+				BD4FF1B95FD71CDA1F60BB2B /* InstrumentProfiles */,
+				D952DC94138A8E25C1B3050F /* PracticeDomain */,
+			);
+			productName = ToneTrainerMacInstrumentProfilesTests;
+			productReference = FC873693A0BF83414190E637 /* ToneTrainerMacInstrumentProfilesTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
+		65BD7358EF451015DC5DE2C1 /* ToneTrainerPersistenceTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 41DE0DA69B95A568AAB30F06 /* Build configuration list for PBXNativeTarget "ToneTrainerPersistenceTests" */;
+			buildPhases = (
+				23168AFD2F5BC62D3CD48CD9 /* Sources */,
+				9C45BBC0829E5BC4C8840F09 /* Frameworks */,
+				C642C3EE951D84BBF7D7CC29 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				D4729DB53D4A47FDAD600A9C /* PBXTargetDependency */,
+			);
+			name = ToneTrainerPersistenceTests;
+			packageProductDependencies = (
+				CB0AB7D0D14E78495E7679D9 /* Persistence */,
+				62C880C5FB84AB09501CB72C /* PracticeDomain */,
+			);
+			productName = ToneTrainerPersistenceTests;
+			productReference = 36B09BC1DCB6CBDADD6D4D39 /* ToneTrainerPersistenceTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
+		673544E5C5EE788C38AB2D6F /* ToneTrainer */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = B01E00FC190E8888940EAC9E /* Build configuration list for PBXNativeTarget "ToneTrainer" */;
+			buildPhases = (
+				17150D3BC2F3D31920DA7425 /* Sources */,
+				80CE597C441159D67BBF2729 /* Frameworks */,
+				A745896E5041844108F2E781 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = ToneTrainer;
+			packageProductDependencies = (
+				B25A8DD383FE6D5FE0EB9FD6 /* PracticeDomain */,
+				5753E7E1DC2864D78E3F112E /* InstrumentProfiles */,
+				EB2780BBA8EE6AC9EC7F8DBC /* AudioEngine */,
+				9F52ED5C9699A6DADA3A63AC /* SignalAnalysis */,
+				89B97CB89F8AA3689A7C3DE9 /* PracticeEngine */,
+				61CF5BC2774491430FF525D6 /* Persistence */,
+				19830D4BDA41476E49B69041 /* DesignSystem */,
+			);
+			productName = ToneTrainer;
+			productReference = 1D456543AA769F6241A79FA1 /* ToneTrainer.app */;
+			productType = "com.apple.product-type.application";
+		};
+		8BB7C5E95EC7173380F0D9E1 /* ToneTrainerMacAudioEngineTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = B4754220AA2F1DD207113B03 /* Build configuration list for PBXNativeTarget "ToneTrainerMacAudioEngineTests" */;
+			buildPhases = (
+				6B775161785E473088B03AB4 /* Sources */,
+				4E4F2D296542284A2995812D /* Frameworks */,
+				BC14C62AC333FEC5FE5F1734 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				0FE6F68959EC87DF8641845C /* PBXTargetDependency */,
+			);
+			name = ToneTrainerMacAudioEngineTests;
+			packageProductDependencies = (
+				F221E64185EA0D644DCC7FD3 /* AudioEngine */,
+			);
+			productName = ToneTrainerMacAudioEngineTests;
+			productReference = C7CD979E099809B79141FC08 /* ToneTrainerMacAudioEngineTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
+		AF1F02D4A5C73B049E5BE7A8 /* ToneTrainerMacPracticeEngineTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = AEA1819880A14D94D54F2292 /* Build configuration list for PBXNativeTarget "ToneTrainerMacPracticeEngineTests" */;
+			buildPhases = (
+				6A70F5E0C1CA6205D7215B8E /* Sources */,
+				A78E313247F21A317749E07B /* Frameworks */,
+				0DFD0141D753749797E75B50 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				B432E393929DAEB661E9B2A9 /* PBXTargetDependency */,
+			);
+			name = ToneTrainerMacPracticeEngineTests;
+			packageProductDependencies = (
+				880EECE734A6FCC9A5AFB1B9 /* PracticeEngine */,
+				2330BDFD793F10284DB359BB /* PracticeDomain */,
+				A6E55A376997C1D7560233F0 /* SignalAnalysis */,
+			);
+			productName = ToneTrainerMacPracticeEngineTests;
+			productReference = 87CFF897FE798679E02502AE /* ToneTrainerMacPracticeEngineTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
+		B2052DE249DC49E608928B4A /* ToneTrainerSignalAnalysisTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 3B1D3089EA8EF3F204BC72AB /* Build configuration list for PBXNativeTarget "ToneTrainerSignalAnalysisTests" */;
+			buildPhases = (
+				006485365763E1B26AFD71B9 /* Sources */,
+				90BC2D5780D6965C0B3DCC64 /* Frameworks */,
+				FE2AC5AFD367299CDEBC8513 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				0F74F674860D62C3F41032B3 /* PBXTargetDependency */,
+			);
+			name = ToneTrainerSignalAnalysisTests;
+			packageProductDependencies = (
+				936E985AB1AF283569D6B4D4 /* SignalAnalysis */,
+				8B1EAF78D66402C2071DC305 /* AudioEngine */,
+				8662A1244BA0570EF8BF6837 /* InstrumentProfiles */,
+				0CC57C270236A405C8A83261 /* PracticeDomain */,
+			);
+			productName = ToneTrainerSignalAnalysisTests;
+			productReference = AFC92FA7CD194C15D30F881B /* ToneTrainerSignalAnalysisTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
+		C2EAE19245FFBF95B7F1F60D /* ToneTrainerMacPersistenceTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 5FCD5FDF7050722A011585F3 /* Build configuration list for PBXNativeTarget "ToneTrainerMacPersistenceTests" */;
+			buildPhases = (
+				B063DB43D75432813A87F89F /* Sources */,
+				EF02E7D85D34F3B9A1312A4B /* Frameworks */,
+				5B8D79E00A1A9D57CA864228 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				A529CCFB44E36C67DFAE645D /* PBXTargetDependency */,
+			);
+			name = ToneTrainerMacPersistenceTests;
+			packageProductDependencies = (
+				B1417F422C3427221CDEEC34 /* Persistence */,
+				7C0B4CDC047E04B721CFF8D6 /* PracticeDomain */,
+			);
+			productName = ToneTrainerMacPersistenceTests;
+			productReference = EB2B8B7DAF7AA89F0639FF94 /* ToneTrainerMacPersistenceTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
+		C63E5ECF305C429608540DDA /* ToneTrainerInstrumentProfilesTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 9E1BA62907C066D2FC19A416 /* Build configuration list for PBXNativeTarget "ToneTrainerInstrumentProfilesTests" */;
+			buildPhases = (
+				F8152837A4E045DFF1C18F8E /* Sources */,
+				AAB3D10BC1ECCBCE88728197 /* Frameworks */,
+				13F5369903F1124B1C71D895 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				3E0F532F024C404C515F43FF /* PBXTargetDependency */,
+			);
+			name = ToneTrainerInstrumentProfilesTests;
+			packageProductDependencies = (
+				06A147737EADB773B06D65B6 /* InstrumentProfiles */,
+				2B5D62FDDB848A645B47FECE /* PracticeDomain */,
+			);
+			productName = ToneTrainerInstrumentProfilesTests;
+			productReference = 4F112EAECCACE047FFB0E93E /* ToneTrainerInstrumentProfilesTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
+		D6C61789A651ADC10928F68B /* ToneTrainerPracticeDomainTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 1A804869C45439E85A8BC61D /* Build configuration list for PBXNativeTarget "ToneTrainerPracticeDomainTests" */;
+			buildPhases = (
+				674C5722572BAB0375172895 /* Sources */,
+				DC233EFD3052BE72AA6B83C7 /* Frameworks */,
+				F27BC136742DBC0B394E840A /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				D48DAAC38597A3DFC0A25CE5 /* PBXTargetDependency */,
+			);
+			name = ToneTrainerPracticeDomainTests;
+			packageProductDependencies = (
+				9ED54FC78044E048408FAB9F /* PracticeDomain */,
+			);
+			productName = ToneTrainerPracticeDomainTests;
+			productReference = 2044A28F586D6FFA755B51E7 /* ToneTrainerPracticeDomainTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
+		DE6AA31843776D28C4F1679D /* ToneTrainerAudioEngineTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 36CF8BECF0E061F1B28792F4 /* Build configuration list for PBXNativeTarget "ToneTrainerAudioEngineTests" */;
+			buildPhases = (
+				33CFF239435D441DB1AAE7A9 /* Sources */,
+				D871B8A2A2CFF12127FD122E /* Frameworks */,
+				5064D2D3AF7D51C42A7A84E8 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				4BB500518126CB633717084E /* PBXTargetDependency */,
+			);
+			name = ToneTrainerAudioEngineTests;
+			packageProductDependencies = (
+				B62289137A9F77E5838A0E27 /* AudioEngine */,
+			);
+			productName = ToneTrainerAudioEngineTests;
+			productReference = 06DE50D62F00C20B17B176F9 /* ToneTrainerAudioEngineTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		6F7649314AFCD4AC64A88937 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				LastSwiftUpdateCheck = 1600;
+				LastUpgradeCheck = 1600;
+			};
+			buildConfigurationList = B233D3AD61B69A0A4FFC049C /* Build configuration list for PBXProject "ToneTrainer" */;
+			compatibilityVersion = "Xcode 3.2";
+			developmentRegion = de;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				de,
+				en,
+				Base,
+			);
+			mainGroup = 29DA2FAB41184C83B737F902;
+			minimizedProjectReferenceProxies = 0;
+			packageReferences = (
+				D523CEB87D5B22746E9C8DB4 /* XCLocalSwiftPackageReference "ToneTrainerCore" */,
+			);
+			preferredProjectObjectVersion = 77;
+			productRefGroup = E9DCF9A0B87E364F33FE12A2 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				673544E5C5EE788C38AB2D6F /* ToneTrainer */,
+				D6C61789A651ADC10928F68B /* ToneTrainerPracticeDomainTests */,
+				C63E5ECF305C429608540DDA /* ToneTrainerInstrumentProfilesTests */,
+				DE6AA31843776D28C4F1679D /* ToneTrainerAudioEngineTests */,
+				B2052DE249DC49E608928B4A /* ToneTrainerSignalAnalysisTests */,
+				12C21BE92D3FCDF6A8A1FD6B /* ToneTrainerPracticeEngineTests */,
+				65BD7358EF451015DC5DE2C1 /* ToneTrainerPersistenceTests */,
+				4C68508BCCAD297A9636A588 /* ToneTrainerMac */,
+				31CE45D01BCB31C24B8135BF /* ToneTrainerMacPracticeDomainTests */,
+				5049FC25CA5A28C8791C7A7C /* ToneTrainerMacInstrumentProfilesTests */,
+				8BB7C5E95EC7173380F0D9E1 /* ToneTrainerMacAudioEngineTests */,
+				43205D3DA3196D4CD12A4CC3 /* ToneTrainerMacSignalAnalysisTests */,
+				AF1F02D4A5C73B049E5BE7A8 /* ToneTrainerMacPracticeEngineTests */,
+				C2EAE19245FFBF95B7F1F60D /* ToneTrainerMacPersistenceTests */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		0DFD0141D753749797E75B50 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		13F5369903F1124B1C71D895 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		5064D2D3AF7D51C42A7A84E8 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		5B8D79E00A1A9D57CA864228 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		62CA80621CF75521DB159E1B /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		62F4FDDFF31991D94409AF2F /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		A745896E5041844108F2E781 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		BC14C62AC333FEC5FE5F1734 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		C642C3EE951D84BBF7D7CC29 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		EA7D027F1AC597B94189A63E /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		EE15F69A02CDD1CD48A4FCE8 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		F27BC136742DBC0B394E840A /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		F31BE52B54689EC392BBA3CC /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		FE2AC5AFD367299CDEBC8513 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		006485365763E1B26AFD71B9 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				CE951DEB5B4394A309180B25 /* SyntheticSignalTests.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		0AAC5186EBC6D0B21930DAD5 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				A9C8492BA3AAF684D833632E /* MusicalPitchTests.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		17150D3BC2F3D31920DA7425 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				D68202EE9DF7F3CC76E1E416 /* ContentView.swift in Sources */,
+				A115A841F16A68A672D77114 /* DiagnosticLongToneModel.swift in Sources */,
+				567A3F0823E3636F94C27DD2 /* TargetNoteView.swift in Sources */,
+				8B127663625502857261598F /* ToneTrainerApp.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		23168AFD2F5BC62D3CD48CD9 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				4E72A16991FD03DC56123D21 /* LongToneSummaryRepositoryTests.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		279CD0377D3C563CC4A9F960 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				4EAFBB0C6E25C9A8D5F4351E /* SyntheticSignalTests.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		33CFF239435D441DB1AAE7A9 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				4B2FB012A9DD111D03091084 /* CapturedSamplesTests.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		674C5722572BAB0375172895 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				E22B829182E9BE5C4C5EE4F6 /* MusicalPitchTests.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		6A70F5E0C1CA6205D7215B8E /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				C0F0C27AF44F1E39C3B32E82 /* AnalysisWindowAccumulatorTests.swift in Sources */,
+				F8CC47D46BA83EE2C356720B /* CaptureAnalysisLatencyTests.swift in Sources */,
+				57B25477E8905DD445EF6A6F /* LongToneAttemptComparisonTests.swift in Sources */,
+				CE5E22B882131B3399B46BA4 /* LongToneSessionTests.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		6B775161785E473088B03AB4 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				546E03767A124B92F964D288 /* CapturedSamplesTests.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		751CF3E34E1DE6EB78BEA296 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				FB9997E603D5E21FB7EF2C90 /* InstrumentProfileTests.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		9F7C707651C1071CEAD8CF1F /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				243319F3D69C0BDE9DE826B1 /* AnalysisWindowAccumulatorTests.swift in Sources */,
+				38A7A9C6F5524E8B39A5C434 /* CaptureAnalysisLatencyTests.swift in Sources */,
+				A8C3C98D14A83C2F949310C5 /* LongToneAttemptComparisonTests.swift in Sources */,
+				0E11E6CD1B577F3D8D40331F /* LongToneSessionTests.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		B063DB43D75432813A87F89F /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				92F96FAFA1A6C8B1AC360665 /* LongToneSummaryRepositoryTests.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		E70A5CEDAD3874158B2D38F9 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				598CB714E2040BD2B27AEDE0 /* ContentView.swift in Sources */,
+				F7FDBA4CF3606EE7D06F5613 /* DiagnosticLongToneModel.swift in Sources */,
+				EAE2BAD95C7C0E2350606EE9 /* TargetNoteView.swift in Sources */,
+				1C80BCC908A95F4A438B0609 /* ToneTrainerApp.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		F8152837A4E045DFF1C18F8E /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				889363B7A75BF10232C925A2 /* InstrumentProfileTests.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		0F74F674860D62C3F41032B3 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			name = ToneTrainer;
+			target = 673544E5C5EE788C38AB2D6F /* ToneTrainer */;
+			targetProxy = D042E2C55714C5F8D9A89E12 /* PBXContainerItemProxy */;
+		};
+		0FE6F68959EC87DF8641845C /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			name = ToneTrainerMac;
+			target = 4C68508BCCAD297A9636A588 /* ToneTrainerMac */;
+			targetProxy = 7E6A1E328AA21ED4D0BA1EF3 /* PBXContainerItemProxy */;
+		};
+		3E0F532F024C404C515F43FF /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			name = ToneTrainer;
+			target = 673544E5C5EE788C38AB2D6F /* ToneTrainer */;
+			targetProxy = E60C39C1452C36E2D5D9F340 /* PBXContainerItemProxy */;
+		};
+		4BB500518126CB633717084E /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			name = ToneTrainer;
+			target = 673544E5C5EE788C38AB2D6F /* ToneTrainer */;
+			targetProxy = 35EDDD9E8283B579DF83324E /* PBXContainerItemProxy */;
+		};
+		95648F46B38FD20F81699699 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			name = ToneTrainerMac;
+			target = 4C68508BCCAD297A9636A588 /* ToneTrainerMac */;
+			targetProxy = 80616099B45723615F7F209E /* PBXContainerItemProxy */;
+		};
+		A529CCFB44E36C67DFAE645D /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			name = ToneTrainerMac;
+			target = 4C68508BCCAD297A9636A588 /* ToneTrainerMac */;
+			targetProxy = CA9E4427713F12055437A5C8 /* PBXContainerItemProxy */;
+		};
+		B432E393929DAEB661E9B2A9 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			name = ToneTrainerMac;
+			target = 4C68508BCCAD297A9636A588 /* ToneTrainerMac */;
+			targetProxy = 9F167F5F97DD70638632C580 /* PBXContainerItemProxy */;
+		};
+		BDA057DCF1B265D1475224DF /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			name = ToneTrainerMac;
+			target = 4C68508BCCAD297A9636A588 /* ToneTrainerMac */;
+			targetProxy = E67CD0C1ACD0EB73579ED2A3 /* PBXContainerItemProxy */;
+		};
+		CC7CE0F758D703D3AC339A2D /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			name = ToneTrainer;
+			target = 673544E5C5EE788C38AB2D6F /* ToneTrainer */;
+			targetProxy = 063BB8C90CE0FCBB011DB78E /* PBXContainerItemProxy */;
+		};
+		D4729DB53D4A47FDAD600A9C /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			name = ToneTrainer;
+			target = 673544E5C5EE788C38AB2D6F /* ToneTrainer */;
+			targetProxy = CC608B90E28FBE4C4F46ADFB /* PBXContainerItemProxy */;
+		};
+		D48DAAC38597A3DFC0A25CE5 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			name = ToneTrainer;
+			target = 673544E5C5EE788C38AB2D6F /* ToneTrainer */;
+			targetProxy = BCD632592085D7FC44244E71 /* PBXContainerItemProxy */;
+		};
+		E958840F24693AEA13352F9F /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			name = ToneTrainerMac;
+			target = 4C68508BCCAD297A9636A588 /* ToneTrainerMac */;
+			targetProxy = 1907236371F4C1165E716EF8 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		190A0828977044095CE8AD8D /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CLANG_ENABLE_OBJC_WEAK = NO;
+				CODE_SIGN_STYLE = Automatic;
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
+				PRODUCT_BUNDLE_IDENTIFIER = de.tonetrainer.app.tests.practiceenginetests;
+				SDKROOT = iphoneos;
+				SWIFT_STRICT_CONCURRENCY = complete;
+				SWIFT_VERSION = 6.0;
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/ToneTrainer.app/ToneTrainer";
+			};
+			name = Debug;
+		};
+		1BC6E791CCA6482ADC8A520C /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CLANG_ENABLE_OBJC_WEAK = NO;
+				CODE_SIGN_ENTITLEMENTS = "Apps/ToneTrainerApp/ToneTrainer-iOS.entitlements";
+				CODE_SIGN_STYLE = Automatic;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = ToneTrainer;
+				INFOPLIST_KEY_NSMicrophoneUsageDescription = "ToneTrainer listens while you practice to provide pitch and stability feedback.";
+				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
+				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks";
+				PRODUCT_BUNDLE_IDENTIFIER = de.tonetrainer.app;
+				PRODUCT_NAME = ToneTrainer;
+				SDKROOT = iphoneos;
+				SUPPORTS_MACCATALYST = NO;
+				SWIFT_STRICT_CONCURRENCY = complete;
+				SWIFT_VERSION = 6.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		1DAB1CC366BDBCBEE398C9E2 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_STYLE = Automatic;
+				GENERATE_INFOPLIST_FILE = YES;
+				MACOSX_DEPLOYMENT_TARGET = 15.0;
+				PRODUCT_BUNDLE_IDENTIFIER = de.tonetrainer.app.macos.tests.persistencetests;
+				SDKROOT = macosx;
+				SWIFT_STRICT_CONCURRENCY = complete;
+				SWIFT_VERSION = 6.0;
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/ToneTrainer.app/Contents/MacOS/ToneTrainer";
+			};
+			name = Debug;
+		};
+		1E487D49BC49C998522AA0D4 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CLANG_ENABLE_OBJC_WEAK = NO;
+				CODE_SIGN_STYLE = Automatic;
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
+				PRODUCT_BUNDLE_IDENTIFIER = de.tonetrainer.app.tests.signalanalysistests;
+				SDKROOT = iphoneos;
+				SWIFT_STRICT_CONCURRENCY = complete;
+				SWIFT_VERSION = 6.0;
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/ToneTrainer.app/ToneTrainer";
+				VALIDATE_PRODUCT = YES;
+			};
+			name = Release;
+		};
+		2951CF032176C7CFC1C81D0F /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_STYLE = Automatic;
+				GENERATE_INFOPLIST_FILE = YES;
+				MACOSX_DEPLOYMENT_TARGET = 15.0;
+				PRODUCT_BUNDLE_IDENTIFIER = de.tonetrainer.app.macos.tests.practiceenginetests;
+				SDKROOT = macosx;
+				SWIFT_STRICT_CONCURRENCY = complete;
+				SWIFT_VERSION = 6.0;
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/ToneTrainer.app/Contents/MacOS/ToneTrainer";
+			};
+			name = Debug;
+		};
+		2B07B5F069F8D616AA633FC3 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_STYLE = Automatic;
+				GENERATE_INFOPLIST_FILE = YES;
+				MACOSX_DEPLOYMENT_TARGET = 15.0;
+				PRODUCT_BUNDLE_IDENTIFIER = de.tonetrainer.app.macos.tests.instrumentprofilestests;
+				SDKROOT = macosx;
+				SWIFT_STRICT_CONCURRENCY = complete;
+				SWIFT_VERSION = 6.0;
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/ToneTrainer.app/Contents/MacOS/ToneTrainer";
+			};
+			name = Release;
+		};
+		32393A121F070F54B1077A53 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CLANG_ENABLE_OBJC_WEAK = NO;
+				CODE_SIGN_STYLE = Automatic;
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
+				PRODUCT_BUNDLE_IDENTIFIER = de.tonetrainer.app.tests.audioenginetests;
+				SDKROOT = iphoneos;
+				SWIFT_STRICT_CONCURRENCY = complete;
+				SWIFT_VERSION = 6.0;
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/ToneTrainer.app/ToneTrainer";
+				VALIDATE_PRODUCT = YES;
+			};
+			name = Release;
+		};
+		3270FEB70C1F780ACDB57524 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_STYLE = Automatic;
+				GENERATE_INFOPLIST_FILE = YES;
+				MACOSX_DEPLOYMENT_TARGET = 15.0;
+				PRODUCT_BUNDLE_IDENTIFIER = de.tonetrainer.app.macos.tests.instrumentprofilestests;
+				SDKROOT = macosx;
+				SWIFT_STRICT_CONCURRENCY = complete;
+				SWIFT_VERSION = 6.0;
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/ToneTrainer.app/Contents/MacOS/ToneTrainer";
+			};
+			name = Debug;
+		};
+		3C8BD2D5F024C30AA0354282 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CLANG_ENABLE_OBJC_WEAK = NO;
+				CODE_SIGN_STYLE = Automatic;
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
+				PRODUCT_BUNDLE_IDENTIFIER = de.tonetrainer.app.tests.audioenginetests;
+				SDKROOT = iphoneos;
+				SWIFT_STRICT_CONCURRENCY = complete;
+				SWIFT_VERSION = 6.0;
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/ToneTrainer.app/ToneTrainer";
+			};
+			name = Debug;
+		};
+		47C58236ECAB09E304FC55F8 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CLANG_ENABLE_OBJC_WEAK = NO;
+				CODE_SIGN_STYLE = Automatic;
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
+				PRODUCT_BUNDLE_IDENTIFIER = de.tonetrainer.app.tests.practiceenginetests;
+				SDKROOT = iphoneos;
+				SWIFT_STRICT_CONCURRENCY = complete;
+				SWIFT_VERSION = 6.0;
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/ToneTrainer.app/ToneTrainer";
+				VALIDATE_PRODUCT = YES;
+			};
+			name = Release;
+		};
+		4CA04443F8027A1249EA394E /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"DEBUG=1",
+					"$(inherited)",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Debug;
+		};
+		50AAC6BFD31603DDDDD1642D /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_STYLE = Automatic;
+				GENERATE_INFOPLIST_FILE = YES;
+				MACOSX_DEPLOYMENT_TARGET = 15.0;
+				PRODUCT_BUNDLE_IDENTIFIER = de.tonetrainer.app.macos.tests.persistencetests;
+				SDKROOT = macosx;
+				SWIFT_STRICT_CONCURRENCY = complete;
+				SWIFT_VERSION = 6.0;
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/ToneTrainer.app/Contents/MacOS/ToneTrainer";
+			};
+			name = Release;
+		};
+		567F733E9DACFDCA3202E751 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Release;
+		};
+		62DDEFA60D132BCF6894DB6A /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CLANG_ENABLE_OBJC_WEAK = NO;
+				CODE_SIGN_STYLE = Automatic;
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
+				PRODUCT_BUNDLE_IDENTIFIER = de.tonetrainer.app.tests.instrumentprofilestests;
+				SDKROOT = iphoneos;
+				SWIFT_STRICT_CONCURRENCY = complete;
+				SWIFT_VERSION = 6.0;
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/ToneTrainer.app/ToneTrainer";
+			};
+			name = Debug;
+		};
+		672D5FE2C276115849B188EA /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CLANG_ENABLE_OBJC_WEAK = NO;
+				CODE_SIGN_STYLE = Automatic;
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
+				PRODUCT_BUNDLE_IDENTIFIER = de.tonetrainer.app.tests.practicedomaintests;
+				SDKROOT = iphoneos;
+				SWIFT_STRICT_CONCURRENCY = complete;
+				SWIFT_VERSION = 6.0;
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/ToneTrainer.app/ToneTrainer";
+			};
+			name = Debug;
+		};
+		6EF765A91EB755002F184DF5 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_STYLE = Automatic;
+				GENERATE_INFOPLIST_FILE = YES;
+				MACOSX_DEPLOYMENT_TARGET = 15.0;
+				PRODUCT_BUNDLE_IDENTIFIER = de.tonetrainer.app.macos.tests.audioenginetests;
+				SDKROOT = macosx;
+				SWIFT_STRICT_CONCURRENCY = complete;
+				SWIFT_VERSION = 6.0;
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/ToneTrainer.app/Contents/MacOS/ToneTrainer";
+			};
+			name = Release;
+		};
+		7DD430A7E764175877D13DC5 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_STYLE = Automatic;
+				GENERATE_INFOPLIST_FILE = YES;
+				MACOSX_DEPLOYMENT_TARGET = 15.0;
+				PRODUCT_BUNDLE_IDENTIFIER = de.tonetrainer.app.macos.tests.practicedomaintests;
+				SDKROOT = macosx;
+				SWIFT_STRICT_CONCURRENCY = complete;
+				SWIFT_VERSION = 6.0;
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/ToneTrainer.app/Contents/MacOS/ToneTrainer";
+			};
+			name = Debug;
+		};
+		84FF370FB60099ED458330D4 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CLANG_ENABLE_OBJC_WEAK = NO;
+				CODE_SIGN_ENTITLEMENTS = "Apps/ToneTrainerApp/ToneTrainer-iOS.entitlements";
+				CODE_SIGN_STYLE = Automatic;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = ToneTrainer;
+				INFOPLIST_KEY_NSMicrophoneUsageDescription = "ToneTrainer listens while you practice to provide pitch and stability feedback.";
+				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
+				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks";
+				PRODUCT_BUNDLE_IDENTIFIER = de.tonetrainer.app;
+				PRODUCT_NAME = ToneTrainer;
+				SDKROOT = iphoneos;
+				SUPPORTS_MACCATALYST = NO;
+				SWIFT_STRICT_CONCURRENCY = complete;
+				SWIFT_VERSION = 6.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				VALIDATE_PRODUCT = YES;
+			};
+			name = Release;
+		};
+		96B4EA3901E591FC3E7909AD /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_STYLE = Automatic;
+				GENERATE_INFOPLIST_FILE = YES;
+				MACOSX_DEPLOYMENT_TARGET = 15.0;
+				PRODUCT_BUNDLE_IDENTIFIER = de.tonetrainer.app.macos.tests.practicedomaintests;
+				SDKROOT = macosx;
+				SWIFT_STRICT_CONCURRENCY = complete;
+				SWIFT_VERSION = 6.0;
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/ToneTrainer.app/Contents/MacOS/ToneTrainer";
+			};
+			name = Release;
+		};
+		9A14B1B0C64F37CB4FFC3D07 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CLANG_ENABLE_OBJC_WEAK = NO;
+				CODE_SIGN_STYLE = Automatic;
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
+				PRODUCT_BUNDLE_IDENTIFIER = de.tonetrainer.app.tests.instrumentprofilestests;
+				SDKROOT = iphoneos;
+				SWIFT_STRICT_CONCURRENCY = complete;
+				SWIFT_VERSION = 6.0;
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/ToneTrainer.app/ToneTrainer";
+				VALIDATE_PRODUCT = YES;
+			};
+			name = Release;
+		};
+		9E7B3AC78D32339BE6EE2CAC /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CLANG_ENABLE_OBJC_WEAK = NO;
+				CODE_SIGN_STYLE = Automatic;
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
+				PRODUCT_BUNDLE_IDENTIFIER = de.tonetrainer.app.tests.persistencetests;
+				SDKROOT = iphoneos;
+				SWIFT_STRICT_CONCURRENCY = complete;
+				SWIFT_VERSION = 6.0;
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/ToneTrainer.app/ToneTrainer";
+			};
+			name = Debug;
+		};
+		A55391DDABF6C6B01436CFD7 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_STYLE = Automatic;
+				GENERATE_INFOPLIST_FILE = YES;
+				MACOSX_DEPLOYMENT_TARGET = 15.0;
+				PRODUCT_BUNDLE_IDENTIFIER = de.tonetrainer.app.macos.tests.practiceenginetests;
+				SDKROOT = macosx;
+				SWIFT_STRICT_CONCURRENCY = complete;
+				SWIFT_VERSION = 6.0;
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/ToneTrainer.app/Contents/MacOS/ToneTrainer";
+			};
+			name = Release;
+		};
+		B159EDC411359824A800A4B4 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_ENTITLEMENTS = "Apps/ToneTrainerApp/ToneTrainer-macOS.entitlements";
+				CODE_SIGN_STYLE = Automatic;
+				COMBINE_HIDPI_IMAGES = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = ToneTrainer;
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.music";
+				INFOPLIST_KEY_NSMicrophoneUsageDescription = "ToneTrainer listens while you practice to provide pitch and stability feedback.";
+				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/../Frameworks";
+				MACOSX_DEPLOYMENT_TARGET = 15.0;
+				PRODUCT_BUNDLE_IDENTIFIER = de.tonetrainer.app.macos;
+				PRODUCT_NAME = ToneTrainer;
+				SDKROOT = macosx;
+				SWIFT_STRICT_CONCURRENCY = complete;
+				SWIFT_VERSION = 6.0;
+			};
+			name = Debug;
+		};
+		C4CB0430924D19887426CFF0 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CLANG_ENABLE_OBJC_WEAK = NO;
+				CODE_SIGN_STYLE = Automatic;
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
+				PRODUCT_BUNDLE_IDENTIFIER = de.tonetrainer.app.tests.persistencetests;
+				SDKROOT = iphoneos;
+				SWIFT_STRICT_CONCURRENCY = complete;
+				SWIFT_VERSION = 6.0;
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/ToneTrainer.app/ToneTrainer";
+				VALIDATE_PRODUCT = YES;
+			};
+			name = Release;
+		};
+		C5A79B71AC0F84F6BEDB4D64 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_STYLE = Automatic;
+				GENERATE_INFOPLIST_FILE = YES;
+				MACOSX_DEPLOYMENT_TARGET = 15.0;
+				PRODUCT_BUNDLE_IDENTIFIER = de.tonetrainer.app.macos.tests.signalanalysistests;
+				SDKROOT = macosx;
+				SWIFT_STRICT_CONCURRENCY = complete;
+				SWIFT_VERSION = 6.0;
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/ToneTrainer.app/Contents/MacOS/ToneTrainer";
+			};
+			name = Debug;
+		};
+		C5CC9E8E8DED8FB861489AAD /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_STYLE = Automatic;
+				GENERATE_INFOPLIST_FILE = YES;
+				MACOSX_DEPLOYMENT_TARGET = 15.0;
+				PRODUCT_BUNDLE_IDENTIFIER = de.tonetrainer.app.macos.tests.audioenginetests;
+				SDKROOT = macosx;
+				SWIFT_STRICT_CONCURRENCY = complete;
+				SWIFT_VERSION = 6.0;
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/ToneTrainer.app/Contents/MacOS/ToneTrainer";
+			};
+			name = Debug;
+		};
+		D603DB3A775FFD27D82C7FFD /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_STYLE = Automatic;
+				GENERATE_INFOPLIST_FILE = YES;
+				MACOSX_DEPLOYMENT_TARGET = 15.0;
+				PRODUCT_BUNDLE_IDENTIFIER = de.tonetrainer.app.macos.tests.signalanalysistests;
+				SDKROOT = macosx;
+				SWIFT_STRICT_CONCURRENCY = complete;
+				SWIFT_VERSION = 6.0;
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/ToneTrainer.app/Contents/MacOS/ToneTrainer";
+			};
+			name = Release;
+		};
+		D6988B662B4FDDAF9EBE388C /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CLANG_ENABLE_OBJC_WEAK = NO;
+				CODE_SIGN_STYLE = Automatic;
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
+				PRODUCT_BUNDLE_IDENTIFIER = de.tonetrainer.app.tests.signalanalysistests;
+				SDKROOT = iphoneos;
+				SWIFT_STRICT_CONCURRENCY = complete;
+				SWIFT_VERSION = 6.0;
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/ToneTrainer.app/ToneTrainer";
+			};
+			name = Debug;
+		};
+		E226A8DBDB4086450EC3CCE2 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CLANG_ENABLE_OBJC_WEAK = NO;
+				CODE_SIGN_STYLE = Automatic;
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
+				PRODUCT_BUNDLE_IDENTIFIER = de.tonetrainer.app.tests.practicedomaintests;
+				SDKROOT = iphoneos;
+				SWIFT_STRICT_CONCURRENCY = complete;
+				SWIFT_VERSION = 6.0;
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/ToneTrainer.app/ToneTrainer";
+				VALIDATE_PRODUCT = YES;
+			};
+			name = Release;
+		};
+		E27DD5E391F99F9EEB948578 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_ENTITLEMENTS = "Apps/ToneTrainerApp/ToneTrainer-macOS.entitlements";
+				CODE_SIGN_STYLE = Automatic;
+				COMBINE_HIDPI_IMAGES = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = ToneTrainer;
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.music";
+				INFOPLIST_KEY_NSMicrophoneUsageDescription = "ToneTrainer listens while you practice to provide pitch and stability feedback.";
+				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/../Frameworks";
+				MACOSX_DEPLOYMENT_TARGET = 15.0;
+				PRODUCT_BUNDLE_IDENTIFIER = de.tonetrainer.app.macos;
+				PRODUCT_NAME = ToneTrainer;
+				SDKROOT = macosx;
+				SWIFT_STRICT_CONCURRENCY = complete;
+				SWIFT_VERSION = 6.0;
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		1316AE3D687772D4A5314D47 /* Build configuration list for PBXNativeTarget "ToneTrainerMac" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				E27DD5E391F99F9EEB948578 /* Release */,
+				B159EDC411359824A800A4B4 /* Debug */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		1A804869C45439E85A8BC61D /* Build configuration list for PBXNativeTarget "ToneTrainerPracticeDomainTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				E226A8DBDB4086450EC3CCE2 /* Release */,
+				672D5FE2C276115849B188EA /* Debug */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		36CF8BECF0E061F1B28792F4 /* Build configuration list for PBXNativeTarget "ToneTrainerAudioEngineTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				32393A121F070F54B1077A53 /* Release */,
+				3C8BD2D5F024C30AA0354282 /* Debug */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		3B1D3089EA8EF3F204BC72AB /* Build configuration list for PBXNativeTarget "ToneTrainerSignalAnalysisTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				1E487D49BC49C998522AA0D4 /* Release */,
+				D6988B662B4FDDAF9EBE388C /* Debug */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		41DE0DA69B95A568AAB30F06 /* Build configuration list for PBXNativeTarget "ToneTrainerPersistenceTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				C4CB0430924D19887426CFF0 /* Release */,
+				9E7B3AC78D32339BE6EE2CAC /* Debug */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		4353498FE4551ED7E5C1124A /* Build configuration list for PBXNativeTarget "ToneTrainerMacSignalAnalysisTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				D603DB3A775FFD27D82C7FFD /* Release */,
+				C5A79B71AC0F84F6BEDB4D64 /* Debug */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		5FCD5FDF7050722A011585F3 /* Build configuration list for PBXNativeTarget "ToneTrainerMacPersistenceTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				50AAC6BFD31603DDDDD1642D /* Release */,
+				1DAB1CC366BDBCBEE398C9E2 /* Debug */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		8037C3AEFD586134CBF9881D /* Build configuration list for PBXNativeTarget "ToneTrainerMacPracticeDomainTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				96B4EA3901E591FC3E7909AD /* Release */,
+				7DD430A7E764175877D13DC5 /* Debug */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		9E1BA62907C066D2FC19A416 /* Build configuration list for PBXNativeTarget "ToneTrainerInstrumentProfilesTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				9A14B1B0C64F37CB4FFC3D07 /* Release */,
+				62DDEFA60D132BCF6894DB6A /* Debug */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		AEA1819880A14D94D54F2292 /* Build configuration list for PBXNativeTarget "ToneTrainerMacPracticeEngineTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				A55391DDABF6C6B01436CFD7 /* Release */,
+				2951CF032176C7CFC1C81D0F /* Debug */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		B01E00FC190E8888940EAC9E /* Build configuration list for PBXNativeTarget "ToneTrainer" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				84FF370FB60099ED458330D4 /* Release */,
+				1BC6E791CCA6482ADC8A520C /* Debug */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		B13B9722EE4C31F2375EBDD6 /* Build configuration list for PBXNativeTarget "ToneTrainerPracticeEngineTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				47C58236ECAB09E304FC55F8 /* Release */,
+				190A0828977044095CE8AD8D /* Debug */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		B233D3AD61B69A0A4FFC049C /* Build configuration list for PBXProject "ToneTrainer" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				4CA04443F8027A1249EA394E /* Debug */,
+				567F733E9DACFDCA3202E751 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		B4754220AA2F1DD207113B03 /* Build configuration list for PBXNativeTarget "ToneTrainerMacAudioEngineTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				6EF765A91EB755002F184DF5 /* Release */,
+				C5CC9E8E8DED8FB861489AAD /* Debug */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		F1E64D79DB4FE43323D8CFA9 /* Build configuration list for PBXNativeTarget "ToneTrainerMacInstrumentProfilesTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				2B07B5F069F8D616AA633FC3 /* Release */,
+				3270FEB70C1F780ACDB57524 /* Debug */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+
+/* Begin XCLocalSwiftPackageReference section */
+		D523CEB87D5B22746E9C8DB4 /* XCLocalSwiftPackageReference "ToneTrainerCore" */ = {
+			isa = XCLocalSwiftPackageReference;
+			relativePath = Packages/ToneTrainerCore;
+		};
+/* End XCLocalSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		06A147737EADB773B06D65B6 /* InstrumentProfiles */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = D523CEB87D5B22746E9C8DB4 /* XCLocalSwiftPackageReference "ToneTrainerCore" */;
+			productName = InstrumentProfiles;
+		};
+		076A7A5EE57D8AD9B066D8DA /* PracticeDomain */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = D523CEB87D5B22746E9C8DB4 /* XCLocalSwiftPackageReference "ToneTrainerCore" */;
+			productName = PracticeDomain;
+		};
+		0CC57C270236A405C8A83261 /* PracticeDomain */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = D523CEB87D5B22746E9C8DB4 /* XCLocalSwiftPackageReference "ToneTrainerCore" */;
+			productName = PracticeDomain;
+		};
+		19830D4BDA41476E49B69041 /* DesignSystem */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = D523CEB87D5B22746E9C8DB4 /* XCLocalSwiftPackageReference "ToneTrainerCore" */;
+			productName = DesignSystem;
+		};
+		1B0AC5F6284B228AAD144378 /* DesignSystem */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = D523CEB87D5B22746E9C8DB4 /* XCLocalSwiftPackageReference "ToneTrainerCore" */;
+			productName = DesignSystem;
+		};
+		2330BDFD793F10284DB359BB /* PracticeDomain */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = D523CEB87D5B22746E9C8DB4 /* XCLocalSwiftPackageReference "ToneTrainerCore" */;
+			productName = PracticeDomain;
+		};
+		2B5D62FDDB848A645B47FECE /* PracticeDomain */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = D523CEB87D5B22746E9C8DB4 /* XCLocalSwiftPackageReference "ToneTrainerCore" */;
+			productName = PracticeDomain;
+		};
+		31280A493B492B815CBAA91F /* PracticeEngine */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = D523CEB87D5B22746E9C8DB4 /* XCLocalSwiftPackageReference "ToneTrainerCore" */;
+			productName = PracticeEngine;
+		};
+		502162A642BBDDCC1128B89B /* AudioEngine */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = D523CEB87D5B22746E9C8DB4 /* XCLocalSwiftPackageReference "ToneTrainerCore" */;
+			productName = AudioEngine;
+		};
+		5753E7E1DC2864D78E3F112E /* InstrumentProfiles */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = D523CEB87D5B22746E9C8DB4 /* XCLocalSwiftPackageReference "ToneTrainerCore" */;
+			productName = InstrumentProfiles;
+		};
+		61CF5BC2774491430FF525D6 /* Persistence */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = D523CEB87D5B22746E9C8DB4 /* XCLocalSwiftPackageReference "ToneTrainerCore" */;
+			productName = Persistence;
+		};
+		62C880C5FB84AB09501CB72C /* PracticeDomain */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = D523CEB87D5B22746E9C8DB4 /* XCLocalSwiftPackageReference "ToneTrainerCore" */;
+			productName = PracticeDomain;
+		};
+		6933C133E36B390D2A6F54E5 /* Persistence */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = D523CEB87D5B22746E9C8DB4 /* XCLocalSwiftPackageReference "ToneTrainerCore" */;
+			productName = Persistence;
+		};
+		74E947CDAFCDCA3DFE4434DD /* InstrumentProfiles */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = D523CEB87D5B22746E9C8DB4 /* XCLocalSwiftPackageReference "ToneTrainerCore" */;
+			productName = InstrumentProfiles;
+		};
+		7C0B4CDC047E04B721CFF8D6 /* PracticeDomain */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = D523CEB87D5B22746E9C8DB4 /* XCLocalSwiftPackageReference "ToneTrainerCore" */;
+			productName = PracticeDomain;
+		};
+		7E5DDAAE4988429E5B3B874F /* AudioEngine */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = D523CEB87D5B22746E9C8DB4 /* XCLocalSwiftPackageReference "ToneTrainerCore" */;
+			productName = AudioEngine;
+		};
+		8662A1244BA0570EF8BF6837 /* InstrumentProfiles */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = D523CEB87D5B22746E9C8DB4 /* XCLocalSwiftPackageReference "ToneTrainerCore" */;
+			productName = InstrumentProfiles;
+		};
+		880EECE734A6FCC9A5AFB1B9 /* PracticeEngine */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = D523CEB87D5B22746E9C8DB4 /* XCLocalSwiftPackageReference "ToneTrainerCore" */;
+			productName = PracticeEngine;
+		};
+		8818B9E7200C241B08A116B1 /* PracticeEngine */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = D523CEB87D5B22746E9C8DB4 /* XCLocalSwiftPackageReference "ToneTrainerCore" */;
+			productName = PracticeEngine;
+		};
+		89284CBB6120A2F37813C23E /* SignalAnalysis */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = D523CEB87D5B22746E9C8DB4 /* XCLocalSwiftPackageReference "ToneTrainerCore" */;
+			productName = SignalAnalysis;
+		};
+		89B6BB6350BA101E28ADF827 /* PracticeDomain */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = D523CEB87D5B22746E9C8DB4 /* XCLocalSwiftPackageReference "ToneTrainerCore" */;
+			productName = PracticeDomain;
+		};
+		89B97CB89F8AA3689A7C3DE9 /* PracticeEngine */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = D523CEB87D5B22746E9C8DB4 /* XCLocalSwiftPackageReference "ToneTrainerCore" */;
+			productName = PracticeEngine;
+		};
+		8B1EAF78D66402C2071DC305 /* AudioEngine */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = D523CEB87D5B22746E9C8DB4 /* XCLocalSwiftPackageReference "ToneTrainerCore" */;
+			productName = AudioEngine;
+		};
+		8CE55AEEAC39A77D52030B6C /* SignalAnalysis */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = D523CEB87D5B22746E9C8DB4 /* XCLocalSwiftPackageReference "ToneTrainerCore" */;
+			productName = SignalAnalysis;
+		};
+		936E985AB1AF283569D6B4D4 /* SignalAnalysis */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = D523CEB87D5B22746E9C8DB4 /* XCLocalSwiftPackageReference "ToneTrainerCore" */;
+			productName = SignalAnalysis;
+		};
+		9ED54FC78044E048408FAB9F /* PracticeDomain */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = D523CEB87D5B22746E9C8DB4 /* XCLocalSwiftPackageReference "ToneTrainerCore" */;
+			productName = PracticeDomain;
+		};
+		9F52ED5C9699A6DADA3A63AC /* SignalAnalysis */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = D523CEB87D5B22746E9C8DB4 /* XCLocalSwiftPackageReference "ToneTrainerCore" */;
+			productName = SignalAnalysis;
+		};
+		A35B359013F00ADA60594938 /* PracticeDomain */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = D523CEB87D5B22746E9C8DB4 /* XCLocalSwiftPackageReference "ToneTrainerCore" */;
+			productName = PracticeDomain;
+		};
+		A6E55A376997C1D7560233F0 /* SignalAnalysis */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = D523CEB87D5B22746E9C8DB4 /* XCLocalSwiftPackageReference "ToneTrainerCore" */;
+			productName = SignalAnalysis;
+		};
+		B1417F422C3427221CDEEC34 /* Persistence */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = D523CEB87D5B22746E9C8DB4 /* XCLocalSwiftPackageReference "ToneTrainerCore" */;
+			productName = Persistence;
+		};
+		B25A8DD383FE6D5FE0EB9FD6 /* PracticeDomain */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = D523CEB87D5B22746E9C8DB4 /* XCLocalSwiftPackageReference "ToneTrainerCore" */;
+			productName = PracticeDomain;
+		};
+		B466CBE675C35762FE03451B /* InstrumentProfiles */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = D523CEB87D5B22746E9C8DB4 /* XCLocalSwiftPackageReference "ToneTrainerCore" */;
+			productName = InstrumentProfiles;
+		};
+		B62289137A9F77E5838A0E27 /* AudioEngine */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = D523CEB87D5B22746E9C8DB4 /* XCLocalSwiftPackageReference "ToneTrainerCore" */;
+			productName = AudioEngine;
+		};
+		B9821BA76F6A898E0E61C386 /* SignalAnalysis */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = D523CEB87D5B22746E9C8DB4 /* XCLocalSwiftPackageReference "ToneTrainerCore" */;
+			productName = SignalAnalysis;
+		};
+		BD4FF1B95FD71CDA1F60BB2B /* InstrumentProfiles */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = D523CEB87D5B22746E9C8DB4 /* XCLocalSwiftPackageReference "ToneTrainerCore" */;
+			productName = InstrumentProfiles;
+		};
+		CB0AB7D0D14E78495E7679D9 /* Persistence */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = D523CEB87D5B22746E9C8DB4 /* XCLocalSwiftPackageReference "ToneTrainerCore" */;
+			productName = Persistence;
+		};
+		D952DC94138A8E25C1B3050F /* PracticeDomain */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = D523CEB87D5B22746E9C8DB4 /* XCLocalSwiftPackageReference "ToneTrainerCore" */;
+			productName = PracticeDomain;
+		};
+		DCBACF08D774DEBD513CF5A7 /* PracticeDomain */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = D523CEB87D5B22746E9C8DB4 /* XCLocalSwiftPackageReference "ToneTrainerCore" */;
+			productName = PracticeDomain;
+		};
+		EB2780BBA8EE6AC9EC7F8DBC /* AudioEngine */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = D523CEB87D5B22746E9C8DB4 /* XCLocalSwiftPackageReference "ToneTrainerCore" */;
+			productName = AudioEngine;
+		};
+		F221E64185EA0D644DCC7FD3 /* AudioEngine */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = D523CEB87D5B22746E9C8DB4 /* XCLocalSwiftPackageReference "ToneTrainerCore" */;
+			productName = AudioEngine;
+		};
+/* End XCSwiftPackageProductDependency section */
+	};
+	rootObject = 6F7649314AFCD4AC64A88937 /* Project object */;
+}

@@ -10,7 +10,8 @@ The repository contains product specifications, mockups and a working applicatio
 
 ## What This Repo Contains
 
-- Svelte frontend and Tauri runtime in `frontend/`
+- SwiftUI development in [native/](native/README.md) for iPhone, iPad and Mac
+- Svelte frontend and Tauri runtime in `frontend/` as the working reference
 - product definition for a desktop-first music practice companion
 - legacy feature specs for pitch detection, onboarding, sessions, rhythm, progress, and settings
 - static mockups for the main app surfaces
@@ -44,6 +45,17 @@ The final command checks declared consistency only. A commit with
 the application checks.
 
 Compatibility wrappers remain in `codex/` and `.claude/commands/`, but they route back to the canonical workflow above.
+
+## Apple development
+
+The first Swift version measures a sustained note and saves an attempt summary.
+Its audio diagnostics retain derived measurements locally, without raw recordings.
+Physical-device and learner validation remain open. The existing Tauri app still
+provides the broader practice flow and retains its own CI and SQLite checks.
+
+On a Mac with Xcode 26 and Swift 6.2 or newer, run
+`workflow/scripts/native-verify.sh` to test the package and build unsigned
+for iOS Simulator and macOS. See the [current work](openspec/changes/swift-native-audio-foundation/tasks.md).
 
 ## Product Direction
 

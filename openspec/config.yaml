@@ -1,7 +1,7 @@
 # Upstream template: app.dev-template@171cf1433bd5a760f3c811fdf49f6bcdf19b8c40
 project:
   name: ToneTrainer
-  summary: Desktop-first music practice companion for brass players with guided sessions, pitch and rhythm feedback, and long-term progress tracking.
+  summary: Music practice for brass players with native Apple audio development and a working Tauri reference.
 
 workflow:
   canonical_sources:
@@ -21,4 +21,5 @@ context:
     - static mockups in mockup/
     - product definition in docs/product-spec.md
     - legacy feature specs in .specify/specs/
-    - Svelte frontend and Tauri application under frontend/
+    - Svelte frontend and Tauri reference under frontend/
+    - SwiftUI Long Tone development and shared Swift modules under native/
