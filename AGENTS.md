@@ -97,7 +97,8 @@ including project-owned Codex artifacts. Avoid routine cross-session messages.
 - ToneTrainer is a practice companion, not a teacher replacement.
 - Feedback should stay descriptive and confidence-oriented, not punitive or gamified.
 - Pitch, rhythm, and progress features must work for young learners and returning adults, not only advanced musicians.
-- Distinguish product intent, prototype UI and implemented behavior in the Svelte and Tauri application.
+- Keep SwiftUI development in native/ separate from the Svelte and Tauri reference in frontend/. Report working behavior and open hardware tests separately.
+- Use workflow/scripts/native-verify.sh for Apple verification. Keep raw recordings and device-specific diagnostics local.
 
 ## Pull requests and archives
 
