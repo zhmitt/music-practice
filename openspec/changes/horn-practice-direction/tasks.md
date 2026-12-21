@@ -18,7 +18,7 @@ Ausgangsstand 75c82ae auf main, mit origin/main abgeglichen. Die [native Grundla
 
 Lokale Dokumentprüfung mit Python bestanden. Alle 45 relativen Verweise und Sprungziele sind auflösbar. S1 bis S8 sind in den fünf Meilensteinen enthalten, jeweils mit Ergebnis und Abnahme. Die Desktop-Spezifikation v0.1 stimmt bytegenau mit 75c82ae überein. Nach Gegenlesen wurden gleiche Hörhilfen im Vergleich, getrennte Tondauern und das bestätigbare Hornprofil präzisiert. Keine Laufzeitänderung und keine neue Geräteabnahme.
 
-Der Umsetzungsplan beginnt mit M1, Fall C zur Messlücke im nativen Übungsablauf. Dieser Dokumentationscommit bleibt auf main lokal, da keine Push-Freigabe vorliegt.
+Der Umsetzungsplan beginnt mit M1, Fall C zur Messlücke im nativen Übungsablauf.
 
 ## Next
 
