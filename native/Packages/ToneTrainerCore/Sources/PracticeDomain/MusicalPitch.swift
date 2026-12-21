@@ -14,29 +14,59 @@ public enum PitchClass: Int, CaseIterable, Codable, Hashable, Sendable {
   case bFlat
   case b
 
-  public var internationalName: String {
+  fileprivate var spelling: (letter: String, stepFromC: Int, accidental: String) {
     switch self {
-    case .c: "C"
-    case .cSharp: "C♯"
-    case .d: "D"
-    case .eFlat: "E♭"
-    case .e: "E"
-    case .f: "F"
-    case .fSharp: "F♯"
-    case .g: "G"
-    case .aFlat: "A♭"
-    case .a: "A"
-    case .bFlat: "B♭"
-    case .b: "B"
+    case .c: ("C", 0, "")
+    case .cSharp: ("C", 0, "♯")
+    case .d: ("D", 1, "")
+    case .eFlat: ("E", 2, "♭")
+    case .e: ("E", 2, "")
+    case .f: ("F", 3, "")
+    case .fSharp: ("F", 3, "♯")
+    case .g: ("G", 4, "")
+    case .aFlat: ("A", 5, "♭")
+    case .a: ("A", 5, "")
+    case .bFlat: ("B", 6, "♭")
+    case .b: ("B", 6, "")
     }
+  }
+
+  public var internationalName: String {
+    spelling.letter + spelling.accidental
   }
 
   public var germanName: String {
     switch self {
+    case .cSharp: "Cis"
+    case .eFlat: "Es"
+    case .fSharp: "Fis"
+    case .aFlat: "As"
     case .bFlat: "B"
     case .b: "H"
     default: internationalName
     }
+  }
+}
+
+/// One line or space per step, with E4 on the bottom line and F5 on the top.
+public struct TrebleStaffNote: Equatable, Sendable {
+  public let step: Int
+  public let accidental: String
+
+  public init?(_ pitch: MusicalPitch) {
+    let spelling = pitch.pitchClass.spelling
+    let step = (pitch.octave - 4) * 7 + spelling.stepFromC - 2
+    // The compact target staff has room for two ledger lines on either side.
+    guard (-4...12).contains(step) else { return nil }
+    self.step = step
+    self.accidental = spelling.accidental
+  }
+
+  public var ledgerSteps: [Int] {
+    if step < 0 {
+      return Array(stride(from: -2, through: step, by: -2))
+    }
+    return Array(stride(from: 10, through: step, by: 2))
   }
 }
 

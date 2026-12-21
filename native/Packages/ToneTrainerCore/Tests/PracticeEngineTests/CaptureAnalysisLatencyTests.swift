@@ -18,21 +18,68 @@ struct CaptureAnalysisLatencyTests {
     #expect(summary?.meetsInteractiveThreshold == true)
   }
 
-  @Test("A latency spike fails the maximum threshold")
+  @Test("An early spike still fails the maximum threshold after a minute of fast frames")
   func spike() {
     var tracker = CaptureAnalysisLatencyTracker()
-    for _ in 0..<19 {
+    tracker.append(seconds: 0.2)
+    for _ in 0..<2_820 {
       tracker.append(seconds: 0.03)
     }
-    tracker.append(seconds: 0.2)
 
-    #expect(tracker.summary()?.meetsInteractiveThreshold == false)
+    let summary = tracker.summary()
+    #expect(summary?.sampleCount == 2_821)
+    #expect(summary?.p95Milliseconds == 30)
+    #expect(summary?.maximumMilliseconds == 200)
+    #expect(summary?.meetsInteractiveThreshold == false)
+  }
+
+  @Test("Slow early frames count toward p95 even when the maximum is acceptable")
+  func sustainedDelay() {
+    var tracker = CaptureAnalysisLatencyTracker()
+    for _ in 0..<180 {
+      tracker.append(seconds: 0.12)
+    }
+    for _ in 0..<2_640 {
+      tracker.append(seconds: 0.03)
+    }
+
+    let summary = tracker.summary()
+    #expect(summary?.medianMilliseconds == 30)
+    #expect(summary?.p95Milliseconds == 120)
+    #expect(summary?.maximumMilliseconds == 120)
+    #expect(summary?.meetsInteractiveThreshold == false)
+  }
+
+  @Test("Both interactive thresholds are inclusive")
+  func thresholdBoundaries() {
+    var tracker = CaptureAnalysisLatencyTracker()
+    for _ in 0..<20 {
+      tracker.append(seconds: 0.1)
+    }
+    tracker.append(seconds: 0.15)
+    #expect(tracker.summary()?.meetsInteractiveThreshold == true)
+  }
+
+  @Test("An explicit capacity evicts the oldest sample and preserves duplicates")
+  func rollingWindow() {
+    var tracker = CaptureAnalysisLatencyTracker(capacity: 3)
+    for seconds in [0.2, 0.03, 0.03, 0.01, 0.04] {
+      tracker.append(seconds: seconds)
+    }
+
+    let summary = tracker.summary()
+    #expect(summary?.sampleCount == 3)
+    #expect(summary?.medianMilliseconds == 30)
+    #expect(summary?.maximumMilliseconds == 40)
+    #expect(summary?.meetsInteractiveThreshold == true)
   }
 
   @Test("Invalid timing samples are ignored")
   func invalidSamples() {
     var tracker = CaptureAnalysisLatencyTracker()
     tracker.append(seconds: -.infinity)
+    tracker.append(seconds: -0.01)
+    tracker.append(seconds: .greatestFiniteMagnitude)
     tracker.append(seconds: .nan)
     #expect(tracker.summary() == nil)
   }

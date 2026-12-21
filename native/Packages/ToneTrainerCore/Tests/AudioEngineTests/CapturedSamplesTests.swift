@@ -80,6 +80,28 @@ struct CapturedSamplesTests {
     #expect(first.generation != restarted.generation)
   }
 
+  @Test("A 4,800-frame tap keeps every sample and both clocks across bounded slots")
+  func oversizedTap() throws {
+    let ring = RealtimeSampleRing(generation: 1)
+    let input = (0..<4800).map { Float($0) }
+    input.withUnsafeBufferPointer {
+      ring.enqueue(
+        channel: $0.baseAddress!, frameCount: $0.count, generation: 1,
+        hostTime: 50, sampleTime: 100, sampleRate: 48_000)
+    }
+    var restored: [Float] = []
+    for expected in [2048, 2048, 704] {
+      let batch = try #require(ring.dequeue())
+      #expect(batch.values.count == expected)
+      #expect(batch.sampleTime == 100 + Int64(restored.count))
+      let expectedHost = AudioHostClock.advancing(50, by: Double(restored.count) / 48_000)
+      #expect(batch.hostTime == expectedHost)
+      restored += batch.values
+    }
+    #expect(restored == input)
+    #expect(ring.dequeue() == nil)
+  }
+
   @Test("A full ring drops new input without overwriting unread samples")
   func boundedRingDropsIncomingSamples() {
     let ring = RealtimeSampleRing(generation: 1, slotCount: 2, frameCapacity: 4)

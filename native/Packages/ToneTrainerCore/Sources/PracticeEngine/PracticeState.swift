@@ -19,3 +19,20 @@ public struct PracticeState: Sendable, Equatable {
     self.latestFrame = latestFrame
   }
 }
+
+/// Foreground and audio notifications can overlap and arrive in either order.
+public struct CaptureSuspension: Sendable {
+  public enum Cause: Hashable, Sendable {
+    case inactiveScene
+    case audioInterruption
+  }
+
+  private var reasons: Set<Cause> = []
+  public var canStart: Bool { reasons.isEmpty }
+
+  public init() {}
+
+  public mutating func set(_ cause: Cause, suspended: Bool) {
+    if suspended { reasons.insert(cause) } else { reasons.remove(cause) }
+  }
+}
