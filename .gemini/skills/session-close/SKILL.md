@@ -1,6 +1,6 @@
 ---
 name: session-close
-description: Close the session with deterministic state updates in workflow/state/.
+description: Review the owning tasks.md and preserve unfinished work when a handoff needs it.
 ---
 
 Read AGENTS.md. If a handoff or wait needs durable resume state, update the

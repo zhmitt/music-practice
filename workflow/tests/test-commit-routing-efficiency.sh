@@ -172,6 +172,31 @@ calls ''
 git add openspec/changes/fixture/tasks.md
 reject $'finish: invalid indexed record refuses real validator\n\nWorkflow-Complete: fixture'
 calls ''
+# A waiting strand cannot close, even if a newer worktree shows it as done.
+cp "$repo_root/workflow/scripts/checkpoint-commit-check.sh" workflow/scripts/
+cat > openspec/changes/fixture/tasks.md <<'RECORD'
+Strand: {"name":"Fixture","kind":"bugfix","state":"waiting","waiting_on":"CI","headline":"Check CI.","headline_at":"2026-12-11T00:00:00Z","chat_id":"codex://threads/00000000-0000-4000-8000-000000000000","chat_name":"Fixture"}
+## Outcome
+Show the correct selection.
+## Acceptance
+- [x] Selection updated.
+## Verification
+- [x] Die Ansicht zeigt die Auswahl.
+## Next
+-
+RECORD
+git add openspec/changes/fixture/tasks.md
+sed 's/"waiting","waiting_on":"CI"/"done"/' openspec/changes/fixture/tasks.md > "$fixture_root/done.md"
+cp "$fixture_root/done.md" openspec/changes/fixture/tasks.md
+reject $'finish: waiting strand\n\nWorkflow-Complete: fixture'
+grep -Fq 'open Strand state: waiting' "$fixture_root/rejection.log"
+git show :openspec/changes/fixture/tasks.md | sed '$d' > openspec/changes/fixture/tasks.md
+printf 'Inspect CI run 123.\n## Blocker / open gates\nCI run 123\n' >> openspec/changes/fixture/tasks.md
+git add openspec/changes/fixture/tasks.md
+git commit -qm $'save: actual waiting checkpoint\n\nWorkflow-Checkpoint: fixture'
+cp "$fixture_root/done.md" openspec/changes/fixture/tasks.md
+git add openspec/changes/fixture/tasks.md
+git commit -qm $'finish: compact strand\n\nWorkflow-Complete: fixture'
 rm openspec/changes/fixture/tasks.md
 ln -s "$fixture_root/foreign-record.md" openspec/changes/fixture/tasks.md
 printf '# Foreign record\n' > "$fixture_root/foreign-record.md"

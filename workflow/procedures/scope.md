@@ -2,9 +2,11 @@
 
 Goal: keep only the work and checks causally needed for the agreed outcome.
 
-Use one outcome, a few concrete acceptance criteria, explicit scope/non-goals and
-short tasks in the existing owning record. Tiny restorative work needs no
-scaffolding. Stop at accepted behavior with proportionate evidence.
+Use the four sections in AGENTS.md even for small fixes. Clarify Scope when
+boundaries matter and add Tasks when coordination helps. Consider an existing
+capability, simplification or removal before adding code. Recommend a materially
+different product direction to the owner before changing scope. Stop at accepted
+behavior with proportionate evidence.
 
 New findings are follow-ups unless they block current acceptance or a concrete
 security/privacy/payment/legal/integrity/irreversible/Production control.

@@ -11,6 +11,12 @@ a performance claim needs comparable measurements. Documentation/workflow change
 check their actual references/callers and affected positive/negative contracts.
 These are evidence choices, not a mandatory artifact or worker roster.
 Prefer behavior through the real caller over matching its source spelling.
+For a concrete invariant, enforce it at the existing type, data or effect boundary
+and check the relevant forbidden input or transition there. Expected results
+must be independent of the implementation being checked. Extend existing cases
+with boundary values or event sequences when those expose a real gap; use
+generated cases only when they help that specific invariant. No new framework
+or repository-wide suite follows from this guidance.
 Retain source checks only for a concrete boundary not adequately exercised by
 the behavior check. Before release, use existing read-only interfaces to check
 the changed journey's actual environment dependencies and required access; do

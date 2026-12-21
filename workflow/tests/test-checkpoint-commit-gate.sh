@@ -69,6 +69,11 @@ class Preservation(unittest.TestCase):
         self.assertEqual(self.snapshot(), before)
         self.assertFalse((self.root / 'workflow/state').exists())
 
+    def test_combined_blocker_heading_in_index(self):
+        self.file.write_text(INCOMPLETE.replace('Blocker: ', '## Blocker / open gates\n'))
+        self.stage()
+        self.checkpoint()
+
     def test_checkpoint_uses_index_not_unstaged_replacement(self):
         self.file.write_text('invalid newer worktree')
         self.checkpoint()

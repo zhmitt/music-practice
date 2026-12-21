@@ -1,33 +1,23 @@
-# Capability Spec: Session Handover
-
-## Purpose
-
-Preserve short, accurate context for the next work session without using legacy memory files as the live source.
-
-## Current State
-
-- `workflow/state/status.md` is the append-only status log.
-- `workflow/state/NEXT-SESSION.md` is the canonical resume surface.
-- `workflow/scripts/session-close.sh` updates both files.
+# Durable handoff
 
 ## Requirements
 
-### Requirement: Canonical handover files
+### Requirement: Preserve exact resumable work once
+A durable incomplete-work handoff SHALL preserve the actual candidate/artifact,
+results/blocker, open gates, owner and exact next action in the staged owning
+record with Workflow-Checkpoint intent. It SHALL NOT establish Done or require
+verification/report/status/NEXT/registry bundles. Exact external operation and
+consumed permissions SHALL survive handoff unchanged.
 
-Session handover MUST live in `workflow/state/`.
+#### Scenario: Unfinished work is handed over
+- **WHEN** an owned incomplete record has honest results and exact resume state
+- **THEN** the checkpoint path SHALL accept preservation without requiring all
+  acceptance to pass
+- **AND** actual source/safety/ownership checks SHALL remain operative.
 
-#### Scenario: closing a session
+### Requirement: Session display is read-only
+session-close.sh SHALL offer optional display and SHALL NOT manufacture state.
 
-- **WHEN** `workflow/scripts/session-close.sh --summary "..."` runs
-- **THEN** it updates `workflow/state/status.md`
-- **AND** it rewrites `workflow/state/NEXT-SESSION.md`
-- **AND** it does not append to `.specify/memory/NEXT-SESSION.md`
-
-### Requirement: Resume clarity
-
-The next session file MUST describe the current active changes or say that none are active.
-
-#### Scenario: no active change exists
-
-- **WHEN** no change is active in `openspec/changes/`
-- **THEN** `workflow/state/NEXT-SESSION.md` points to creating or activating the next change
+#### Scenario: Another tool resumes
+- **WHEN** another tool reads the owning record and exact preserved candidate
+- **THEN** it SHALL be able to resume without tool-local role logs or hidden state.

@@ -38,9 +38,18 @@ jobs:
           base = os.environ['BASE_SHA']
           if not re.fullmatch(r'[a-f0-9]{40}', base):
               raise SystemExit('Invalid base commit')
-          paths = subprocess.check_output(['git', 'diff', '--name-only', '-z', base, 'HEAD']).decode().split('\0')
-          contracts = any(p.startswith(('.git-hooks/', '.claude/hooks/', '.github/workflows/', 'workflow/scripts/', 'workflow/hooks/', 'workflow/tests/'))
-                          or p == '.claude/settings.json' for p in paths)
+          # Include both sides when a contract moves out of a watched directory.
+          paths = subprocess.check_output(['git', 'diff', '--no-renames', '--name-only', '-z', base, 'HEAD']).decode().split('\0')
+          contract_files = {
+              'AGENTS.md', 'CLAUDE.md', 'GEMINI.md', 'README.md', 'docs/architecture.md',
+              'openspec/config.yaml', 'scripts/install-codex-prompts.sh',
+          }
+          contract_dirs = (
+              '.git-hooks/', '.github/workflows/', '.claude/', '.codex/', '.gemini/',
+              'openspec/specs/', 'workflow/procedures/', 'workflow/templates/',
+              'workflow/scripts/', 'workflow/hooks/', 'workflow/tests/',
+          )
+          contracts = any(p in contract_files or p.startswith(contract_dirs) for p in paths)
           completed = []
           messages = subprocess.check_output(['git', 'log', '--reverse', '--format=%B%x00', base + '..HEAD']).decode().split('\0')
           intents = {}
@@ -91,6 +100,8 @@ jobs:
         if: needs.pr-claim-evidence.outputs.contracts == 'true'
         run: |
           bash workflow/tests/test-commit-routing-efficiency.sh
+          bash workflow/tests/test-compact-runtime-parity.sh
+          python3 workflow/tests/test-template-diff.py
           bash workflow/tests/test-lean-delivery-workflow.sh
           bash workflow/tests/test-checkpoint-commit-gate.sh
   tasks-consistency:
