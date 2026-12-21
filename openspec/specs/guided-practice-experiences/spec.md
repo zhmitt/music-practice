@@ -6,9 +6,8 @@ Capture the intended exercise surfaces that turn audio analysis into useful prac
 
 ## Current State
 
-- Legacy specs describe dashboard/session planning, practice-session flow, long tones, scale exercises, tone lab, rhythm studio, progress tracking, and settings.
-- Static mockups cover the main surfaces visually.
-- The repository is still at product-definition stage for these experiences.
+- The desktop app provides a reference for guided and free practice. The native app currently supports a diagnostic long tone.
+- The [roadmap](../../../workflow/state/roadmap.md) sequences the first learner exercise, free playing, personal review and work on a passage.
 
 ## Requirements
 
@@ -19,8 +18,9 @@ The product MUST support a structured practice session flow with clear steps and
 #### Scenario: starting a guided session
 
 - **WHEN** the user starts today's session
-- **THEN** the app shows a sequence of exercises with visible session progress
-- **AND** each step explains what the player should do and what the feedback means
+- **THEN** the app guides a first attempt, one focused adjustment and a return to the original task
+- **AND** the learner can estimate their pitch before feedback and repeat without live pitch guidance
+- **AND** progress comparisons use equivalent tasks and assistance, excluding skipped or unsupported attempts
 
 ### Requirement: Free-form practice modes
 
@@ -28,9 +28,9 @@ The product MUST also support free-form exploration outside guided sessions.
 
 #### Scenario: entering tone or rhythm practice
 
-- **WHEN** the user opens Tone Lab or Rhythm
-- **THEN** the app offers focused practice tools with immediate feedback
-- **AND** those tools still contribute to broader progress and insight
+- **WHEN** the user plays without a score or target
+- **THEN** the app may offer a repeated passage for confirmation without declaring a wrong note
+- **AND** a rejected suggestion leaves the practice profile unchanged
 
 ### Requirement: Progress and settings support the practice loop
 
@@ -38,6 +38,6 @@ The product MUST expose progress trends and configurable preferences that shape 
 
 #### Scenario: reviewing or adjusting practice
 
-- **WHEN** the user opens Progress or Settings
-- **THEN** they can see trends, recurring weak spots, and current goals
+- **WHEN** the user reviews their practice history
+- **THEN** they can inspect the attempts behind a trend and distinguish missing evidence from measured performance
 - **AND** they can adjust instrument, tuning, audio, and display preferences without breaking continuity
