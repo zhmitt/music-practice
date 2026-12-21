@@ -1,3 +1,4 @@
+# Upstream template: app.dev-template@171cf1433bd5a760f3c811fdf49f6bcdf19b8c40
 project:
   name: ToneTrainer
   summary: Desktop-first music practice companion for brass players with guided sessions, pitch and rhythm feedback, and long-term progress tracking.
@@ -8,6 +9,7 @@ workflow:
     - openspec/
     - workflow/
   principles:
+    - Each strand uses one openspec/changes/<id>/tasks.md with a Strand header, Outcome, Acceptance checkboxes, Verification and Next.
     - Non-trivial work is spec-first.
     - Product intent, prototype UI, and implemented behavior must stay distinguishable.
     - Practice feedback should stay supportive and instructional rather than punitive.
@@ -19,6 +21,4 @@ context:
     - static mockups in mockup/
     - product definition in docs/product-spec.md
     - legacy feature specs in .specify/specs/
-    - no committed production runtime stack yet
-  next_major_decision:
-    - activate the first implementation change that chooses the concrete runtime stack and shell architecture
+    - Svelte frontend and Tauri application under frontend/

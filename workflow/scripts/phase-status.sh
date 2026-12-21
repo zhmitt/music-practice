@@ -180,6 +180,8 @@ done
 repo_root="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
 exec python3 - "$repo_root" "$@" 3<&0 <<'PARSER'
 import argparse
+from datetime import datetime
+from uuid import UUID
 import json
 import os
 from pathlib import Path
@@ -220,10 +222,54 @@ if not ids and (a.check_record or a.check_complete or a.check_preservation):
 
 def section_key(title):
     s = re.sub(r'\s+', ' ', title.strip().lower())
+    if re.fullmatch(r'blockers?\s*/\s*open gates', s):
+        return 'blocker'
     if s.startswith('scope'):
         return 'scope'
     return {'acceptance criteria': 'acceptance', 'next action': 'next', 'next step': 'next',
             'blockers': 'blocker', 'open gates': 'blocker'}.get(s, s)
+
+def strand_header(raw):
+    def unique(items):
+        data = dict(items)
+        if len(data) != len(items):
+            raise ValueError('duplicate JSON key')
+        return data
+
+    def strings(obj, keys):
+        if not isinstance(obj, dict) or any(not isinstance(obj.get(k), str) or not obj[k].strip() for k in keys):
+            raise ValueError('expected nonempty strings for ' + ', '.join(keys))
+
+    def utc(value):
+        if datetime.strptime(value, '%Y-%m-%dT%H:%M:%SZ').strftime('%Y-%m-%dT%H:%M:%SZ') != value:
+            raise ValueError('expected UTC YYYY-MM-DDTHH:MM:SSZ')
+
+    def invalid_number(token):
+        raise ValueError('invalid JSON number: ' + token)
+
+    data = json.loads(raw, object_pairs_hook=unique, parse_constant=invalid_number)
+    strings(data, ('name', 'kind', 'state', 'headline', 'headline_at', 'chat_id', 'chat_name'))
+    strings(data, [k for k in ('branch', 'worktree') if k in data])
+    state = data['state']
+    if data['kind'] not in ('release', 'bugfix', 'change') or state not in ('running', 'waiting', 'needs_martin', 'done'):
+        raise ValueError('unknown kind or state')
+    utc(data['headline_at'])
+    if not re.fullmatch(r'codex://threads/[0-9a-fA-F-]{36}', data['chat_id']):
+        raise ValueError('expected codex://threads/<UUID>')
+    uuid = data['chat_id'].split('/')[-1]
+    if str(UUID(uuid)) != uuid.lower():
+        raise ValueError('invalid thread UUID')
+    if ('waiting_on' in data) != (state == 'waiting') or ('needs_martin' in data) != (state == 'needs_martin'):
+        raise ValueError('waiting_on or needs_martin does not match state')
+    if state == 'waiting':
+        strings(data, ('waiting_on',))
+    if state == 'needs_martin':
+        request = data['needs_martin']
+        strings(request, ('type', 'question', 'since'))
+        if request['type'] not in ('decision', 'review', 'answer'):
+            raise ValueError('unknown question type')
+        utc(request['since'])
+    return data
 
 def record(change):
     path = changes / change / 'tasks.md'
@@ -239,7 +285,7 @@ def record(change):
     if text.count('<!--') != text.count('-->'):
         errors.append('unclosed or unmatched HTML comment')
     text = re.sub(r'<!--.*?(?:-->|\Z)', '', text, flags=re.S)
-    current, fence = None, None
+    current, fence, strand = None, None, None
     for line in text.splitlines():
         marker = re.match(r'^\s*(`{3,}|~{3,})', line)
         if marker:
@@ -250,6 +296,15 @@ def record(change):
                 fence = None
             continue
         if fence:
+            continue
+        if re.match(r'^\s*Strand\s*:', line, re.I):
+            if current is not None or strand is not None or not line.startswith('Strand: '):
+                errors.append('expected one Strand: JSON line before the first section')
+            else:
+                try:
+                    strand = strand_header(line[len('Strand: '):])
+                except (ValueError, RecursionError) as exc:
+                    errors.append('invalid Strand: ' + str(exc))
             continue
         visible.append(line)
         heading = re.match(r'^##\s+(.+?)\s*#*$', line)
@@ -273,7 +328,9 @@ def record(change):
             all_boxes.append(box[1].lower() == 'x')
     if fence:
         errors.append('unclosed fenced block')
-    for key in ('outcome', 'acceptance', 'scope', 'tasks', 'verification', 'next'):
+    required = ('outcome', 'acceptance', 'verification', 'next')
+    # Preserve the old contract for records without a Strand header.
+    for key in required + (() if strand else ('scope', 'tasks')):
         if not any(line.strip() for line in sections.get(key, [])):
             errors.append(f'missing nonempty ## {key.title()}')
     def boxes(key):
@@ -282,21 +339,34 @@ def record(change):
     criteria, tasks = boxes('acceptance'), boxes('tasks')
     if not criteria:
         errors.append('Acceptance requires explicit checklist criteria')
-    if not tasks:
+    if 'tasks' in sections and not tasks:
         errors.append('Tasks requires at least one checklist item')
-    checks, other_results = {}, []
+    # Checkboxes and exit codes work across languages. Recognize historical
+    # status declarations without attempting to interpret arbitrary prose.
+    checks, unresolved = {}, False
+    pending = (r'pending|waiting|blocked|not (?:yet )?(?:run|verified|executed)|'
+               r'steht (?:noch )?aus|ausstehend|fehlgeschlagen|blockiert|noch offen|nicht ausgeführt')
+    negative = rf'(?:{pending}|failed|failure)'
+    label = r'(?:Status|State|Result|Verification):\s*|(?:CI|review|deployment|runtime|Test|Prüfung)(?::\s*|\s+(?:is\s+)?)'
     for line in sections.get('verification', []):
-        item = re.match(r'^\s*-\s+(?:Test|Check):\s*(.+?)\s*$', line, re.I)
-        if not item:
-            continue
-        result = re.fullmatch(r'(.+?)\s+exit\s+([0-9]+)[.!]?', item[1])
-        if result:
-            checks[result[1]] = int(result[2])
-        else:
-            other_results.append(item[1])
+        text = re.sub(r'^\s*[-*]\s*(?:\[[xX ~]\]\s*)?', '', line).strip()
+        item = re.match(r'^(?:Test|Check):\s*(.*)$', text, re.I)
+        if item:
+            text = item[1]
+            result = re.fullmatch(r'(.+?)\s+exit\s+([0-9]+)[.!]?', text)
+            if result:
+                checks[result[1]] = int(result[2])
+                continue
+            if (not text or re.match(rf'(?:{pending})\b|(?:failed|failure)(?:[.!:]|$)', text, re.I)
+                    or re.search(r'\b(?:pending|waiting|not (?:yet )?(?:run|verified|executed)|failed|failure)[.!]?$', text, re.I)):
+                unresolved = True
+        if re.match(rf'^(?:{label}){negative}\b', text, re.I) or re.fullmatch(rf'{negative}[.!]?', text, re.I):
+            unresolved = True
     states = set(meta.values())
     terminal = {'done', 'complete', 'completed', 'ready_for_archive'}
     known = terminal | {'ready_for_verify', 'open', 'in_progress', 'active_write', 'external_wait', 'user_action_pending', 'parked', 'blocked', 'waiting', 'checkpointed'}
+    if strand and states:
+        errors.append('replace legacy Status/State/Orchestration fields when adopting Strand')
     if states - known:
         errors.append('unknown explicit status/orchestration state')
     completion = list(errors)
@@ -304,25 +374,23 @@ def record(change):
         completion.append('unchecked checklist items remain; pending CI/user action is not completion')
     if any(code != 0 for code in checks.values()):
         completion.append('Verification records a failed command result')
-    if any(re.match(r'(?:pending|waiting|blocked|not (?:yet )?(?:run|verified|executed))\b|(?:failed|failure)(?:[.!:]|$)', result, re.I)
-           or re.match(r'(?:CI|review|deployment|runtime)(?::\s*|\s+(?:is\s+)?)(?:pending|waiting|blocked|failed|failure|not (?:yet )?(?:run|verified|executed))\b', result, re.I)
-           or re.search(r'\b(?:pending|waiting|not (?:yet )?(?:run|verified|executed)|failed|failure)[.!]?$', result, re.I)
-           for result in other_results):
-        completion.append('Verification records an unresolved Test/Check result')
-    # Check declared statuses, not arbitrary prose mentioning negative cases.
-    unresolved = re.compile(r'^\s*(?:[-*]\s*)?(?:(?:(?:Status|State|Result|CI|Review|Verification):\s*|(?:CI|review|deployment|runtime)\s+(?:is\s+)?)(?:pending|waiting|blocked|not (?:yet )?(?:run|verified|executed)|failed|failure)\b|(?:pending|waiting|blocked|not (?:yet )?(?:run|verified|executed)|failed|failure)[.!]?\s*$)', re.I)
-    if any(unresolved.search(line) for line in sections.get('verification', [])):
+    if unresolved:
         completion.append('Verification explicitly records an unresolved failed/pending/unexecuted result')
     if states - terminal:
         completion.append('record explicitly remains open, waiting, blocked, parked or active')
     next_step = '\n'.join(sections.get('next', [])).strip()
-    terminal_next = bool(re.fullmatch(r'(?:[-*]\s*)?(?:none|no (?:required|further) work(?: remains)?|nothing remains|required work complete)[.!]?', next_step, re.I))
+    terminal_next = bool(re.fullmatch(r'(?:[-*]\s*)?(?:none|-|nichts mehr zu tun|no (?:required|further) work(?: remains)?|nothing remains|required work complete)[.!]?', next_step, re.I))
     if not terminal_next:
-        completion.append('Next must explicitly say None / No required work remains before completion')
-    blocker_lines = sections.get('blocker', []) + [line for line in visible if re.match(r'^\s*(?:-\s*)?(?:Blocker|Open gates):', line, re.I)]
+        completion.append('Next must indicate no remaining action (use - or None.)')
+    blocker_lines = sections.get('blocker', []) + [line for line in visible if re.match(r'^\s*(?:[-*]\s*)?(?:Blocker|Open gates):', line, re.I)]
     blocker = '\n'.join(dict.fromkeys(blocker_lines)).strip()
-    if blocker and not re.fullmatch(r'(?:[-*]\s*)?(?:(?:Blocker|Open gates):\s*)?(?:none|no (?:open )?(?:gates|blockers))[.!]?', blocker, re.I):
+    if blocker and not re.fullmatch(r'(?:[-*]\s*)?(?:(?:Blocker|Open gates):\s*)?(?:none|-|keine|no (?:open )?(?:gates|blockers))[.!]?', blocker, re.I):
         completion.append('an explicit blocker/open gate remains')
+    if strand:
+        if strand['state'] != 'done':
+            completion.append('open Strand state: ' + strand['state'])
+        elif completion:
+            errors.append('Strand done conflicts with record: ' + '; '.join(completion))
     complete = not completion
     preservation = list(errors)
     if not blocker:
@@ -334,17 +402,17 @@ def record(change):
     waiting = states & {'external_wait', 'user_action_pending', 'parked', 'blocked', 'waiting'}
     tc = sum(m[1].lower() == 'x' for m in tasks)
     ac = sum(m[1].lower() == 'x' for m in criteria)
-    if waiting:
+    if strand or errors:
+        state = 'draft' if errors else strand['state']
+    elif waiting:
         state = next(v for v in ('external_wait', 'user_action_pending', 'blocked', 'waiting', 'parked') if v in waiting)
-    elif errors:
-        state = 'draft'
     elif complete:
         state = 'ready_for_archive'
     elif tc == len(tasks) and ac == len(criteria):
         state = 'ready_for_verify'
     else:
         state = 'active_write' if 'active_write' in states else 'in_progress'
-    return dict(change=change, record=str(path.relative_to(root)), state=state,
+    return dict(change=change, strand=strand, blocker=blocker, record=str(path.relative_to(root)), state=state,
                 tasks_total=len(tasks), tasks_complete=tc, acceptance_total=len(criteria), acceptance_complete=ac,
                 verification_results=checks, next_step=next_step, complete=complete,
                 record_errors=errors, completion_errors=completion, preservation_errors=preservation,
@@ -366,6 +434,14 @@ if not a.quiet:
         print('Change: none\nState: no_change\nNext: No current change record')
     else:
         for r in records:
+            if r['strand']:
+                print(r['strand']['headline'])
+                if r['state'] == 'waiting':
+                    print("Waiting on: " + r['strand']['waiting_on'])
+                elif r['state'] == 'needs_martin':
+                    print("Question: " + r['strand']['needs_martin']['question'])
+            if r['record_errors']:
+                print("Record issues: " + "; ".join(r['record_errors']))
             print(f"Change: {r['change']}\nState: {r['state']}\nTasks: {r['tasks_complete']}/{r['tasks_total']}\nAcceptance: {r['acceptance_complete']}/{r['acceptance_total']}\nNext: {r['next_step']}")
         if a.check_complete and not failed:
             print('Done consistency gate passed. Declared results were not executed or independently attested by this command.')

@@ -1,10 +1,10 @@
 ---
-description: Create or refine an OpenSpec change before non-trivial implementation.
+description: Create or refine the single owning work-strand record.
 argument-hint: change summary or change id
 ---
 
-Read AGENTS.md and openspec/config.yaml. For non-trivial work create or refine
-only openspec/changes/<id>/tasks.md with Outcome, a few concrete Acceptance
-checkboxes, Scope/non-goals, short Tasks, actual Verification and Next.
-Tiny restorative fixes need no scaffolding. Add product specs/design only when
-they clarify an actual changed contract; they are not a mandatory file bundle.
+Read AGENTS.md and openspec/config.yaml. For each strand, including small fixes
+and releases, create or reuse openspec/changes/<id>/tasks.md with its Strand:
+header, Outcome, Acceptance checkboxes, Verification and Next. Describe the user
+benefit and prefer the simplest viable approach. Scope and Tasks are optional.
+Add design or specs only when they clarify a real decision or changed contract.

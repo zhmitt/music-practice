@@ -2,14 +2,15 @@
 
 ToneTrainer is a practice companion for brass players that combines guided sessions, real-time pitch and rhythm feedback, and long-term progress tracking.
 
-The current repository is still an early product seed:
+The repository contains product specifications, mockups and a working application.
 
-- product intent lives in [docs/product-spec.md](/Users/mschmitt/Documents/Git/music-practice/docs/product-spec.md)
-- interactive direction lives in [mockup/](/Users/mschmitt/Documents/Git/music-practice/mockup)
-- canonical workflow truth now lives in [AGENTS.md](/Users/mschmitt/Documents/Git/music-practice/AGENTS.md), [openspec/](/Users/mschmitt/Documents/Git/music-practice/openspec), and [workflow/](/Users/mschmitt/Documents/Git/music-practice/workflow)
+- product intent lives in [docs/product-spec.md](docs/product-spec.md)
+- interactive direction lives in [mockup/](mockup)
+- canonical workflow truth now lives in [AGENTS.md](AGENTS.md), [openspec/](openspec), and [workflow/](workflow)
 
 ## What This Repo Contains
 
+- Svelte frontend and Tauri runtime in `frontend/`
 - product definition for a desktop-first music practice companion
 - legacy feature specs for pitch detection, onboarding, sessions, rhythm, progress, and settings
 - static mockups for the main app surfaces
@@ -21,18 +22,26 @@ This repository no longer uses `.specify` as the live workflow system.
 
 Use these canonical surfaces instead:
 
-1. [AGENTS.md](/Users/mschmitt/Documents/Git/music-practice/AGENTS.md)
-2. [openspec/](/Users/mschmitt/Documents/Git/music-practice/openspec)
-3. [workflow/](/Users/mschmitt/Documents/Git/music-practice/workflow)
+1. [AGENTS.md](AGENTS.md)
+2. [openspec/](openspec)
+3. [workflow/](workflow)
 
-Helpful commands:
+Read AGENTS.md and the selected openspec/changes/<id>/tasks.md. Use one
+Strand header, Outcome, Acceptance checkboxes, Verification and Next. Keep
+the current result and resume action in that record. For an unfinished
+handoff include the blocker and use an explicit Workflow-Checkpoint.
+
+Set `change_id` to the owning folder name to inspect its current status.
 
 ```bash
-workflow/scripts/phase-status.sh
-workflow/scripts/tasks-sync.sh
-workflow/scripts/post-impl-check.sh
-workflow/scripts/session-close.sh --summary "..."
+make phase CHANGE="$change_id"
+make sync
+make change-done CHANGE="$change_id"
 ```
+
+The final command checks declared consistency only. A commit with
+`Workflow-Complete: <id>` checks the indexed record. Use `make verify` for
+the application checks.
 
 Compatibility wrappers remain in `codex/` and `.claude/commands/`, but they route back to the canonical workflow above.
 

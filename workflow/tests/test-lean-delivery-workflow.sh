@@ -170,6 +170,77 @@ class ProjectView(unittest.TestCase):
     def view(self, ok=True, *args):
         return json.loads(self.run_script('phase-status', '--project', '--format', 'json', *args, ok=ok).stdout)
 
+    def header(self, state='done', **overrides):
+        strand = dict(name='Fixture', kind='bugfix', state=state,
+                      headline='Check the bounded fixture.', headline_at='2026-12-11T00:00:00Z',
+                      chat_id='codex://threads/00000000-0000-4000-8000-000000000000',
+                      chat_name='Fixture - Main')
+        if state == 'waiting':
+            strand['waiting_on'] = 'Existing fixture result'
+        if state == 'needs_martin':
+            strand['needs_martin'] = dict(type='decision', question='Which fixture should be used?',
+                                          since=strand['headline_at'])
+        strand.update(overrides)
+        return 'Strand: ' + json.dumps(strand) + '\n'
+
+    def test_strand_and_project_are_independent(self):
+        project = self.project(state='active')
+        for state in ('running', 'waiting', 'needs_martin', 'done'):
+            with self.subTest(state=state):
+                self.write_project(project, self.header(state) + RECORD)
+                self.assertEqual(self.view()['project'], project)
+                result = self.run_script('change-done', '--change', 'one', '--json', ok=state == 'done')
+                data = json.loads(result.stdout)
+                self.assertEqual(data['state'], state)
+                self.assertEqual(data['complete'], state == 'done')
+        self.record.write_text(self.header() + RECORD)
+        self.assertEqual(self.view()['status'], 'undeclared')
+        self.assertEqual([p.name for p in self.record.parent.iterdir()], ['tasks.md'])
+
+    def test_compact_strand_and_unfinished_optional_tasks(self):
+        compact = RECORD.split('## Scope')[0] + '## Verification' + RECORD.split('## Verification')[1]
+        self.record.write_text(self.header() + compact.replace('None.', 'Nichts mehr zu tun.'))
+        data = json.loads(self.run_script('change-done', '--json').stdout)
+        self.assertEqual(data['tasks_total'], 0)
+        self.assertTrue(data['complete'])
+        for bad in (compact.replace('[x]', '[ ]'), compact + '## Tasks\n- [ ] Fix\n',
+                    compact + '## Blocker / open gates\nCI', compact.replace('None.', 'Noch prüfen.')):
+            self.record.write_text(self.header() + bad)
+            data = json.loads(self.run_script('change-done', '--json', ok=False).stdout)
+            self.assertNotEqual(data['state'], 'done')
+            self.assertTrue(data['record_errors'])
+
+    def test_invalid_or_misplaced_strand_never_falls_back_to_legacy(self):
+        for header in ('Strand: {bad}\n', self.header('unknown'), self.header() * 2,
+                       self.header().replace('{', '{"state":"waiting",', 1),
+                       self.header('waiting', waiting_on=''), self.header('needs_martin', needs_martin={}),
+                       self.header(waiting_on='old'), self.header() + 'Status: waiting\n',
+                       self.header().replace('{', '{"extra": NaN,', 1),
+                       self.header(chat_id='codex://threads/----' + '0' * 32), self.header(headline_at='2026-02-31T12:00:00Z'),
+                       '## Notes\n' + self.header()):
+            with self.subTest(header=header):
+                self.record.write_text(header + RECORD)
+                self.run_script('change-done', ok=False)
+
+    def test_strand_checkpoint_replaces_legacy_status(self):
+        for state, old in [('waiting', 'Status: done'), ('running', 'Orchestration: external_wait')]:
+            data = self.header(state) + RECORD.replace('None.', 'Recheck CI.') + '## Blocker\nCI\n'
+            self.record.write_text(data)
+            self.run_script('phase-status', '--check-preservation')
+            self.record.write_text(old + '\n' + data)
+            self.run_script('phase-status', '--check-preservation', ok=False)
+
+    def test_verification_results_and_localized_prose(self):
+        for evidence, ok in [('CI steht noch aus.', False), ('- Check: CI steht noch aus.', False),
+                             ('- Check: CI pending', False), ('- [ ] Review', False),
+                             ('- [x] Anzeige korrigiert.', True), ('Browserprüfung erfolgreich.', True),
+                             ('- Check: app test exit 1', False), ('* Check: smoke exit 1', False),
+                             ('- [x] Test: smoke exit 1', False), ('* Blocker: Waiting', False),
+                             ('Test: pending', False), ('Runtime: pending', False), ('Deployment: waiting', False)]:
+            with self.subTest(evidence=evidence):
+                self.record.write_text(self.header() + RECORD.replace('- Test: focused fixture command exit 0', evidence))
+                self.run_script('change-done', ok=ok)
+
     def test_project_states_are_explicit_and_never_inferred_from_checkboxes(self):
         expected_keys = {'schemaVersion', 'status', 'sourceRoot', 'record', 'project',
                          'isAuthoritativeLane', 'outcome', 'blocker', 'nextStep', 'errors', 'evidenceLimit'}

@@ -7,15 +7,15 @@ help:
 	@echo ""
 	@echo "make verify                 Run the canonical repository verification suite"
 	@echo "make governance-check       Run negative governance and contract checks"
-	@echo "make change-done CHANGE=id  Run the canonical completion gate"
-	@echo "make daily                  Run phase + sync + post-check"
-	@echo "make phase                  Detect current feature phase"
-	@echo "make sync                   Rebuild task registry"
-	@echo "make sync-dry               Preview task registry rebuild output"
-	@echo "make sync-feature FEATURE=001  Rebuild registry for one feature"
+	@echo "make change-done CHANGE=id  Check declared completion"
+	@echo "make daily                  Display the selected record or overview"
+	@echo "make phase                  Display the selected work record"
+	@echo "make sync                   Show a read-only task overview"
+	@echo "make sync-dry               Preview the same read-only overview"
+	@echo "make sync-feature FEATURE=001  Show one record"
 	@echo "make post-check             Validate post-implementation gates"
 	@echo "make post-check-tests       Validate gates and run tests"
-	@echo "make close SUMMARY=\"...\"  Write session closure summary"
+	@echo "make close CHANGE=id        Display a read-only handoff"
 	@echo "make hooks-install          Install git hooks"
 
 verify:
@@ -29,14 +29,7 @@ change-done:
 	@workflow/scripts/change-done.sh --change "$(CHANGE)"
 
 daily:
-	@echo "==> phase"
-	@$(MAKE) --no-print-directory phase
-	@echo ""
-	@echo "==> sync"
-	@$(MAKE) --no-print-directory sync
-	@echo ""
-	@echo "==> post-check"
-	@$(MAKE) --no-print-directory post-check
+	@$(MAKE) --no-print-directory sync $(if $(CHANGE),CHANGE="$(CHANGE)",)
 
 phase:
 	@workflow/scripts/phase-status.sh $(if $(CHANGE),--change "$(CHANGE)",) --json
@@ -64,11 +57,7 @@ post-check-tests:
 	@workflow/scripts/post-impl-check.sh --change "$(CHANGE)"
 
 close:
-	@if [ -z "$(SUMMARY)" ]; then \
-		echo "Usage: make close SUMMARY=\"what changed and next step\""; \
-		exit 1; \
-	fi
-	@workflow/scripts/session-close.sh --summary "$(SUMMARY)"
+	@workflow/scripts/session-close.sh $(if $(CHANGE),--change "$(CHANGE)",--all) $(if $(SUMMARY),--summary "$(SUMMARY)",)
 
 hooks-install:
 	@.git-hooks/install.sh
