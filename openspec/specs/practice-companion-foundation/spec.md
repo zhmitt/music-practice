@@ -6,9 +6,8 @@ Describe the core product promise for ToneTrainer as a guided practice companion
 
 ## Current State
 
-- The product intent lives in `docs/product-spec.md`.
-- Static mockups demonstrate the dashboard, practice session, tone lab, rhythm, progress, and settings surfaces.
-- The repo does not yet contain the full runtime implementation, so this capability currently defines the canonical product scope rather than shipped application behavior.
+- The [product concept](../../../docs/product-spec.md) and [milestones](../../../workflow/state/roadmap.md) define the horn-first learning experience.
+- The [native diagnostic](../../changes/swift-native-audio-foundation/tasks.md) still needs device and learner validation. The desktop app and mockups provide reference behavior.
 
 ## Requirements
 
@@ -19,7 +18,8 @@ The product MUST position itself as a calm, structured practice companion rather
 #### Scenario: planning the daily experience
 
 - **WHEN** the user opens the home view
-- **THEN** the product centers on today's practice session, recent progress, and targeted weak spots
+- **THEN** the product offers one useful practice action even without history
+- **AND** a personalized suggestion explains which comparable attempts support it
 - **AND** the UX avoids punitive scoring as the main motivational device
 
 ### Requirement: Multi-persona support

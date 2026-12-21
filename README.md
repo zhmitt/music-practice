@@ -1,18 +1,19 @@
 # ToneTrainer
 
-ToneTrainer is a practice companion for brass players that combines guided sessions, real-time pitch and rhythm feedback, and long-term progress tracking.
+ToneTrainer helps horn players hear a difference in their playing, try one focused exercise and check their progress without live pitch guidance.
 
 The repository contains product specifications, mockups and a working application.
 
-- product intent lives in [docs/product-spec.md](docs/product-spec.md)
-- interactive direction lives in [mockup/](mockup)
+- [Produktkonzept · acht Superpowers](docs/product-spec.md)
+- [Umsetzungsplan · fünf Meilensteine](workflow/state/roadmap.md)
+- [Earlier desktop concept](docs/product-spec-v0.1.md) and [mockups](mockup/)
 - canonical workflow truth now lives in [AGENTS.md](AGENTS.md), [openspec/](openspec), and [workflow/](workflow)
 
 ## What This Repo Contains
 
 - SwiftUI development in [native/](native/README.md) for iPhone, iPad and Mac
 - Svelte frontend and Tauri runtime in `frontend/` as the working reference
-- product definition for a desktop-first music practice companion
+- an iPad-first guided exercise for young learners and adult returners as the first product goal
 - legacy feature specs for pitch detection, onboarding, sessions, rhythm, progress, and settings
 - static mockups for the main app surfaces
 - adapter layers for Claude Code, Codex, and Gemini CLI
@@ -59,13 +60,10 @@ for iOS Simulator and macOS. See the [current work](openspec/changes/swift-nativ
 
 ## Product Direction
 
-The near-term product shape is:
-
-- guided daily practice sessions with clear exercise sequencing
-- tone and pitch analysis for wind instruments
-- rhythm training with actionable timing feedback
-- progress visibility across sessions and weeks
-- settings that adapt the experience to instrument, tuning, and practice style
+The first milestone establishes reliable horn notation and evidence for a sustained
+note. The first learner pilot then combines a reference tone, two comparable
+attempts, one focused change and self-assessment in five minutes. Later milestones
+extend that loop to intervals, personal practice history and passages from a player's own music.
 
 ## Current Migration Note
 
