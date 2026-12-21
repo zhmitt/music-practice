@@ -83,7 +83,7 @@ public struct LongToneSession: Sendable, Equatable {
     phase = .running
   }
 
-  public mutating func consume(_ frame: AnalysisFrame) {
+  public mutating func consume(_ frame: AnalysisFrame, finishOnGoal: Bool = true) {
     guard phase == .running, frame.generation == activeGeneration, let sampleRate else { return }
     // A window advances by exactly one hop in the input sample clock, independent
     // of callback scheduling. Convert to seconds only for measured durations.
@@ -114,12 +114,11 @@ public struct LongToneSession: Sendable, Equatable {
       rate: sampleRate, tolerance: Self.toleranceCents)
     current = section
     longestHold = max(longestHold, heldSeconds)
-    // Prefer the longest supported target section, unless another one reaches
-    // the goal. Never pool disjoint attempts or average a wrong octave into it.
-    if section.duration >= (best?.duration ?? 0) || heldSeconds >= requiredHoldSeconds {
+    // The longest target section and the longest in-tune hold may be different.
+    if section.duration >= (best?.duration ?? 0) {
       best = section
     }
-    if heldSeconds >= requiredHoldSeconds { phase = .review }
+    if finishOnGoal && heldSeconds >= requiredHoldSeconds { phase = .review }
   }
 
   private mutating func endSection() {
@@ -144,6 +143,9 @@ public struct LongToneSession: Sendable, Equatable {
         return "Das Signal war übersteuert. Vergrößere den Abstand zum Mikrofon."
       }
       return "Ich konnte den Zielton noch nicht lange genug hören."
+    }
+    if goalReached, best.start != current?.start {
+      return "Du hast den Zielbereich gehalten. Wir werten den längsten Tonabschnitt aus."
     }
     let steadiness = deviation <= 5 ? "Dein Ton blieb ruhig." : "Die Tonhöhe hat geschwankt."
     if best.center > Self.toleranceCents { return steadiness + " Er lag über dem Zielton." }

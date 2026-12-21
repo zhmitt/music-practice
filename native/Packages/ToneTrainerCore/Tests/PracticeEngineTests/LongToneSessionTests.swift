@@ -305,6 +305,43 @@ struct LongToneProcessorTests {
     }
   }
 
+  @Test("A shorter successful hold preserves the longer target section in storage")
+  func shorterSuccess() async throws {
+    var processor = LongToneProcessor(target: target)
+    let first = tone(packets: 67, rate: 16_000, cents: 40)
+    let pause = tone(packets: 6, start: 67 * hop, rate: 16_000, amplitude: 0)
+    let before = (first + pause).flatMap { processor.append($0) }
+    let previous = try #require(before.last?.session)
+    #expect(previous.targetDuration > 4)
+    #expect(previous.heldSeconds == 0)
+    let second = tone(packets: 40, start: 73 * hop, rate: 16_000)
+      .flatMap { processor.append($0) }
+    let completed = try #require(second.last?.session)
+    #expect(completed.phase == .review)
+    #expect(completed.observation.contains("Zielbereich gehalten"))
+    let saved = try await saveAndReopen(completed, completion: .completed)
+    #expect(saved.holdDurationSeconds >= 2 && saved.holdDurationSeconds < 2.1)
+    #expect(saved.acceptedEvidenceSeconds == previous.targetDuration)
+    #expect(saved.acceptedFrameCount == Int(previous.targetDuration * 16_000 / Double(hop)) + 1)
+    let center = try #require(saved.meanCentDeviation)
+    #expect(abs(center - 40) < 1)
+  }
+
+  @Test("Latency measurement keeps updating pitch and hold after two seconds in tune")
+  func latencyAfterHold() throws {
+    var processor = LongToneProcessor(target: target, measureLatency: true)
+    let sound = tone(packets: 60, rate: 16_000).flatMap { processor.append($0) }
+    let playing = try #require(sound.last?.session)
+    #expect(playing.heldSeconds > 3)
+    let silence = tone(packets: 6, start: 60 * hop, rate: 16_000, amplitude: 0)
+      .flatMap { processor.append($0) }
+    let paused = try #require(silence.last)
+    #expect(paused.session.phase == .running)
+    #expect(paused.session.latestFrame == paused.analysis)
+    #expect(paused.session.heldSeconds == 0)
+    #expect(paused.session.stabilityCents == nil)
+  }
+
   @Test("Timed diagnosis discards warmup, measures 60 seconds and flags missing input")
   func timedDiagnosis() throws {
     var processor = LongToneProcessor(target: target, measureLatency: true)

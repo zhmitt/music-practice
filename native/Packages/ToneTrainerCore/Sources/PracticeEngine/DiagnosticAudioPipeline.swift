@@ -57,7 +57,7 @@ public struct LongToneProcessor: Sendable {
       lastRate = window.sampleRate
       lastWindow = window.sampleTime
       let frame = gate.process(analyzer.analyze(window))
-      session.consume(frame)
+      session.consume(frame, finishOnGoal: !measureLatency)
       let elapsed = AudioHostClock.elapsedSeconds(from: window.hostTime, to: now())
       let elapsedAudio =
         Double(window.sampleTime - (firstSample ?? window.sampleTime)) / window.sampleRate
