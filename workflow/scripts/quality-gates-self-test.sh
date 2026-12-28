@@ -108,6 +108,7 @@ if WORKFLOW_CHECK_ROOT="$fixture" "$repo_root/workflow/scripts/github-workflow-v
   echo "Expected malformed workflow semantics to fail." >&2; exit 1
 fi
 "$repo_root/workflow/scripts/sqlite-capability-check.sh" >/dev/null
+"$repo_root/workflow/tests/test-native-build-sqlite-smoke.sh"
 audit_fixture="$fixture/audit.json"
 python3 - "$repo_root/docs/dependency-audit.md" "$audit_fixture" <<'PY'
 import json,re,sys
