@@ -1,6 +1,6 @@
 # Isolate Tauri smoke outputs
 
-Strand: {"name": "Isolate Tauri smoke outputs", "kind": "change", "state": "running", "headline": "The isolated native build and failure paths passed locally.", "headline_at": "2026-12-28T09:17:39Z", "chat_id": "codex://threads/01a29312-a524-7ab2-a098-7cebaf6565c3", "chat_name": "Projektabgleich und Template", "branch": "codex/isolate-tauri-smoke-output"}
+Strand: {"name": "Isolate Tauri smoke outputs", "kind": "change", "state": "done", "headline": "The isolated native Smoke Test and the existing GitHub gates passed.", "headline_at": "2026-12-28T09:26:27Z", "chat_id": "codex://threads/01a29312-a524-7ab2-a098-7cebaf6565c3", "chat_name": "Projektabgleich und Template", "branch": "codex/isolate-tauri-smoke-output"}
 
 ## Outcome
 
@@ -10,7 +10,7 @@ The native Tauri smoke check exercises the current build without replacing the r
 
 - [x] The actual smoke command produces a Tauri debug executable and frontend in isolated output.
 - [x] Success, build failure, missing promised output and interruption release the smoke directory and preserve the regular build files.
-- [ ] The existing GitHub jobs, including the native smoke and quality gate, pass on the PR candidate.
+- [x] The existing GitHub jobs, including the native smoke and quality gate, pass on the PR candidate.
 
 ## Verification
 
@@ -20,6 +20,8 @@ The separate checkout is based on `origin/main@898b9c3`. Recovery comes from the
 - The CI quality-gate fixtures passed for success, SvelteKit sync failure, partial Cargo failure, missing executable and missing frontend output. A separate interrupted-build fixture returned 143 and cleaned the test output. The SQLite capability and CLI CRUD check passed. The native Smoke Test builds the app; WebView CRUD and physical device checks are separate.
 - The current registry audit matched all three existing production triage entries. The old review date failed the unchanged gate. The source exposure review and Kit 3.1.1 peer metadata support the updated triage record. The unchanged parity check and quality gate passed with that record.
 
+- All ten GitHub checks passed on `2269a64`. The [product CI](https://github.com/zhmitt/music-practice/actions/runs/52264523196) ran the actual Linux Tauri build, the quality-gate fixtures and the dependency triage parity check successfully. The [OpenSpec checks](https://github.com/zhmitt/music-practice/actions/runs/52264523146) also passed.
+
 ## Next
 
-- Verify the PR candidate in GitHub CI before merge.
+-
