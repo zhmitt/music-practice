@@ -74,6 +74,11 @@ Replace obsolete plans and link history. Keep project lifecycle separate.
 Set `done` only after actual acceptance. Required pending CI, runtime or review
 keeps work open. A commit saves progress. Only explicit `Workflow-Complete: <id>`
 checks the indexed record for completion consistency. It cannot certify evidence.
+For PRs, record available approvals and local checks before the first push.
+Use the PR's checks as the CI evidence for the exact candidate and keep its link
+in the existing record. After the authorized merge and any remaining acceptance
+checks, close the same record and save that update with ordinary work. Follow any
+explicit project requirement for a pre-merge completion record.
 For a durable unfinished handoff stage the record with exact candidate, results,
 Blocker, open gates, owner and resume action under `Workflow-Checkpoint: <id>`.
 Before handoff report local-only commits and resolve push authority or record
